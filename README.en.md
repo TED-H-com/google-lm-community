@@ -1,6 +1,6 @@
 # google-lm · Self-hosted research notebooks
 
-[繁體中文](README.md) · [Install](docs/INSTALL.md) · [Import files](docs/IMPORT_SOURCES.md) · [Storage](docs/STORAGE.md) · [API](docs/API.md)
+[Project page and interactive demo](https://ted-h-com.github.io/google-lm-community/en/) · [繁體中文](README.md) · [Install](docs/INSTALL.md) · [Import files](docs/IMPORT_SOURCES.md) · [Storage](docs/STORAGE.md) · [API](docs/API.md)
 
 Collect documents, web pages, recordings and notes. Ask questions in English or Chinese and open each citation at the exact passage in the source version used for the answer. This is an independent project unaffiliated with Google or NotebookLM.
 

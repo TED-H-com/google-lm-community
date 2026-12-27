@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>google-lm · {{自架研究筆記本，逐段核對引用|Self-hosted research notebooks with verifiable citations}}</title>
+  <meta name="description" content="{{把文件、網頁和影音放進自己的研究筆記本。用繁中或英文提問，從引用回到原始段落。試讀「湖畔漫步」、看工作區畫面，或用 Oracle Free 在本機啟動。|Ask questions in English or Traditional Chinese and trace citations to the exact source version. Try Lake walks, see the workspace and install locally with Oracle Free.}}">
+  <link rel="canonical" href="${base}$path">
+  <link rel="alternate" hreflang="zh-Hant" href="$base">
+  <link rel="alternate" hreflang="en" href="${base}en/">
+  <link rel="alternate" hreflang="x-default" href="$base">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="${base}$path">
+  <meta property="og:title" content="google-lm · {{這個答案，原文怎麼說？|What does the source say?}}">
+  <meta property="og:description" content="{{自己架設的研究筆記本。點開引用，核對原文與版本。|Self-hosted research notebooks. Follow a citation to the original passage and version.}}">
+  <meta property="og:locale" content="{{zh_TW|en_US}}">
+  <meta property="og:image" content="${base}assets/share-$lang.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{google-lm 研究筆記本與湖畔賞鳥引文|google-lm research notebook with a quote from a lakeside field guide}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:type" content="image/jpeg">
+  <link rel="icon" href="${root}assets/book.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="${root}assets/lake.webp">
+  $font
+  <script src="${root}assets/theme.js"></script>
+  <link rel="stylesheet" href="${root}assets/tokens.css">
+  <link rel="stylesheet" href="${root}assets/site.css">
+  <script src="${root}assets/site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">{{跳到主要內容|Skip to content}}</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12H19M13 6l6 6-6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M5 4q0-2 2-2h7l5 5v13q0 2-2 2H7q-2 0-2-2zM14 2v6h5M9 12h6m-6 4h5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+    <symbol id="github" viewBox="0 0 16 16"><path stroke="none" fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39l-.01-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.92-.89-1.16-.89-1.16-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4.01 0c1.53-1.04 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.76-3.66 3.96.29.25.54.74.54 1.5l-.01 2.29c0 .22.14.47.55.39A8 8 0 0 0 8 0Z"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#top"><img src="${root}assets/book.svg" width="36" height="36" alt="">google-lm</a>
+      <nav id="nav" aria-label="{{主要導覽|Main}}">
+        <a href="#demo">{{引用示範|Try citations}}</a>
+        <a href="#workspace">{{工作區|Workspace}}</a>
+        <a href="#storage">{{資料存放|Storage}}</a>
+        <a href="#start">{{安裝|Install}}</a>
+        <a href="#faq">{{常見問題|FAQ}}</a>
+      </nav>
+      <div class="tools">
+        <a class="language" href="$other" hreflang="$altlang" lang="$altlang" aria-label="{{English|繁中，繁體中文}}"><span class="lang-long">{{English|繁中}}</span><span class="lang-short">{{EN|繁中}}</span></a>
+        <button id="theme" class="icon-button js-only" aria-label="{{深色模式|Dark mode}}" aria-pressed="false">
+          <svg class="ico" aria-hidden="true"><use href="#moon"/></svg>
+        </button>
+        <a class="github" href="$repo" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
+        <button class="icon-button js-only" id="toggle" aria-controls="nav" aria-expanded="false" aria-label="{{導覽選單|Navigation menu}}">
+          <svg class="ico" aria-hidden="true"><use href="#menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <img class="scenery" src="${root}assets/lake.webp" alt="" width="1983" height="793" fetchpriority="high">
+      <div class="wrap">
+        <div class="intro">
+          <p class="eyebrow">{{自架研究筆記本|Self-hosted research notebooks}}</p>
+          <h1 id="title">{{這個答案，|What does the}}<br><em>{{原文怎麼說？|source say?}}</em></h1>
+          <p class="lead">{{把 PDF、網頁和影音放進 google-lm，用中英文提問。點開引用，就能核對回答當時的原文和版本。|Ask google-lm about your PDFs, web pages and recordings in English or Chinese. Open a citation to check the exact passage and version.}}</p>
+          <div class="actions">
+            <a class="button primary" href="#demo">{{試玩範例|Try the demo}}<svg class="ico" aria-hidden="true"><use href="#down"/></svg></a>
+            <a class="button" href="#start"><svg class="ico" aria-hidden="true"><use href="#terminal"/></svg>{{本機安裝|Install}}</a>
+          </div>
+          <p class="facts">{{MIT 開源　·　本機示範免 API 金鑰|MIT licensed · Keyless local demo}}</p>
+        </div>
+      </div>
+      <a class="field-note" href="#demo" data-bird>
+        <span class="index-number">1</span>
+        <span class="note-body">
+          <span class="note-top"><svg class="ico" aria-hidden="true"><use href="#file"/></svg>{{賞鳥屋|Bird hide}}<span>{{第 1 版|Version 1}}</span><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span>
+          <span class="quote"><mark>$quote</mark></span>
+        </span>
+      </a>
+    </section>
+    <section class="chapter wrap" id="demo" aria-labelledby="demo-title">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow">{{互動示範|Interactive example}}</p>
+          <h2 id="demo-title">{{點一下引用，回到原文|Follow a citation back to the text}}</h2>
+        </div>
+        <p>{{選一道問題，再點回答裡的數字。以下是根據「湖畔漫步」資料預先寫好的問答，無須登入或連接模型。|Choose a question and select a number in the answer. These prepared examples use the Lake walks files. No sign-in or model connection required.}}</p>
+      </div>
+      <div class="demo-frame">
+        <div class="notebook">
+          <svg class="ico" aria-hidden="true"><use href="#book"/></svg>
+          <strong>{{湖畔漫步|Lake walks}}</strong> <span>{{3 份來源|3 sources}}</span>
+          <div class="choices js-only" role="group" aria-label="{{選擇問題|Choose a question}}">
+            <button aria-pressed="true" aria-controls="birds">{{賞鳥時間|Birdwatching}}</button>
+            <button aria-pressed="false" aria-controls="walk">{{步道長度|The walk}}</button>
+            <button aria-pressed="false" aria-controls="ride">{{回程交通|Getting back}}</button>
+          </div>
+        </div>
+        <div class="panes">
+          <div class="answers" aria-live="polite">
+            <article id="birds">
+              <h3>{{搭首班車，來得及看蒼鷺嗎？|Can I catch the first shuttle and still see the herons?}}</h3>
+              <p>{{賞鳥屋建議早上 9 點前抵達|The bird hide guide suggests arriving before 9 am}}<a href="#source-bird" aria-label="{{引用 1，賞鳥屋|Citation 1, Bird hide}}">1</a>{{。首班車 8:15 從車站出發|. The first shuttle leaves the station at 8:15 am}}<a href="#source-first" aria-label="{{引用 2，湖畔接駁車|Citation 2, Lakeside shuttle}}">2</a>{{。|.}}</p>
+              <p class="limit">{{兩者相差 45 分鐘。資料沒有列出車程和下車後的步行時間，還不能確定是否趕得上。|That leaves 45 minutes. The sources give neither the ride time nor the walk from the stop, so we can’t tell for sure.}}</p>
+            </article>
+            <article id="walk">
+              <h3>{{柳樹環線有多長？走一圈要多久？|How long is the Willow Loop, and how much time should I allow?}}</h3>
+              <p>{{步道全長 3.2 公里|The trail is 3.2 km long}}<a href="#source-trail" aria-label="{{引用 1，步道長度|Citation 1, trail length}}">1</a>{{。悠閒走一圈，大約需要 50 分鐘|. Allow about 50 minutes for a relaxed walk}}<a href="#source-time" aria-label="{{引用 2，步行時間|Citation 2, walking time}}">2</a>{{。|.}}</p>
+              <p class="limit">{{兩個數字出自同一份文件。切換引用，就能分別核對距離和時間。|Both figures come from the same file. Switch citations to check each sentence separately.}}</p>
+            </article>
+            <article id="ride">
+              <h3>{{走完步道，從哪裡搭末班車回去？|Where do I catch the last shuttle after my walk?}}</h3>
+              <p>{{柳樹環線最後會回到東門|The Willow Loop takes you back to the east gate}}<a href="#source-gate" aria-label="{{引用 1，柳樹環線|Citation 1, Willow Loop}}">1</a>{{。末班車下午 5 點 30 分從東門出發，可以把自行車放在車尾的車架上|. The last return shuttle leaves there at 5:30 pm. Bikes fit on the rear rack}}<a href="#source-return" aria-label="{{引用 2，回程班次|Citation 2, return shuttle}}">2</a>{{。|.}}</p>
+              <p class="limit">{{步道終點和末班車時間來自兩份不同的資料。|The trail guide and shuttle schedule each supply one part of the answer.}}</p>
+            </article>
+          </div>
+          <div class="sources" aria-live="polite">$sources</div>
+        </div>
+      </div>
+    </section>
+    <section id="workspace" class="chapter band" aria-labelledby="screens-title">
+      <div class="wrap">
+        <p class="eyebrow">{{工作區實景|Inside the workspace}}</p>
+        <h2 id="screens-title">{{從查資料到做成測驗|From sources to a study session}}</h2>
+        <div class="gallery">
+          <div class="steps" role="group" aria-label="{{選擇工作區畫面|Select a workspace view}}">
+            <button aria-pressed="true" aria-controls="screen-workspace">
+              <span>01</span><strong>{{提問與核對|Ask and verify}}</strong>
+              <span>{{左邊選來源，中間提問，右邊核對原文。跨筆記本研究還會列出哪些筆記本有回應。|Choose sources on the left, ask in the middle and read the passage on the right. Cross-notebook research shows which notebooks responded.}}</span>
+            </button>
+            <button aria-pressed="false" aria-controls="screen-library">
+              <span>02</span><strong>{{整理成學習材料|Build study material}}</strong>
+              <span>{{在工作室把來源整理成心智圖、比較表、記憶卡或語音摘要。模型寫出的內容會標為「衍生」。|Turn sources into mind maps, comparison tables, flashcards or audio overviews in Studio. Model-written content is marked as derived.}}</span>
+            </button>
+            <button aria-pressed="false" aria-controls="screen-quiz">
+              <span>03</span><strong>{{作答後查出處|Check your answers}}</strong>
+              <span>{{做完測驗，從解析裡的引用回到來源。即使選對了，也能確認自己理解的理由。|After answering a quiz question, follow the explanation’s citation to see whether you got it right for the right reason.}}</span>
+            </button>
+          </div>
+          <div class="screens">
+            <p class="selection-info" aria-live="polite"></p>
+            $screens
+          </div>
+        </div>
+        <div class="extensions">
+          <span>{{延伸使用|Explore more}}</span>
+          <a href="${blob}docs/STUDIO.md">{{工作室指南|Studio guide}} ↗</a>
+          <a href="${blob}docs/CONNECT.md">{{MCP 與 Joplin|MCP and Joplin}} ↗</a>
+          <a href="${blob}docs/CHANNELS.md">{{Telegram 與 Discord|Telegram and Discord}} ↗</a>
+          <a href="${blob}docs/API.md">HTTP API ↗</a>
+        </div>
+      </div>
+    </section>
+    <section id="storage" class="chapter wrap" aria-labelledby="storage-title">
+      <p class="eyebrow">{{資料存放|Storage}}</p>
+      <h2 id="storage-title">{{檔案和筆記本，分別存在哪裡？|Where do my files and notebooks live?}}</h2>
+      <div class="split">
+        <dl class="storage-list">
+          <dt>{{原始檔案|Source files}}</dt>
+          <dd>{{檔案留在 Google Drive、OneDrive、Dropbox、WebDAV、S3 或本機資料夾。透過 rclone 匯入一份副本，重跑可更新版本。刪除遠端檔案不會移除副本。|Keep originals in Google Drive, OneDrive, Dropbox, WebDAV, S3 or a local folder. Import copies through rclone and run again for updates. Remote deletions leave notebook copies intact.}}</dd>
+          <dt>{{使用中的筆記本|Live notebooks}}</dt>
+          <dd>{{完整工作區需要 Oracle AI Database 26ai。每本筆記本使用獨立的資料庫或 schema，保存檔案副本、索引、對話與引用。|The live workspace requires Oracle AI Database 26ai. Each notebook keeps its copies, indexes, conversations and citations in a dedicated database or schema.}}</dd>
+          <dt>{{整本備份|Portable backups}}</dt>
+          <dd>{{用備份工具把加密的 .glma 檔存到雲端或 NAS。下載後，即使沒有 Oracle 也能|Save encrypted .glma snapshots to cloud storage or a NAS. Download a snapshot to }}<a href="${blob}docs/READ_ARCHIVE.md">{{離線搜尋原文|search offline without Oracle}}</a>{{。還原成可編輯的筆記本仍需要 Oracle。|. Restoring an editable notebook still requires Oracle.}}</dd>
+        </dl>
+        <aside class="importer">
+          <h3>{{先預覽可以匯入的檔案|Preview files before importing}}</h3>
+          <label for="remote">{{來源位置|File location}}</label>
+          <select id="remote" disabled>
+            <option value="gdrive:Research">Google Drive</option>
+            <option value="office:Research">OneDrive</option>
+            <option value="boxfiles:Research">Dropbox</option>
+            <option value="nas:Research">WebDAV / NAS</option>
+            <option value="archive:bucket/research">S3</option>
+            <option value="./examples/quickstart">{{本機範例資料夾|Local sample folder}}</option>
+          </select>
+          <p data-remote>{{啟動工作區並安裝 rclone 後，另開終端機，用|Start the workspace and install rclone. In another terminal use}} <code>rclone config</code> {{設定名為|to configure a remote named}} <code id="remote-name">gdrive</code> {{的連線。請依實際資料夾調整路徑。|and adjust the folder path to match yours.}}</p>
+          <p data-local hidden>{{先在本機啟動工作區，安裝 rclone，再從專案根目錄的另一個終端機預覽三份範例檔。|Start the workspace and install rclone. Preview the three samples in another terminal at the project root.}}</p>
+          <div class="command">
+            <div><span>{{僅列出檔案|List files only}}</span>$copy</div>
+            <pre><code id="preview">./quickstart python tools/import_sources.py welcome gdrive:Research --provenance original</code></pre>
+          </div>
+          <div class="links"><a href="https://rclone.org/install/">{{安裝 rclone|Get rclone}} ↗</a><a href="${blob}docs/IMPORT_SOURCES.md">{{匯入教學|Import guide}} ↗</a><a href="${blob}docs/STORAGE.md">{{備份與還原|Backup and restore}} ↗</a></div>
+        </aside>
+      </div>
+    </section>
+    <section id="start" class="chapter band" aria-labelledby="start-title">
+      <div class="wrap">
+        <p class="eyebrow">{{快速安裝|Quickstart}}</p>
+        <h2 id="start-title">{{在自己的電腦上問第一個問題|Ask your first question locally}}</h2>
+        <div class="split">
+          <div>
+            <p>{{準備 Linux x86-64、可使用本機 socket 的 Docker Engine、Git、uv、Node.js 24 以上、pnpm 和 libseccomp2。首次執行需要網路和數 GB 磁碟空間。|Use Linux x86-64 with local Docker Engine socket access, Git, uv, Node.js 24+, pnpm and libseccomp2. The first run needs internet access and several GB of disk space.}}</p>
+            <div class="command">
+              <div><span>{{終端機|Terminal}}</span>$copy</div>
+              <pre><code>git clone $repo.git
+cd google-lm-community
+./quickstart</code></pre>
+            </div>
+            <p class="small">{{啟動器會下載 Oracle AI Database Free 26ai 映像和多語 E5 模型。也可以依帳戶資格與區域容量選用 |The launcher downloads Oracle AI Database Free 26ai and the multilingual E5 model. You can also use }}<a href="${blob}docs/CLOUD.md">Oracle Cloud Always Free</a>{{。|, subject to eligibility and regional capacity.}}</p>
+          </div>
+          <ol class="checklist">
+            <li><strong>{{登入本機工作區|Sign in locally}}</strong>
+              <p>{{等終端機顯示|Wait for}} <code>Open / 開啟</code>{{，開啟 | and visit }}<code>http://127.0.0.1:18880</code>{{。登入權杖存放在 |. Find your private sign-in token in }}<code>~/.config/google-lm-community/owner-token</code>{{，請勿分享。|. Keep it private.}}</p></li>
+            <li><strong>{{打開「湖畔漫步」|Open Lake walks}}</strong>
+              <p>{{試問「柳樹環線有多長？」點引用核對 3.2 公里。示範模式用本機搜尋摘錄段落，不需要 API 金鑰。|Ask “How long is the Willow Loop?” Open the citation to check 3.2 km. The demo matches local passages without an API key.}}</p></li>
+            <li><strong>{{選擇生成式模型|Choose a generative model}}</strong>
+              <p>{{要生成回答或使用工作室，請設定已登入的 Claude Code 或 Codex CLI、本機模型或 API。按 Ctrl+C 停止服務，下次啟動保留筆記本。|Configure a signed-in Claude Code or Codex CLI, a local model or an API for generated answers and Studio. Ctrl+C stops the service and keeps your notebook.}}</p></li>
+          </ol>
+        </div>
+        <div class="links"><a href="${blob}deploy/quickstart/README.md">{{設定模型|Configure a model}} ↗</a><a href="${blob}docs/INSTALL$zhdoc.md">{{完整安裝手冊|Installation manual}} ↗</a><a href="$repo/archive/refs/heads/main.zip">{{下載原始碼 ZIP|Download source ZIP}} ↓</a></div>
+      </div>
+    </section>
+    <section id="faq" class="chapter wrap split" aria-labelledby="faq-title">
+      <div><p class="eyebrow">FAQ</p><h2 id="faq-title">{{常見問題|Common questions}}</h2></div>
+      <div class="faqs">
+        <details><summary>{{這是 Google 官方的 NotebookLM 嗎？|Is this Google’s NotebookLM?}}</summary>
+          <p>{{google-lm 是獨立的 MIT 開源專案，與 Google 或 NotebookLM 無隸屬關係。這個網站只提供說明與預設範例。要處理自己的檔案，請先部署工作區。|google-lm is an independent MIT-licensed project unaffiliated with Google or NotebookLM. This site hosts documentation and prepared examples. Deploy the workspace to use your own files.}}</p></details>
+        <details><summary>{{哪些資料可以放進筆記本？|Which sources can I add?}}</summary>
+          <p>{{可以上傳 PDF、Office 文件、EPUB，加入網頁、YouTube、RSS 或手寫的筆記。圖片 OCR 和影音轉錄需要額外工具。雲端資料夾匯入支援的格式與大小請見|Upload PDFs, Office documents and EPUBs, or add web pages, YouTube links, RSS feeds and notes. Image OCR and transcription require additional tools. See format and size limits in the }}<a href="${blob}docs/IMPORT_SOURCES.md">{{匯入教學|folder import guide}}</a>{{。|.}}</p></details>
+        <details><summary>{{用既有的 CLI 訂閱會另外收費嗎？|Does a CLI subscription cover usage?}}</summary>
+          <p>{{已登入的 CLI 可沿用帳戶的授權。用量限制與費用依供應商、方案及登入方式而定。產生語音摘要的音檔也需要設定語音服務。|A signed-in CLI uses your existing credentials. Quotas and charges depend on your provider, plan and authentication method. Audio rendering also requires a configured speech service.}}</p></details>
+        <details><summary>{{自架之後，內容還會離開我的電腦嗎？|Does any content leave my computer?}}</summary>
+          <p>{{本機示範不呼叫遠端生成模型。若接上遠端模型，供應商會收到提問與選中的段落。雲端資料庫、轉錄、語音及通訊服務也可能接收內容。處理機密資料前，請檢查各項設定。|The local demo makes no calls to remote generative models. If enabled, remote models receive prompts and selected passages. Cloud databases, transcription, speech and messaging services may also receive content. Review your settings before working with confidential material.}}</p></details>
+        <details><summary>{{刪掉來源，之前的引用還在嗎？|What happens to quotes when I delete a source?}}</summary>
+          <p>{{跨筆記本研究已儲存的引文仍會保留。要移除這些內容，還需分別刪除相關回答、對話和既有備份。|Saved quotes in cross-notebook research remain after source deletion. Remove the corresponding answers, conversations and existing backups separately if needed.}} <a href="${blob}docs/ROADMAP$zhdoc.md">{{已知限制|Known limits}} ↗</a></p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="end">
+    <div class="wrap">
+      <a href="#top" class="brand"><img src="${root}assets/book.svg" width="32" height="32" alt="">google-lm</a>
+      <div class="links"><a href="https://ted-h-com.github.io/">{{Ted Huang 的作品集|Ted Huang’s projects}} ↗</a>
+        <a href="$repo">GitHub</a><a href="${blob}LICENSE">MIT</a>
+        <a href="${blob}THIRD_PARTY_NOTICES.md">{{第三方聲明|Notices}}</a>
+        <a href="${root}assets/OFL.txt">{{字型授權|Font license}}</a>
+        <a href="${blob}SECURITY.md">{{安全通報|Security}}</a></div>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="view-title">
+    <form method="dialog"><strong id="view-title"></strong><button class="icon-button" aria-label="{{關閉|Close}}"><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button></form>
+    <div class="image-scroll" tabindex="0"><img alt="" width="1440" height="850"></div>
+  </dialog>
+  <div id="status" role="status"></div>
+</body>
+</html>

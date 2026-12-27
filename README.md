@@ -1,6 +1,6 @@
 # google-lm · 自架研究筆記本
 
-[English](README.en.md) · [安裝](docs/INSTALL.zh-TW.md) · [檔案匯入](docs/IMPORT_SOURCES.md) · [備份與還原](docs/STORAGE.md) · [API](docs/API.md)
+[專案介紹與互動示範](https://ted-h-com.github.io/google-lm-community/) · [English](README.en.md) · [安裝](docs/INSTALL.zh-TW.md) · [檔案匯入](docs/IMPORT_SOURCES.md) · [備份與還原](docs/STORAGE.md) · [API](docs/API.md)
 
 把文件、網頁、影音與筆記放進同一本筆記本。用中英文提問，點選回答旁的引用，就能核對當時的來源版本與原文段落。這是獨立的開源專案，與 Google 及 NotebookLM 無隸屬關係。
 
