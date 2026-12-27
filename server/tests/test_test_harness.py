@@ -6,6 +6,7 @@ import select
 import shutil
 import subprocess
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 from types import SimpleNamespace
 from typing import cast
@@ -311,15 +312,23 @@ def _e16_render_bindings(template: str, bindings: list[dict[str, str]] | None) -
     raise AssertionError(template)
 
 
-def _e16_require_review_container(local_oracle) -> None:
-    present = local_oracle.docker("container", "inspect", "glm-oracle-2", check=False)
-    if present.returncode != 0:
-        pytest.fail("review container glm-oracle-2 is not present")
+@pytest.fixture
+def binding_container(local_oracle) -> Iterator[str]:
+    """Exercise real Docker template rendering without starting or touching a user's database."""
+    docker = local_oracle.docker
+    container = docker(
+        "create", "--pull=never", "--publish", "127.0.0.1:15211:1521", local_oracle.IMAGE
+    ).stdout.strip()
+    try:
+        yield container
+    finally:
+        docker("rm", "-fv", container)
 
 
-def test_absent_host_binding_is_refused_without_a_template_error(local_oracle, monkeypatch):
+def test_absent_host_binding_is_refused_without_a_template_error(
+    local_oracle, monkeypatch, binding_container
+):
     """No 1521/tcp host binding is the E16 refusal, not a Go nil-index error."""
-    _e16_require_review_container(local_oracle)
     real_docker = local_oracle.docker
     commands: list[tuple[str, ...]] = []
 
@@ -333,7 +342,7 @@ def test_absent_host_binding_is_refused_without_a_template_error(local_oracle, m
             and args[1] == "--format"
             and "PortBindings" in args[2]
         ):
-            assert args[3] == "glm-oracle-2"
+            assert args[3] == binding_container
             template = args[2].replace('"1521/tcp"', '"9999/tcp"')
             return real_docker("inspect", "--format", template, args[3], **kwargs)
         return real_docker(*args, **kwargs)
@@ -344,9 +353,9 @@ def test_absent_host_binding_is_refused_without_a_template_error(local_oracle, m
     monkeypatch.setattr(local_oracle, "docker", docker)
     monkeypatch.setattr(local_oracle, "ready", ready)
     with pytest.raises(RuntimeError, match="no host port") as caught:
-        local_oracle.up("glm-oracle-2", 15210, None, False)
+        local_oracle.up(binding_container, 15210, None, False)
     message = str(caught.value)
-    assert "glm-oracle-2" in message
+    assert binding_container in message
     assert "was not changed" in message
     assert "index of untyped nil" not in message
     assert not any(
@@ -355,9 +364,8 @@ def test_absent_host_binding_is_refused_without_a_template_error(local_oracle, m
     )
 
 
-def test_every_host_binding_is_named_when_refused(local_oracle, monkeypatch):
+def test_every_host_binding_is_named_when_refused(local_oracle, monkeypatch, binding_container):
     """Every 1521/tcp host binding is named; a second one is not dropped."""
-    _e16_require_review_container(local_oracle)
     real_docker = local_oracle.docker
     bindings = [
         {"HostIp": "127.0.0.1", "HostPort": "15210"},
@@ -389,7 +397,7 @@ def test_every_host_binding_is_named_when_refused(local_oracle, monkeypatch):
 
     def refused(pool: bool) -> str:
         with pytest.raises(RuntimeError) as caught:
-            local_oracle.up("glm-oracle-2", 15211, None, pool)
+            local_oracle.up(binding_container, 15211, None, pool)
         return str(caught.value)
 
     single = refused(False)
@@ -400,10 +408,10 @@ def test_every_host_binding_is_named_when_refused(local_oracle, monkeypatch):
     pool = refused(True)
     assert "127.0.0.1:15210" in pool and "0.0.0.0:15212" in pool
 
-    # The stand-in must agree with Docker on the review container: one real binding,
-    # and the absent port key the review used for "no host binding".
+    # The stand-in must agree with Docker for the actual configured binding
+    # and for an absent port key.
     template = seen["template"]
-    live = real_docker("inspect", "--format", template, "glm-oracle-2", check=False)
+    live = real_docker("inspect", "--format", template, binding_container, check=False)
     one = [{"HostIp": "127.0.0.1", "HostPort": "15211"}]
     try:
         rendered = _e16_render_bindings(template, one)
@@ -416,7 +424,7 @@ def test_every_host_binding_is_named_when_refused(local_oracle, monkeypatch):
         "inspect",
         "--format",
         template.replace('"1521/tcp"', '"9999/tcp"'),
-        "glm-oracle-2",
+        binding_container,
         check=False,
     )
     try:
