@@ -1,0 +1,12 @@
+{
+  "id": "derived-only-01",
+  "question": "What does the notebook establish about Tern insurance?",
+  "language": "en",
+  "category": "derived-only",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "derived_claims": [
+    "Aerolite Mutual"
+  ]
+}

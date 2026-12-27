@@ -1,0 +1,32 @@
+{
+  "id": "two-documents-12",
+  "question": "請分別回答：水獺無障礙驗收由誰負責？ Also: What debounce precedes Otter's completed-import announcement?",
+  "language": "mixed",
+  "category": "two-documents",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-12",
+      "quote": "水獺無障礙驗收的負責人是陳映竹。"
+    },
+    {
+      "document": "en-12",
+      "quote": "Otter announces completed imports after a 650 ms debounce."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "陳映竹",
+        "Ying-Chu Chen"
+      ]
+    },
+    {
+      "accept": [
+        "650 ms",
+        "650ms",
+        "650 毫秒"
+      ]
+    }
+  ]
+}

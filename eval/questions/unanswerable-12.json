@@ -1,0 +1,12 @@
+{
+  "id": "unanswerable-12",
+  "question": "What is Otter's leased warehouse?",
+  "language": "en",
+  "category": "unanswerable",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "absence_probes": [
+    "Violet Nebula Depot"
+  ]
+}

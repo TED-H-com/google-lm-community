@@ -1,0 +1,22 @@
+{
+  "id": "cross-en-zh-05",
+  "question": "How many seats does Maple's test software licence include?",
+  "language": "en",
+  "category": "cross-en-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-05",
+      "quote": "楓樹軟體的測試授權提供 14 個席次。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "14",
+        "十四"
+      ]
+    }
+  ],
+  "translation": "楓樹軟體測試授權有幾個席次？"
+}

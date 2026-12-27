@@ -1,0 +1,12 @@
+{
+  "id": "unanswerable-01",
+  "question": "What is Tern's 2027 travel allowance?",
+  "language": "en",
+  "category": "unanswerable",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "absence_probes": [
+    "9137 travel credits"
+  ]
+}

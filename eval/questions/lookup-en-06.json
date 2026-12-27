@@ -1,0 +1,23 @@
+{
+  "id": "lookup-en-06",
+  "question": "How long does Quartz retain raw captures?",
+  "language": "en",
+  "category": "lookup-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-06",
+      "quote": "Quartz keeps raw captures for 83 days."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "83 days",
+        "83 天",
+        "83天",
+        "八十三天"
+      ]
+    }
+  ]
+}

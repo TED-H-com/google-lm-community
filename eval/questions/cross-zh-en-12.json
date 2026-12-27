@@ -1,0 +1,23 @@
+{
+  "id": "cross-zh-en-12",
+  "question": "Otter 匯入完成通知的去彈跳時間是多少？",
+  "language": "zh-Hant",
+  "category": "cross-zh-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-12",
+      "quote": "Otter announces completed imports after a 650 ms debounce."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "650 ms",
+        "650ms",
+        "650 毫秒"
+      ]
+    }
+  ],
+  "translation": "What debounce precedes Otter's completed-import announcement?"
+}

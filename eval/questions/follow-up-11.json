@@ -1,0 +1,26 @@
+{
+  "id": "follow-up-11",
+  "question": "What was the limit or schedule we agreed for it?",
+  "language": "en",
+  "category": "follow-up",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-11",
+      "quote": "Kestrel keeps 9 rollback checkpoints."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "9",
+        "nine",
+        "九"
+      ]
+    }
+  ],
+  "previous_turn": {
+    "question": "How many rollback checkpoints does Kestrel keep?",
+    "answer": "Let's check the Kestrel rollback before deciding."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "paraphrase-01",
+  "question": "When does the backlog become too stale to keep accepting work in Tern?",
+  "language": "en",
+  "category": "paraphrase",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-01",
+      "quote": "The Tern ingest queue must be paused when lag exceeds 17 minutes."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "17 minutes",
+        "17 分鐘",
+        "17分鐘",
+        "十七分鐘"
+      ]
+    }
+  ]
+}

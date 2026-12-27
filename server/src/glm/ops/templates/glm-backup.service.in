@@ -1,0 +1,23 @@
+# Managed by google-lm service install; format=1
+[Unit]
+Description=google-lm nightly notebook backup
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+@USER@
+Environment=@HOME@
+Environment=@PATH@
+Environment=@CONFIG@
+# glm reads service.env from GLM_CONFIG_DIR on startup.
+Environment=GLM_BACKUP_FILE_ONLY=1
+UnsetEnvironment=GLM_ARCHIVE_PASSPHRASE
+ExecStart=@EXEC@ archive backup --all --dir @BACKUP_DIR@ --keep @KEEP@ --json
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=no
+ReadWritePaths=@WRITABLE@ @BACKUP_PATH@
+PrivateTmp=yes
+TimeoutStartSec=6h

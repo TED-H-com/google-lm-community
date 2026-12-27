@@ -1,0 +1,22 @@
+{
+  "id": "colloquial-16",
+  "question": "Wren 校正那個壓力要設多少？",
+  "language": "zh-Hant",
+  "category": "colloquial",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-16",
+      "quote": "Wren calibration uses a 61 kPa reference pressure."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "61 kPa",
+        "61kPa",
+        "61 千帕"
+      ]
+    }
+  ]
+}

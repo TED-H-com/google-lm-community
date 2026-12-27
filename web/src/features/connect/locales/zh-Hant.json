@@ -1,0 +1,14 @@
+{
+  "connect.title": "連接工具",
+  "connect.intro": "從 AI 工具使用這本筆記本，搜尋來源、閱讀段落，並取得附有引用的回答。",
+  "connect.client": "選擇用戶端",
+  "connect.empty": "目前沒有可用的連線設定。",
+  "connect.copy": "複製設定",
+  "connect.copying": "複製中…",
+  "connect.copied": "已複製設定",
+  "connect.copyError": "無法複製。請選取設定內容，手動複製。",
+  "connect.configuration": "用戶端設定",
+  "connect.tokenHelp": "先在上方建立筆記本權杖，再替換設定中的權杖預留文字。讀取權限即可提問；需要儲存對話或新增來源時，再加入寫入權限。",
+  "connect.mcp": "MCP 端點",
+  "connect.openai": "OpenAI 相容基底網址"
+}

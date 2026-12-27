@@ -1,0 +1,20 @@
+{
+  "id": "simplified-input-09",
+  "question": "苍鹭上传失败要查哪个跟踪代码？",
+  "language": "zh-Hans",
+  "category": "simplified-input",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-09",
+      "quote": "蒼鷺上傳失敗的追蹤代碼是 UP-8042。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "UP-8042"
+      ]
+    }
+  ]
+}

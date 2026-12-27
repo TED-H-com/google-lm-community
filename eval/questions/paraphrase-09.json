@@ -1,0 +1,21 @@
+{
+  "id": "paraphrase-09",
+  "question": "At what file size will Heron refuse my transfer?",
+  "language": "en",
+  "category": "paraphrase",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-09",
+      "quote": "Heron rejects individual uploads larger than 29 MB."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "29 MB",
+        "29MB"
+      ]
+    }
+  ]
+}

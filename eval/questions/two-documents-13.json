@@ -1,0 +1,31 @@
+{
+  "id": "two-documents-13",
+  "question": "請分別回答：松木部署套件用哪個簽章識別碼？ Also: How long is Pine restricted to the canary group?",
+  "language": "mixed",
+  "category": "two-documents",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-13",
+      "quote": "松木部署套件的簽章識別碼為 SIG-9F21。"
+    },
+    {
+      "document": "en-13",
+      "quote": "Pine deploys only to the canary group during the first 22 minutes."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "SIG-9F21"
+      ]
+    },
+    {
+      "accept": [
+        "22 minutes",
+        "22 分鐘",
+        "22分鐘"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+/* Only the two token families; font binaries remain unmodified OFL dependencies. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../node_modules/@toeverything/theme/fonts/inter/Inter-VariableFont_slnt,wght.ttf")
+    format("truetype");
+}
+@font-face {
+  font-family: "Source Code Pro";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../node_modules/@toeverything/theme/fonts/source-code-pro/SourceCodePro-VariableFont_wght.ttf")
+    format("truetype");
+}

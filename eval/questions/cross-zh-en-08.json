@@ -1,0 +1,22 @@
+{
+  "id": "cross-zh-en-08",
+  "question": "落葉松維護在 UTC 幾點開始？",
+  "language": "zh-Hant",
+  "category": "cross-zh-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-08",
+      "quote": "Larch maintenance begins at 04:35 UTC."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "04:35",
+        "4:35"
+      ]
+    }
+  ],
+  "translation": "At what UTC time does Larch maintenance start?"
+}

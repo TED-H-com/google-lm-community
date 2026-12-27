@@ -1,0 +1,22 @@
+{
+  "id": "simplified-input-03",
+  "question": "港湾个人信息删除申请多久要完成？",
+  "language": "zh-Hans",
+  "category": "simplified-input",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-03",
+      "quote": "港灣的個資刪除申請須在 12 個工作天內完成。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "12 個工作天",
+        "12個工作天",
+        "12 business days"
+      ]
+    }
+  ]
+}

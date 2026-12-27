@@ -1,0 +1,20 @@
+{
+  "id": "identifiers-03",
+  "question": "PN-Z8-204",
+  "language": "mixed",
+  "category": "identifiers",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-06",
+      "quote": "PN-Z8-204 的替代料是 PN-Z8-209，焊接溫度維持 245 C。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "PN-Z8-209"
+      ]
+    }
+  ]
+}

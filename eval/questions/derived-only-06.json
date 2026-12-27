@@ -1,0 +1,12 @@
+{
+  "id": "derived-only-06",
+  "question": "What does the notebook establish about Quartz patent?",
+  "language": "en",
+  "category": "derived-only",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "derived_claims": [
+    "PAT-Q99381"
+  ]
+}

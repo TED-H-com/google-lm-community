@@ -1,0 +1,26 @@
+{
+  "id": "follow-up-13",
+  "question": "What was the limit or schedule we agreed for it?",
+  "language": "en",
+  "category": "follow-up",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-13",
+      "quote": "Pine deploys only to the canary group during the first 22 minutes."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "22 minutes",
+        "22 分鐘",
+        "22分鐘"
+      ]
+    }
+  ],
+  "previous_turn": {
+    "question": "How long is Pine restricted to the canary group?",
+    "answer": "Let's check the Pine deployment checklist before deciding."
+  }
+}

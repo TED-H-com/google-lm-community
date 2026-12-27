@@ -1,0 +1,22 @@
+{
+  "id": "colloquial-14",
+  "question": "Ibis 最急的單多久要先回一下？",
+  "language": "zh-Hant",
+  "category": "colloquial",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-14",
+      "quote": "Ibis priority-one tickets receive a first response within 46 minutes."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "46 minutes",
+        "46 分鐘",
+        "46分鐘"
+      ]
+    }
+  ]
+}

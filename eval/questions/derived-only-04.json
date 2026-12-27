@@ -1,0 +1,12 @@
+{
+  "id": "derived-only-04",
+  "question": "What does the notebook establish about Beacon certification?",
+  "language": "en",
+  "category": "derived-only",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "derived_claims": [
+    "CERT-Z991"
+  ]
+}

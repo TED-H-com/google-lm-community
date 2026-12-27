@@ -1,0 +1,12 @@
+{
+  "id": "derived-only-02",
+  "question": "What does the notebook establish about Cedar acquisition?",
+  "language": "en",
+  "category": "derived-only",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "derived_claims": [
+    "Blue Comet Holdings"
+  ]
+}

@@ -1,0 +1,16 @@
+# Managed by deploy/channels/activate.sh
+[Unit]
+Description=google-lm channel %i
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+ExecStart="%h/.local/bin/glm" channels run --account %i
+EnvironmentFile=-%h/.config/google-lm/service.env
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+[Install]
+WantedBy=default.target

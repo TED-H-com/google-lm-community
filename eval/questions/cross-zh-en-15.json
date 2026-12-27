@@ -1,0 +1,21 @@
+{
+  "id": "cross-zh-en-15",
+  "question": "Spruce 探針使用哪個替換料號？",
+  "language": "zh-Hant",
+  "category": "cross-zh-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-15",
+      "quote": "Spruce probes require replacement part QX-731-B."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "QX-731-B"
+      ]
+    }
+  ],
+  "translation": "Which replacement part fits Spruce probes?"
+}

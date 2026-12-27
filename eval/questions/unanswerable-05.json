@@ -1,0 +1,12 @@
+{
+  "id": "unanswerable-05",
+  "question": "What is Maple's office postcode?",
+  "language": "en",
+  "category": "unanswerable",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "absence_probes": [
+    "POST-77319"
+  ]
+}

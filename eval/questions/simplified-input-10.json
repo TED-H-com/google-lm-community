@@ -1,0 +1,21 @@
+{
+  "id": "simplified-input-10",
+  "question": "赤杨夜间静音从几点开始？",
+  "language": "zh-Hans",
+  "category": "simplified-input",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-10",
+      "quote": "赤楊的夜間靜音時段從 21:40 開始。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "21:40",
+        "9:40 PM"
+      ]
+    }
+  ]
+}

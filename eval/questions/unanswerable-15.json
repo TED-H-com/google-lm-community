@@ -1,0 +1,12 @@
+{
+  "id": "unanswerable-15",
+  "question": "What is Spruce's 2028 fleet size?",
+  "language": "en",
+  "category": "unanswerable",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "absence_probes": [
+    "739 delivery vans"
+  ]
+}

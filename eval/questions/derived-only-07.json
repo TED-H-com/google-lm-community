@@ -1,0 +1,12 @@
+{
+  "id": "derived-only-07",
+  "question": "What does the notebook establish about Finch warranty?",
+  "language": "en",
+  "category": "derived-only",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "derived_claims": [
+    "Lifetime Platinum"
+  ]
+}

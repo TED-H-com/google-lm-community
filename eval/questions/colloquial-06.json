@@ -1,0 +1,23 @@
+{
+  "id": "colloquial-06",
+  "question": "Quartz 原始資料留幾天啊？",
+  "language": "zh-Hant",
+  "category": "colloquial",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-06",
+      "quote": "Quartz keeps raw captures for 83 days."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "83 days",
+        "83 天",
+        "83天",
+        "八十三天"
+      ]
+    }
+  ]
+}

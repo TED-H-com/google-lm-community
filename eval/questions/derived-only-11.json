@@ -1,0 +1,12 @@
+{
+  "id": "derived-only-11",
+  "question": "What does the notebook establish about Kestrel audit score?",
+  "language": "en",
+  "category": "derived-only",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "derived_claims": [
+    "99.731 percent"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "colloquial-09",
+  "question": "Heron 一個檔太大傳不上去，上限多少？",
+  "language": "zh-Hant",
+  "category": "colloquial",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-09",
+      "quote": "Heron rejects individual uploads larger than 29 MB."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "29 MB",
+        "29MB"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "cross-en-zh-01",
+  "question": "On which day is Tern's manual review scheduled?",
+  "language": "en",
+  "category": "cross-en-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-01",
+      "quote": "燕鷗的人工審閱固定在每週三下午兩點。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "週三",
+        "星期三",
+        "Wednesday"
+      ]
+    }
+  ],
+  "translation": "燕鷗的人工審閱排在哪一天？"
+}

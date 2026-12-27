@@ -1,0 +1,33 @@
+{
+  "id": "two-documents-16",
+  "question": "請分別回答：鷦鷯校正後參考樣本要靜置多久？ Also: What reference pressure does Wren calibration use?",
+  "language": "mixed",
+  "category": "two-documents",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-16",
+      "quote": "鷦鷯校正完成後，參考樣本須靜置 52 分鐘。"
+    },
+    {
+      "document": "en-16",
+      "quote": "Wren calibration uses a 61 kPa reference pressure."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "52 分鐘",
+        "52分鐘",
+        "52 minutes"
+      ]
+    },
+    {
+      "accept": [
+        "61 kPa",
+        "61kPa",
+        "61 千帕"
+      ]
+    }
+  ]
+}

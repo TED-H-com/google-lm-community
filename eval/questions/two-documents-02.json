@@ -1,0 +1,34 @@
+{
+  "id": "two-documents-02",
+  "question": "請分別回答：青杉資料庫備援切換目標多久？ Also: How often are Cedar signing keys rotated?",
+  "language": "mixed",
+  "category": "two-documents",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-02",
+      "quote": "青杉資料庫的備援切換目標為 95 秒。"
+    },
+    {
+      "document": "en-02",
+      "quote": "Cedar signing keys rotate every 41 days."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "95 秒",
+        "95秒",
+        "95 seconds"
+      ]
+    },
+    {
+      "accept": [
+        "41 days",
+        "41 天",
+        "41天",
+        "四十一天"
+      ]
+    }
+  ]
+}

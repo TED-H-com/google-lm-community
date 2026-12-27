@@ -1,0 +1,21 @@
+{
+  "id": "simplified-input-12",
+  "question": "水獭无障碍验收负责人是谁？",
+  "language": "zh-Hans",
+  "category": "simplified-input",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-12",
+      "quote": "水獺無障礙驗收的負責人是陳映竹。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "陳映竹",
+        "Ying-Chu Chen"
+      ]
+    }
+  ]
+}

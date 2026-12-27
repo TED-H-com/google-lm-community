@@ -1,0 +1,23 @@
+{
+  "id": "colloquial-01",
+  "question": "Tern 排隊卡多久要先停匯入啊？",
+  "language": "zh-Hant",
+  "category": "colloquial",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-01",
+      "quote": "The Tern ingest queue must be paused when lag exceeds 17 minutes."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "17 minutes",
+        "17 分鐘",
+        "17分鐘",
+        "十七分鐘"
+      ]
+    }
+  ]
+}

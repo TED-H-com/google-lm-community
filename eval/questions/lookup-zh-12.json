@@ -1,0 +1,21 @@
+{
+  "id": "lookup-zh-12",
+  "question": "水獺無障礙驗收由誰負責？",
+  "language": "zh-Hant",
+  "category": "lookup-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-12",
+      "quote": "水獺無障礙驗收的負責人是陳映竹。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "陳映竹",
+        "Ying-Chu Chen"
+      ]
+    }
+  ]
+}

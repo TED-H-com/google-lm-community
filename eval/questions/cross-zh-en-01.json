@@ -1,0 +1,24 @@
+{
+  "id": "cross-zh-en-01",
+  "question": "燕鷗匯入佇列延遲多久必須暫停？",
+  "language": "zh-Hant",
+  "category": "cross-zh-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-01",
+      "quote": "The Tern ingest queue must be paused when lag exceeds 17 minutes."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "17 minutes",
+        "17 分鐘",
+        "17分鐘",
+        "十七分鐘"
+      ]
+    }
+  ],
+  "translation": "At what queue lag must Tern ingestion pause?"
+}

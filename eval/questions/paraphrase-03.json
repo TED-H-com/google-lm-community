@@ -1,0 +1,23 @@
+{
+  "id": "paraphrase-03",
+  "question": "If I send someone a Harbor download package, when will that package stop being usable?",
+  "language": "en",
+  "category": "paraphrase",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-03",
+      "quote": "Harbor export bundles expire after 73 hours."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "73 hours",
+        "73 小時",
+        "73小時",
+        "七十三小時"
+      ]
+    }
+  ]
+}

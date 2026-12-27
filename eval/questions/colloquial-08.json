@@ -1,0 +1,21 @@
+{
+  "id": "colloquial-08",
+  "question": "Larch 維護到底幾點開跑？",
+  "language": "zh-Hant",
+  "category": "colloquial",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-08",
+      "quote": "Larch maintenance begins at 04:35 UTC."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "04:35",
+        "4:35"
+      ]
+    }
+  ]
+}

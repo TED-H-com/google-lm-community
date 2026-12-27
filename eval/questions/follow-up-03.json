@@ -1,0 +1,27 @@
+{
+  "id": "follow-up-03",
+  "question": "What was the limit or schedule we agreed for it?",
+  "language": "en",
+  "category": "follow-up",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-03",
+      "quote": "Harbor export bundles expire after 73 hours."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "73 hours",
+        "73 小時",
+        "73小時",
+        "七十三小時"
+      ]
+    }
+  ],
+  "previous_turn": {
+    "question": "When do Harbor export bundles expire?",
+    "answer": "Let's check the Harbor export policy before deciding."
+  }
+}

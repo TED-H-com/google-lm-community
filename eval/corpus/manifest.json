@@ -1,0 +1,386 @@
+[
+  {
+    "id": "en-01",
+    "path": "en-01.pdf",
+    "title": "Tern incident playbook",
+    "language": "en",
+    "provenance": "original",
+    "kind": "runbook"
+  },
+  {
+    "id": "en-02",
+    "path": "en-02.md",
+    "title": "Cedar key rotation",
+    "language": "en",
+    "provenance": "original",
+    "kind": "design"
+  },
+  {
+    "id": "en-03",
+    "path": "en-03.md",
+    "title": "Harbor export policy",
+    "language": "en",
+    "provenance": "original",
+    "kind": "policy"
+  },
+  {
+    "id": "en-04",
+    "path": "en-04.html",
+    "title": "Beacon design review",
+    "language": "en",
+    "provenance": "original",
+    "kind": "meeting-notes"
+  },
+  {
+    "id": "en-05",
+    "path": "en-05.md",
+    "title": "Maple recovery FAQ",
+    "language": "en",
+    "provenance": "original",
+    "kind": "faq"
+  },
+  {
+    "id": "en-06",
+    "path": "en-06.md",
+    "title": "Quartz retention design",
+    "language": "en",
+    "provenance": "original",
+    "kind": "design"
+  },
+  {
+    "id": "en-07",
+    "path": "en-07.docx",
+    "title": "Finch interview",
+    "language": "en",
+    "provenance": "original",
+    "kind": "transcript"
+  },
+  {
+    "id": "en-08",
+    "path": "en-08.md",
+    "title": "Larch maintenance memo",
+    "language": "en",
+    "provenance": "original",
+    "kind": "runbook"
+  },
+  {
+    "id": "en-09",
+    "path": "en-09.md",
+    "title": "Heron upload guide",
+    "language": "en",
+    "provenance": "original",
+    "kind": "how-to"
+  },
+  {
+    "id": "en-10",
+    "path": "en-10.md",
+    "title": "Alder dispatch note",
+    "language": "en",
+    "provenance": "original",
+    "kind": "meeting-notes"
+  },
+  {
+    "id": "en-11",
+    "path": "en-11.md",
+    "title": "Kestrel rollback",
+    "language": "en",
+    "provenance": "original",
+    "kind": "runbook"
+  },
+  {
+    "id": "en-12",
+    "path": "en-12.md",
+    "title": "Otter accessibility audit",
+    "language": "en",
+    "provenance": "original",
+    "kind": "meeting-notes"
+  },
+  {
+    "id": "en-13",
+    "path": "en-13.md",
+    "title": "Pine deployment checklist",
+    "language": "en",
+    "provenance": "original",
+    "kind": "runbook"
+  },
+  {
+    "id": "en-14",
+    "path": "en-14.md",
+    "title": "Ibis support policy",
+    "language": "en",
+    "provenance": "original",
+    "kind": "policy"
+  },
+  {
+    "id": "en-15",
+    "path": "en-15.md",
+    "title": "Spruce procurement note",
+    "language": "en",
+    "provenance": "original",
+    "kind": "design"
+  },
+  {
+    "id": "en-16",
+    "path": "en-16.md",
+    "title": "Wren calibration record",
+    "language": "en",
+    "provenance": "original",
+    "kind": "short-note"
+  },
+  {
+    "id": "zh-01",
+    "path": "zh-01.md",
+    "title": "燕鷗排程會議",
+    "language": "zh-Hant",
+    "provenance": "original",
+    "kind": "meeting-notes"
+  },
+  {
+    "id": "zh-02",
+    "path": "zh-02.pdf",
+    "title": "青杉資料庫備援",
+    "language": "zh-Hant",
+    "provenance": "original",
+    "kind": "design"
+  },
+  {
+    "id": "zh-03",
+    "path": "zh-03.md",
+    "title": "港灣個資政策",
+    "language": "zh-Hant",
+    "provenance": "original",
+    "kind": "policy"
+  },
+  {
+    "id": "zh-04",
+    "path": "zh-04.md",
+    "title": "燈塔值班交接",
+    "language": "zh-Hant",
+    "provenance": "original",
+    "kind": "runbook"
+  },
+  {
+    "id": "zh-05",
+    "path": "zh-05.html",
+    "title": "楓樹軟體授權問答",
+    "language": "zh-Hant",
+    "provenance": "original",
+    "kind": "faq"
+  },
+  {
+    "id": "zh-06",
+    "path": "zh-06.md",
+    "title": "石英網路故障手冊",
+    "language": "zh-Hant",
+    "provenance": "original",
+    "kind": "runbook"
+  },
+  {
+    "id": "zh-07",
+    "path": "zh-07.md",
+    "title": "雀鳥訪談逐字稿",
+    "language": "zh-Hant",
+    "provenance": "original",
+    "kind": "transcript"
+  },
+  {
+    "id": "zh-08",
+    "path": "zh-08.md",
+    "title": "落葉松維護公告",
+    "language": "zh-Hant",
+    "provenance": "original",
+    "kind": "runbook"
+  },
+  {
+    "id": "zh-09",
+    "path": "zh-09.md",
+    "title": "蒼鷺上傳教學",
+    "language": "zh-Hant",
+    "provenance": "original",
+    "kind": "how-to"
+  },
+  {
+    "id": "zh-10",
+    "path": "zh-10.md",
+    "title": "赤楊通知決議",
+    "language": "zh-Hant",
+    "provenance": "original",
+    "kind": "meeting-notes"
+  },
+  {
+    "id": "zh-11",
+    "path": "zh-11.md",
+    "title": "紅隼版本回復",
+    "language": "zh-Hant",
+    "provenance": "original",
+    "kind": "runbook"
+  },
+  {
+    "id": "zh-12",
+    "path": "zh-12.md",
+    "title": "水獺無障礙驗收",
+    "language": "zh-Hant",
+    "provenance": "original",
+    "kind": "meeting-notes"
+  },
+  {
+    "id": "zh-13",
+    "path": "zh-13.md",
+    "title": "松木部署注意事項",
+    "language": "zh-Hant",
+    "provenance": "original",
+    "kind": "runbook"
+  },
+  {
+    "id": "zh-14",
+    "path": "zh-14.md",
+    "title": "朱鷺客服規範",
+    "language": "zh-Hant",
+    "provenance": "original",
+    "kind": "policy"
+  },
+  {
+    "id": "zh-15",
+    "path": "zh-15.md",
+    "title": "雲杉採購追蹤",
+    "language": "zh-Hant",
+    "provenance": "original",
+    "kind": "design"
+  },
+  {
+    "id": "zh-16",
+    "path": "zh-16.md",
+    "title": "鷦鷯校正便條",
+    "language": "zh-Hant",
+    "provenance": "original",
+    "kind": "short-note"
+  },
+  {
+    "id": "mix-01",
+    "path": "mix-01.md",
+    "title": "Drift v1.4 release notes",
+    "language": "mixed",
+    "provenance": "original",
+    "kind": "release-notes"
+  },
+  {
+    "id": "mix-02",
+    "path": "mix-02.md",
+    "title": "Drift v2.0 release notes",
+    "language": "mixed",
+    "provenance": "original",
+    "kind": "release-notes"
+  },
+  {
+    "id": "mix-03",
+    "path": "mix-03.md",
+    "title": "Sensor selection comparison / 感測器比較",
+    "language": "mixed",
+    "provenance": "original",
+    "kind": "comparison-table"
+  },
+  {
+    "id": "mix-04",
+    "path": "mix-04.md",
+    "title": "Oracle 索引實驗",
+    "language": "mixed",
+    "provenance": "original",
+    "kind": "design"
+  },
+  {
+    "id": "mix-05",
+    "path": "mix-05.md",
+    "title": "外部連結設定",
+    "language": "mixed",
+    "provenance": "original",
+    "kind": "runbook"
+  },
+  {
+    "id": "mix-06",
+    "path": "mix-06.md",
+    "title": "晶片替換筆記",
+    "language": "mixed",
+    "provenance": "original",
+    "kind": "design"
+  },
+  {
+    "id": "mix-07",
+    "path": "mix-07.md",
+    "title": "CLI 操作教學",
+    "language": "mixed",
+    "provenance": "original",
+    "kind": "how-to"
+  },
+  {
+    "id": "mix-08",
+    "path": "mix-08.html",
+    "title": "監控閾值 FAQ",
+    "language": "mixed",
+    "provenance": "original",
+    "kind": "faq"
+  },
+  {
+    "id": "mix-09",
+    "path": "mix-09.md",
+    "title": "Unicode 交接",
+    "language": "mixed",
+    "provenance": "original",
+    "kind": "runbook"
+  },
+  {
+    "id": "mix-10",
+    "path": "mix-10.md",
+    "title": "上線會議逐字稿",
+    "language": "mixed",
+    "provenance": "original",
+    "kind": "transcript"
+  },
+  {
+    "id": "mix-11",
+    "path": "mix-11.pdf",
+    "title": "PDF 校正紀錄",
+    "language": "mixed",
+    "provenance": "original",
+    "kind": "runbook"
+  },
+  {
+    "id": "mix-12",
+    "path": "mix-12.md",
+    "title": "備援短箋",
+    "language": "mixed",
+    "provenance": "original",
+    "kind": "short-note"
+  },
+  {
+    "id": "mix-13",
+    "path": "mix-13.csv",
+    "title": "CSV 清單",
+    "language": "mixed",
+    "provenance": "original",
+    "kind": "comparison-table"
+  },
+  {
+    "id": "mix-14",
+    "path": "mix-14.pdf",
+    "title": "四十頁容量報告",
+    "language": "mixed",
+    "provenance": "original",
+    "kind": "long-report"
+  },
+  {
+    "id": "mix-15",
+    "path": "mix-15.md",
+    "title": "近似段落事故檢討",
+    "language": "mixed",
+    "provenance": "original",
+    "kind": "meeting-notes"
+  },
+  {
+    "id": "mix-16",
+    "path": "mix-16.md",
+    "title": "AI summary with unsupported additions",
+    "language": "mixed",
+    "provenance": "derived",
+    "kind": "summary"
+  }
+]

@@ -1,0 +1,4 @@
+record,field,value
+CSV-X61,encoding,UTF-8
+CSV-X62,timeout,45s
+CSV-X63,compression,zstd

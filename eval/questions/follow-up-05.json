@@ -1,0 +1,26 @@
+{
+  "id": "follow-up-05",
+  "question": "What was the limit or schedule we agreed for it?",
+  "language": "en",
+  "category": "follow-up",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-05",
+      "quote": "Maple restore drills happen on the second Thursday of each month."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "second Thursday",
+        "第二個星期四",
+        "第二個週四"
+      ]
+    }
+  ],
+  "previous_turn": {
+    "question": "When does Maple rehearse a restore?",
+    "answer": "Let's check the Maple recovery FAQ before deciding."
+  }
+}

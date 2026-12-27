@@ -1,0 +1,24 @@
+{
+  "id": "follow-up-15",
+  "question": "What was the limit or schedule we agreed for it?",
+  "language": "en",
+  "category": "follow-up",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-15",
+      "quote": "Spruce probes require replacement part QX-731-B."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "QX-731-B"
+      ]
+    }
+  ],
+  "previous_turn": {
+    "question": "Which replacement part fits Spruce probes?",
+    "answer": "Let's check the Spruce procurement note before deciding."
+  }
+}

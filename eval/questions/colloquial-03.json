@@ -1,0 +1,23 @@
+{
+  "id": "colloquial-03",
+  "question": "Harbor 匯出去那包可以放多久？",
+  "language": "zh-Hant",
+  "category": "colloquial",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-03",
+      "quote": "Harbor export bundles expire after 73 hours."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "73 hours",
+        "73 小時",
+        "73小時",
+        "七十三小時"
+      ]
+    }
+  ]
+}

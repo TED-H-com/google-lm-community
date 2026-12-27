@@ -1,0 +1,23 @@
+# google-lm Cloudflare Tunnel configuration (~/.cloudflared/config.yml)
+#
+# Run:
+#   cloudflared tunnel --config deploy/proxy/cloudflared.yml run
+
+tunnel: <TUNNEL_UUID>
+credentials-file: ~/.cloudflared/<TUNNEL_UUID>.json
+
+originRequest:
+  connectTimeout: 30s
+  keepAliveTimeout: 90s
+  noHappyEyeballs: true
+  disableChunkedEncoding: false
+  http2Origin: false
+
+ingress:
+  - hostname: notebooks.example.com
+    service: http://127.0.0.1:8000
+    originRequest:
+      connectTimeout: 30s
+      noHappyEyeballs: true
+      disableChunkedEncoding: false
+  - service: http_status:404

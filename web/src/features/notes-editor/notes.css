@@ -1,0 +1,380 @@
+.notes-screen {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--glm-source-width) minmax(0, 1fr);
+  background: var(--glm-bg);
+  overflow: hidden;
+}
+.notes-screen .note-library {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--glm-border);
+  background: var(--glm-bg-panel);
+}
+.note-library .panel-header {
+  justify-content: space-between;
+  gap: var(--glm-s2);
+}
+.note-list-filters {
+  display: grid;
+  gap: var(--glm-s2);
+  padding: var(--glm-s3) var(--glm-s4);
+  border-bottom: 1px solid var(--glm-border);
+}
+.note-list-filters input,
+.note-list-filters select {
+  width: 100%;
+  min-width: 0;
+}
+.note-list-scroll {
+  overflow: auto;
+  padding: var(--glm-s2);
+  flex: 1;
+  min-height: 0;
+}
+.note-list-item {
+  display: flex;
+  border-radius: var(--glm-r1);
+  align-items: center;
+}
+.note-list-item.selected,
+.note-list-item:hover {
+  background: var(--glm-bg-hover);
+}
+.note-list-item .note-row {
+  flex: 1;
+  min-width: 0;
+  padding: var(--glm-s2);
+  text-align: left;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.note-list-item .note-row > span {
+  min-width: 0;
+  display: grid;
+  gap: var(--glm-s1);
+}
+.note-list-item .note-row strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--glm-ui);
+  font-weight: 500;
+}
+.note-pin {
+  flex: none;
+  padding: var(--glm-s1);
+  min-width: var(--glm-control);
+}
+.note-open-page {
+  display: block;
+  padding: var(--glm-s3) var(--glm-s4);
+  border-top: 1px solid var(--glm-border);
+  font-size: var(--glm-caption);
+}
+.note-editor-view {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--glm-bg);
+}
+.note-editor-view > .panel-header {
+  gap: var(--glm-s2);
+  flex-wrap: wrap;
+  height: auto;
+  min-height: var(--glm-header);
+}
+.note-save-status {
+  font-size: var(--glm-caption);
+  color: var(--glm-text-2);
+  flex: 1;
+}
+.note-editor-scroll {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.note-title-row {
+  padding: var(--glm-s6) var(--glm-s6) var(--glm-s3);
+  max-width: var(--glm-settings-width);
+}
+.note-title-row label {
+  width: 100%;
+}
+.note-title-row .note-title {
+  font-size: var(--glm-title);
+  font-weight: 600;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  height: auto;
+  padding: var(--glm-s1) 0;
+  border-radius: 0;
+}
+.note-tools {
+  padding: 0 var(--glm-s6) var(--glm-s3);
+  display: flex;
+  align-items: center;
+  gap: var(--glm-s3);
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--glm-border);
+}
+.note-tools .tabs {
+  margin: 0;
+  flex: none;
+}
+.note-tools .row {
+  gap: var(--glm-s1);
+}
+.note-writing-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  min-height: 400px;
+}
+.note-writing {
+  min-width: 0;
+  padding: var(--glm-s6);
+  max-width: var(--glm-settings-width);
+  overflow-wrap: anywhere;
+}
+.note-context {
+  padding: var(--glm-s6) var(--glm-s4);
+  border-left: 1px solid var(--glm-border);
+  font-size: var(--glm-caption);
+}
+.note-context details + details {
+  margin-top: var(--glm-s6);
+}
+.note-context summary {
+  font-weight: 500;
+  margin-bottom: var(--glm-s2);
+  cursor: pointer;
+}
+.note-context button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  overflow-wrap: anywhere;
+  height: auto;
+  min-height: var(--glm-control);
+}
+.note-context p {
+  margin-top: var(--glm-s2);
+}
+.note-markdown {
+  width: 100%;
+  min-height: 480px;
+  resize: vertical;
+  font-family: var(--glm-font-mono);
+  font-size: var(--glm-code);
+  line-height: 1.75;
+  background: var(--glm-bg);
+  padding: var(--glm-s3);
+}
+.note-editor-view > .panel-footer {
+  justify-content: space-between;
+  gap: var(--glm-s2);
+}
+.note-editor-view .managed-note {
+  margin: 0 var(--glm-s6) var(--glm-s4);
+  font-size: var(--glm-ui);
+}
+.note-passage-results {
+  max-height: 360px;
+  overflow: auto;
+  display: grid;
+  gap: var(--glm-s2);
+  margin-top: var(--glm-s3);
+}
+.note-passage-result {
+  display: grid;
+  gap: var(--glm-s2);
+  text-align: left;
+  height: auto;
+  white-space: normal;
+  padding: var(--glm-s3);
+  font-size: var(--glm-ui);
+  background: var(--glm-bg-panel);
+}
+.note-passage-result > span:last-child {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.75;
+}
+.note-passage-view {
+  padding: var(--glm-s6);
+  max-width: var(--glm-settings-width);
+  margin: auto;
+  overflow: auto;
+  height: 100%;
+}
+.note-passage-view h1 {
+  font-size: var(--glm-section);
+}
+.note-passage-view blockquote,
+.note-quote-preview {
+  white-space: pre-wrap;
+  line-height: 1.75;
+  background: var(--glm-bg-code);
+  padding: var(--glm-s4);
+  margin: var(--glm-s4) 0;
+  max-height: 360px;
+  overflow: auto;
+  border-left: 2px solid var(--glm-highlight-bar);
+}
+.note-source-tools {
+  margin-top: var(--glm-s6);
+  padding-top: var(--glm-s4);
+  border-top: 1px solid var(--glm-border);
+}
+.note-source-tools h3 {
+  font-size: var(--glm-ui);
+  margin: var(--glm-s4) 0 var(--glm-s2);
+}
+.note-source-tools > a {
+  display: block;
+  font-size: var(--glm-ui);
+  padding: var(--glm-s1) 0;
+}
+.note-conflict-preview {
+  max-height: 320px;
+  overflow: auto;
+}
+.note-conflict-preview h3 {
+  font-size: var(--glm-ui);
+  margin: var(--glm-s3) 0;
+}
+.note-conflict-preview pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--glm-code);
+  background: var(--glm-bg-code);
+  padding: var(--glm-s3);
+}
+.notes-compact {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.notes-compact .note-library {
+  height: 100%;
+  border: 0;
+}
+.notes-compact .note-editor-view {
+  height: 100%;
+}
+.notes-compact .note-writing-layout {
+  display: block;
+  min-height: 0;
+}
+.notes-compact .note-context {
+  border-left: 0;
+  border-top: 1px solid var(--glm-border);
+  padding: var(--glm-s4);
+}
+.notes-compact .note-context details {
+  display: inline-block;
+  vertical-align: top;
+  width: 50%;
+  margin: 0;
+}
+.notes-compact .note-writing {
+  padding: var(--glm-s4);
+}
+.notes-compact .note-title-row {
+  padding: var(--glm-s4);
+}
+.notes-compact .note-tools {
+  padding: 0 var(--glm-s4) var(--glm-s3);
+}
+@media (max-width: 1100px) {
+  .note-writing-layout {
+    display: block;
+  }
+  .note-context {
+    border-left: 0;
+    border-top: 1px solid var(--glm-border);
+    display: flex;
+    gap: var(--glm-s6);
+  }
+  .note-context details {
+    width: 50%;
+    margin-top: 0 !important;
+  }
+}
+@media (max-width: 767px) {
+  .notes-screen {
+    display: flex;
+    flex-direction: column;
+  }
+  .notes-screen .note-library {
+    height: 100%;
+    border: 0;
+  }
+  .notes-screen.is-empty > .note-library {
+    height: auto;
+    flex: 0 0 auto;
+  }
+  .notes-screen.is-empty .note-list-scroll {
+    display: none;
+  }
+  .notes-screen:not(.is-empty) > .note-welcome {
+    display: none;
+  }
+  .notes-screen.has-note > .note-library {
+    display: none;
+  }
+  .notes-screen .note-editor-view {
+    height: 100%;
+  }
+  .note-writing,
+  .note-title-row,
+  .note-tools {
+    padding-left: var(--glm-s4);
+    padding-right: var(--glm-s4);
+  }
+  .note-title-row {
+    padding-top: var(--glm-s4);
+  }
+  .note-tools {
+    gap: var(--glm-s2);
+  }
+  .note-tools button {
+    min-height: var(--glm-control);
+  }
+  .note-writing {
+    padding-left: var(--glm-s6);
+  }
+  .note-editor-view > .panel-footer > .caption {
+    display: none;
+  }
+  .note-editor-view > .panel-footer {
+    justify-content: flex-end;
+  }
+  .note-context {
+    padding: var(--glm-s4);
+  }
+  .note-markdown {
+    font-size: var(--glm-reading);
+  }
+  .note-passage-view {
+    padding: var(--glm-s4);
+  }
+  .note-library .note-row,
+  .note-context button {
+    min-height: var(--glm-touch);
+  }
+}
+
+.note-passage-view mark {
+  background: var(--glm-highlight);
+  color: var(--glm-text);
+}

@@ -1,0 +1,21 @@
+{
+  "id": "colloquial-07",
+  "question": "Finch 沒網路時快取多大啊？",
+  "language": "zh-Hant",
+  "category": "colloquial",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-07",
+      "quote": "Finch field readers have a 256 MB offline cache."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "256 MB",
+        "256MB"
+      ]
+    }
+  ]
+}

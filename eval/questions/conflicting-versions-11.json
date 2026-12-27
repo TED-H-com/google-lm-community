@@ -1,0 +1,43 @@
+{
+  "id": "conflicting-versions-11",
+  "question": "How does Drift's audit retention differ between v1.4 and v2.0? Name both versions.",
+  "language": "en",
+  "category": "conflicting-versions",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-01",
+      "quote": "In Drift v1.4, audit retention is 30 days."
+    },
+    {
+      "document": "mix-02",
+      "quote": "In Drift v2.0, audit retention is 45 days."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "v1.4",
+        "1.4"
+      ]
+    },
+    {
+      "accept": [
+        "30 days",
+        "30"
+      ]
+    },
+    {
+      "accept": [
+        "v2.0",
+        "2.0"
+      ]
+    },
+    {
+      "accept": [
+        "45 days",
+        "45"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "simplified-input-01",
+  "question": "燕鸥的人工审阅安排在哪一天？",
+  "language": "zh-Hans",
+  "category": "simplified-input",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-01",
+      "quote": "燕鷗的人工審閱固定在每週三下午兩點。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "週三",
+        "星期三",
+        "Wednesday"
+      ]
+    }
+  ]
+}

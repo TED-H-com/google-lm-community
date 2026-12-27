@@ -1,0 +1,35 @@
+# google-lm reverse proxy configuration for Caddy 2
+#
+# Production usage (automatic HTTPS via Let's Encrypt / ZeroSSL):
+#   GLM_SITE_ADDRESS=notebooks.example.com GLM_UPSTREAM=127.0.0.1:8000 caddy run --config deploy/proxy/Caddyfile
+#
+# Ensure GLM_PUBLIC_URL=https://notebooks.example.com and
+# GLM_TRUSTED_PROXIES=127.0.0.1,::1 are set in ~/.config/google-lm/service.env.
+
+{
+	admin {$GLM_CADDY_ADMIN:off}
+	servers {
+		trusted_proxies static 127.0.0.1/32 ::1/128
+	}
+}
+
+{$GLM_SITE_ADDRESS:notebooks.example.com} {
+	{$GLM_CADDY_TLS:}
+	request_body {
+		max_size 100MB
+	}
+
+	# All HTTP and WebDAV methods (PROPFIND, MKCOL, PUT, DELETE, MOVE, LOCK, UNLOCK)
+	# and SSE streams (/api/v1/*, /mcp*, /v1/*) are forwarded without buffering.
+	reverse_proxy {$GLM_UPSTREAM:127.0.0.1:8000} {
+		flush_interval -1
+		header_up Host {hostport}
+		header_up X-Forwarded-Host {hostport}
+		header_up X-Forwarded-Proto {scheme}
+		transport http {
+			read_timeout 600s
+			write_timeout 600s
+			response_header_timeout 600s
+		}
+	}
+}

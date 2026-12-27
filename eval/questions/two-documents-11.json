@@ -1,0 +1,33 @@
+{
+  "id": "two-documents-11",
+  "question": "請分別回答：紅隼回復後要觀察多久？ Also: How many rollback checkpoints does Kestrel keep?",
+  "language": "mixed",
+  "category": "two-documents",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-11",
+      "quote": "紅隼回復後須觀察 34 分鐘才可關閉事件。"
+    },
+    {
+      "document": "en-11",
+      "quote": "Kestrel keeps 9 rollback checkpoints."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "34 分鐘",
+        "34分鐘",
+        "34 minutes"
+      ]
+    },
+    {
+      "accept": [
+        "9",
+        "nine",
+        "九"
+      ]
+    }
+  ]
+}

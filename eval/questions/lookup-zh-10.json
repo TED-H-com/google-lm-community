@@ -1,0 +1,21 @@
+{
+  "id": "lookup-zh-10",
+  "question": "赤楊夜間靜音從幾點開始？",
+  "language": "zh-Hant",
+  "category": "lookup-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-10",
+      "quote": "赤楊的夜間靜音時段從 21:40 開始。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "21:40",
+        "9:40 PM"
+      ]
+    }
+  ]
+}

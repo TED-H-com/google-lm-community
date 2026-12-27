@@ -1,0 +1,68 @@
+name: Production package smoke
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/package-smoke.yml'
+      - 'deploy/**'
+      - 'server/**'
+      - 'web/**'
+      - '*.example.toml'
+
+permissions:
+  contents: read
+
+jobs:
+  package-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: astral-sh/setup-uv@6ee6290f1cbc4156c0bdd66691b2c144ef8df19a # v7.4.0
+        with:
+          enable-cache: false
+      - name: Install pnpm and verify toolchain
+        run: |
+          npm install --prefix "$RUNNER_TEMP/glm-tools" --no-save pnpm@10.34.0
+          echo "$RUNNER_TEMP/glm-tools/node_modules/.bin" >> "$GITHUB_PATH"
+          node --version
+          uv --version
+      - name: Install and inspect the production bundle
+        shell: bash
+        run: |
+          scratch=$(mktemp -d)
+          trap 'rm -rf -- "$scratch"' EXIT
+          export HOME="$scratch/home"
+          export GLM_CONFIG_DIR="$HOME/.config/google-lm"
+          export GLM_INSTALL_ROOT="$HOME/.local/share/google-lm"
+          export UV_PYTHON_INSTALL_DIR="$scratch/python"
+          export UV_PYTHON_PREFERENCE=only-managed
+          mkdir -m 700 "$HOME"
+          pnpm --version
+          uv python install "$(cat server/.python-version)"
+          test ! -e web/dist
+          time bash deploy/install.sh
+          release="$GLM_INSTALL_ROOT/current"
+          test -x "$HOME/.local/bin/glm"
+          package=$("$release/bin/python" -c 'import glm; from pathlib import Path; print(Path(glm.__file__).resolve().parent)')
+          test -s "$package/web_dist/index.html"
+          diff -qr --exclude=build-info.json web/dist "$package/web_dist"
+          test "$(stat -c %a "$GLM_CONFIG_DIR")" = 700
+          test "$(stat -c %a "$GLM_CONFIG_DIR/service.env")" = 600
+          "$HOME/.local/bin/glm" version --json
+          "$release/bin/python" - "$package/build-info.json" "$(git rev-parse HEAD)" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          stamp = json.loads(Path(sys.argv[1]).read_text())
+          assert stamp["commit"] == stamp["web_commit"] == sys.argv[2], stamp
+          assert stamp["web_built_at"], stamp
+          PY

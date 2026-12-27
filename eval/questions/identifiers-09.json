@@ -1,0 +1,21 @@
+{
+  "id": "identifiers-09",
+  "question": "FAIL-R28",
+  "language": "mixed",
+  "category": "identifiers",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-12",
+      "quote": "FAIL-R28 的 standby region 是 Osaka，不是 Tokyo。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "Osaka",
+        "大阪"
+      ]
+    }
+  ]
+}

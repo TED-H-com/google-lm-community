@@ -1,0 +1,22 @@
+{
+  "id": "colloquial-11",
+  "question": "Kestrel 可以退回的點留幾個？",
+  "language": "zh-Hant",
+  "category": "colloquial",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-11",
+      "quote": "Kestrel keeps 9 rollback checkpoints."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "9",
+        "nine",
+        "九"
+      ]
+    }
+  ]
+}

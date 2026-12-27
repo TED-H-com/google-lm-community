@@ -1,0 +1,25 @@
+{
+  "id": "follow-up-04",
+  "question": "What was the limit or schedule we agreed for it?",
+  "language": "en",
+  "category": "follow-up",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-04",
+      "quote": "Rui Chen owns the Beacon saturation alert."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "Rui Chen",
+        "陳睿"
+      ]
+    }
+  ],
+  "previous_turn": {
+    "question": "Who owns the Beacon saturation alert?",
+    "answer": "Let's check the Beacon design review before deciding."
+  }
+}

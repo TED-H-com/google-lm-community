@@ -1,0 +1,43 @@
+{
+  "id": "conflicting-versions-02",
+  "question": "Drift v1.4 跟 v2.0 的匯出期限差在哪？請把兩版都寫出來。",
+  "language": "mixed",
+  "category": "conflicting-versions",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-01",
+      "quote": "In Drift v1.4, export expiry is 24 hours."
+    },
+    {
+      "document": "mix-02",
+      "quote": "In Drift v2.0, export expiry is 36 hours."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "v1.4",
+        "1.4"
+      ]
+    },
+    {
+      "accept": [
+        "24 hours",
+        "24"
+      ]
+    },
+    {
+      "accept": [
+        "v2.0",
+        "2.0"
+      ]
+    },
+    {
+      "accept": [
+        "36 hours",
+        "36"
+      ]
+    }
+  ]
+}

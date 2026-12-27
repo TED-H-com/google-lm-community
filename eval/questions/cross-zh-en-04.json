@@ -1,0 +1,22 @@
+{
+  "id": "cross-zh-en-04",
+  "question": "燈塔飽和警示由誰負責？",
+  "language": "zh-Hant",
+  "category": "cross-zh-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-04",
+      "quote": "Rui Chen owns the Beacon saturation alert."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "Rui Chen",
+        "陳睿"
+      ]
+    }
+  ],
+  "translation": "Who owns the Beacon saturation alert?"
+}

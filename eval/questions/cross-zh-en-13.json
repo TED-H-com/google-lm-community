@@ -1,0 +1,23 @@
+{
+  "id": "cross-zh-en-13",
+  "question": "Pine 前多久只部署到金絲雀群組？",
+  "language": "zh-Hant",
+  "category": "cross-zh-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-13",
+      "quote": "Pine deploys only to the canary group during the first 22 minutes."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "22 minutes",
+        "22 分鐘",
+        "22分鐘"
+      ]
+    }
+  ],
+  "translation": "How long is Pine restricted to the canary group?"
+}

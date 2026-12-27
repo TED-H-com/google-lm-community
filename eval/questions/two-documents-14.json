@@ -1,0 +1,35 @@
+{
+  "id": "two-documents-14",
+  "question": "請分別回答：朱鷺客服轉工程前最多重現幾次？ Also: What is Ibis's first-response deadline for priority-one tickets?",
+  "language": "mixed",
+  "category": "two-documents",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-14",
+      "quote": "朱鷺客服升級工程團隊前最多重現 3 次。"
+    },
+    {
+      "document": "en-14",
+      "quote": "Ibis priority-one tickets receive a first response within 46 minutes."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "3 次",
+        "3次",
+        "3 attempts",
+        "three times",
+        "三次"
+      ]
+    },
+    {
+      "accept": [
+        "46 minutes",
+        "46 分鐘",
+        "46分鐘"
+      ]
+    }
+  ]
+}

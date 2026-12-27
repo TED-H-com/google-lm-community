@@ -1,0 +1,21 @@
+{
+  "id": "mixed-10",
+  "question": "CSV-X61 的 encoding 是什麼？",
+  "language": "mixed",
+  "category": "mixed",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-13",
+      "quote": "| CSV-X61 | encoding | UTF-8 |"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "UTF-8",
+        "UTF8"
+      ]
+    }
+  ]
+}

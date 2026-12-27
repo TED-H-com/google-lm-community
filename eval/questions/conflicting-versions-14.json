@@ -1,0 +1,43 @@
+{
+  "id": "conflicting-versions-14",
+  "question": "Drift v1.4 跟 v2.0 的CSV 列數上限差在哪？請把兩版都寫出來。",
+  "language": "mixed",
+  "category": "conflicting-versions",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-01",
+      "quote": "In Drift v1.4, CSV row limit is 400 rows."
+    },
+    {
+      "document": "mix-02",
+      "quote": "In Drift v2.0, CSV row limit is 900 rows."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "v1.4",
+        "1.4"
+      ]
+    },
+    {
+      "accept": [
+        "400 rows",
+        "400"
+      ]
+    },
+    {
+      "accept": [
+        "v2.0",
+        "2.0"
+      ]
+    },
+    {
+      "accept": [
+        "900 rows",
+        "900"
+      ]
+    }
+  ]
+}

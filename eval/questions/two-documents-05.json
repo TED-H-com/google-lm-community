@@ -1,0 +1,32 @@
+{
+  "id": "two-documents-05",
+  "question": "請分別回答：楓樹軟體測試授權有幾個席次？ Also: When does Maple rehearse a restore?",
+  "language": "mixed",
+  "category": "two-documents",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-05",
+      "quote": "楓樹軟體的測試授權提供 14 個席次。"
+    },
+    {
+      "document": "en-05",
+      "quote": "Maple restore drills happen on the second Thursday of each month."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "14",
+        "十四"
+      ]
+    },
+    {
+      "accept": [
+        "second Thursday",
+        "第二個星期四",
+        "第二個週四"
+      ]
+    }
+  ]
+}

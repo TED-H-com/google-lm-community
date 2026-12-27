@@ -1,0 +1,31 @@
+{
+  "id": "two-documents-07",
+  "question": "請分別回答：雀鳥外勤設備在多少電量停止背景同步？ Also: How large is the Finch offline cache?",
+  "language": "mixed",
+  "category": "two-documents",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-07",
+      "quote": "雀鳥外勤設備低於 18% 電量時停止背景同步。"
+    },
+    {
+      "document": "en-07",
+      "quote": "Finch field readers have a 256 MB offline cache."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "18%",
+        "百分之十八"
+      ]
+    },
+    {
+      "accept": [
+        "256 MB",
+        "256MB"
+      ]
+    }
+  ]
+}

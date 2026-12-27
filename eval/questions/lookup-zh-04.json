@@ -1,0 +1,21 @@
+{
+  "id": "lookup-zh-04",
+  "question": "燈塔週末由誰值班？",
+  "language": "zh-Hant",
+  "category": "lookup-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-04",
+      "quote": "燈塔週末值班窗口是林郁庭。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "林郁庭",
+        "Yu-Ting Lin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "identifiers-12",
+  "question": "INC-DUP-52",
+  "language": "mixed",
+  "category": "identifiers",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-15",
+      "quote": "INC-DUP-52 的實際等待上限是 57 秒。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "57 秒",
+        "57秒",
+        "57 seconds"
+      ]
+    }
+  ]
+}

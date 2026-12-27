@@ -1,0 +1,43 @@
+{
+  "id": "conflicting-versions-16",
+  "question": "Drift v1.4 跟 v2.0 的session 上限差在哪？請把兩版都寫出來。",
+  "language": "mixed",
+  "category": "conflicting-versions",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-01",
+      "quote": "In Drift v1.4, session cap is 8 sessions."
+    },
+    {
+      "document": "mix-02",
+      "quote": "In Drift v2.0, session cap is 5 sessions."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "v1.4",
+        "1.4"
+      ]
+    },
+    {
+      "accept": [
+        "8 sessions",
+        "8"
+      ]
+    },
+    {
+      "accept": [
+        "v2.0",
+        "2.0"
+      ]
+    },
+    {
+      "accept": [
+        "5 sessions",
+        "5"
+      ]
+    }
+  ]
+}

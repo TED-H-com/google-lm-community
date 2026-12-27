@@ -1,0 +1,23 @@
+{
+  "id": "cross-en-zh-06",
+  "question": "What retry interval follows a Quartz network name-resolution failure?",
+  "language": "en",
+  "category": "cross-en-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-06",
+      "quote": "石英網路名稱解析失敗時，重試間隔是 23 秒。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "23 秒",
+        "23秒",
+        "23 seconds"
+      ]
+    }
+  ],
+  "translation": "石英網路名稱解析失敗要隔多久重試？"
+}

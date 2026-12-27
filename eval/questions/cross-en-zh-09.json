@@ -1,0 +1,21 @@
+{
+  "id": "cross-en-zh-09",
+  "question": "Which tracking code identifies Heron upload failures?",
+  "language": "en",
+  "category": "cross-en-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-09",
+      "quote": "蒼鷺上傳失敗的追蹤代碼是 UP-8042。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "UP-8042"
+      ]
+    }
+  ],
+  "translation": "蒼鷺上傳失敗要查哪個追蹤代碼？"
+}

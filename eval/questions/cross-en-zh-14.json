@@ -1,0 +1,25 @@
+{
+  "id": "cross-en-zh-14",
+  "question": "How many reproduction attempts precede Ibis engineering escalation?",
+  "language": "en",
+  "category": "cross-en-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-14",
+      "quote": "朱鷺客服升級工程團隊前最多重現 3 次。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "3 次",
+        "3次",
+        "3 attempts",
+        "three times",
+        "三次"
+      ]
+    }
+  ],
+  "translation": "朱鷺客服轉工程前最多重現幾次？"
+}

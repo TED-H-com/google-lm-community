@@ -1,0 +1,21 @@
+{
+  "id": "lookup-en-09",
+  "question": "What is Heron's per-file upload limit?",
+  "language": "en",
+  "category": "lookup-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-09",
+      "quote": "Heron rejects individual uploads larger than 29 MB."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "29 MB",
+        "29MB"
+      ]
+    }
+  ]
+}

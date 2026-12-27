@@ -1,0 +1,43 @@
+{
+  "id": "conflicting-versions-08",
+  "question": "Drift v1.4 跟 v2.0 的retry 間隔差在哪？請把兩版都寫出來。",
+  "language": "mixed",
+  "category": "conflicting-versions",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-01",
+      "quote": "In Drift v1.4, retry interval is 15 seconds."
+    },
+    {
+      "document": "mix-02",
+      "quote": "In Drift v2.0, retry interval is 25 seconds."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "v1.4",
+        "1.4"
+      ]
+    },
+    {
+      "accept": [
+        "15 seconds",
+        "15"
+      ]
+    },
+    {
+      "accept": [
+        "v2.0",
+        "2.0"
+      ]
+    },
+    {
+      "accept": [
+        "25 seconds",
+        "25"
+      ]
+    }
+  ]
+}

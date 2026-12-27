@@ -1,0 +1,23 @@
+{
+  "id": "lookup-en-03",
+  "question": "When do Harbor export bundles expire?",
+  "language": "en",
+  "category": "lookup-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-03",
+      "quote": "Harbor export bundles expire after 73 hours."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "73 hours",
+        "73 小時",
+        "73小時",
+        "七十三小時"
+      ]
+    }
+  ]
+}

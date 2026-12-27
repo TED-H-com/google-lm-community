@@ -1,0 +1,22 @@
+{
+  "id": "lookup-zh-11",
+  "question": "紅隼回復後要觀察多久？",
+  "language": "zh-Hant",
+  "category": "lookup-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-11",
+      "quote": "紅隼回復後須觀察 34 分鐘才可關閉事件。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "34 分鐘",
+        "34分鐘",
+        "34 minutes"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "lookup-en-10",
+  "question": "How many notifications are in one Alder batch?",
+  "language": "en",
+  "category": "lookup-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-10",
+      "quote": "Alder dispatches notifications in batches of 37."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "37",
+        "三十七"
+      ]
+    }
+  ]
+}

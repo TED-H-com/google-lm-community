@@ -1,0 +1,20 @@
+{
+  "id": "mixed-05",
+  "question": "ERR-Q17 的 queue depth 閾值是多少？",
+  "language": "mixed",
+  "category": "mixed",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-08",
+      "quote": "ERR-Q17 代表 queue depth 超過 812，不是 CPU 過熱。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "812"
+      ]
+    }
+  ]
+}

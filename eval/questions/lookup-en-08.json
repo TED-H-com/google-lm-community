@@ -1,0 +1,21 @@
+{
+  "id": "lookup-en-08",
+  "question": "At what UTC time does Larch maintenance start?",
+  "language": "en",
+  "category": "lookup-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-08",
+      "quote": "Larch maintenance begins at 04:35 UTC."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "04:35",
+        "4:35"
+      ]
+    }
+  ]
+}

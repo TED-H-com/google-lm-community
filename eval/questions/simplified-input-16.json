@@ -1,0 +1,22 @@
+{
+  "id": "simplified-input-16",
+  "question": "鹪鹩校准后参考样本要静置多久？",
+  "language": "zh-Hans",
+  "category": "simplified-input",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-16",
+      "quote": "鷦鷯校正完成後，參考樣本須靜置 52 分鐘。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "52 分鐘",
+        "52分鐘",
+        "52 minutes"
+      ]
+    }
+  ]
+}

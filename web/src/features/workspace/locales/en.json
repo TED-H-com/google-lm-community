@@ -1,0 +1,13 @@
+{
+  "workspace.sources": "Sources",
+  "workspace.chat": "Conversation",
+  "workspace.notes": "Notes",
+  "workspace.settings": "Settings",
+  "workspace.activity": "Activity",
+  "workspace.toggleSources": "Toggle sources",
+  "workspace.toggleNotes": "Toggle notes",
+  "workspace.resize": "Resize panel",
+  "workspace.viewer": "Source",
+  "workspace.passageUnavailable": "This passage is no longer available. The source may have been removed or rebuilt.",
+  "workspace.openNotebook": "Open the notebook"
+}

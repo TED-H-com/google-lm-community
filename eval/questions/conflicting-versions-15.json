@@ -1,0 +1,43 @@
+{
+  "id": "conflicting-versions-15",
+  "question": "How does Drift's session cap differ between v1.4 and v2.0? Name both versions.",
+  "language": "en",
+  "category": "conflicting-versions",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-01",
+      "quote": "In Drift v1.4, session cap is 8 sessions."
+    },
+    {
+      "document": "mix-02",
+      "quote": "In Drift v2.0, session cap is 5 sessions."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "v1.4",
+        "1.4"
+      ]
+    },
+    {
+      "accept": [
+        "8 sessions",
+        "8"
+      ]
+    },
+    {
+      "accept": [
+        "v2.0",
+        "2.0"
+      ]
+    },
+    {
+      "accept": [
+        "5 sessions",
+        "5"
+      ]
+    }
+  ]
+}

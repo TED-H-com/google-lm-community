@@ -1,0 +1,22 @@
+{
+  "id": "colloquial-12",
+  "question": "Otter 匯入好了要等多久才唸出來？",
+  "language": "zh-Hant",
+  "category": "colloquial",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-12",
+      "quote": "Otter announces completed imports after a 650 ms debounce."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "650 ms",
+        "650ms",
+        "650 毫秒"
+      ]
+    }
+  ]
+}

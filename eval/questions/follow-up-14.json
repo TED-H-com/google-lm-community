@@ -1,0 +1,26 @@
+{
+  "id": "follow-up-14",
+  "question": "What was the limit or schedule we agreed for it?",
+  "language": "en",
+  "category": "follow-up",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-14",
+      "quote": "Ibis priority-one tickets receive a first response within 46 minutes."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "46 minutes",
+        "46 分鐘",
+        "46分鐘"
+      ]
+    }
+  ],
+  "previous_turn": {
+    "question": "What is Ibis's first-response deadline for priority-one tickets?",
+    "answer": "Let's check the Ibis support policy before deciding."
+  }
+}

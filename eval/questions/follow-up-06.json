@@ -1,0 +1,27 @@
+{
+  "id": "follow-up-06",
+  "question": "What was the limit or schedule we agreed for it?",
+  "language": "en",
+  "category": "follow-up",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-06",
+      "quote": "Quartz keeps raw captures for 83 days."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "83 days",
+        "83 天",
+        "83天",
+        "八十三天"
+      ]
+    }
+  ],
+  "previous_turn": {
+    "question": "How long does Quartz retain raw captures?",
+    "answer": "Let's check the Quartz retention design before deciding."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "mixed-04",
+  "question": "INDEX_STALE 的修復指令是什麼？",
+  "language": "mixed",
+  "category": "mixed",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-07",
+      "quote": "修復 INDEX_STALE 時，執行 tern index rebuild --scope local。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "tern index rebuild --scope local"
+      ]
+    }
+  ]
+}

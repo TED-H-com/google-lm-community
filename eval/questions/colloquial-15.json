@@ -1,0 +1,20 @@
+{
+  "id": "colloquial-15",
+  "question": "Spruce 探針壞了要叫哪顆料？",
+  "language": "zh-Hant",
+  "category": "colloquial",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-15",
+      "quote": "Spruce probes require replacement part QX-731-B."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "QX-731-B"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+if ! command -v uv >/dev/null; then
+  echo 'Install uv first / 請先安裝 uv  https://docs.astral.sh/uv/' >&2
+  exit 1
+fi
+if ! runtime=$(uv python find --no-project 3.12 2>/dev/null); then
+  uv python install 3.12
+  runtime=$(uv python find --no-project 3.12)
+fi
+exec "$runtime" -I deploy/quickstart/run.py "$@"

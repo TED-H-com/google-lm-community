@@ -1,0 +1,20 @@
+{
+  "id": "mixed-01",
+  "question": "ORA-51962 遇到向量池為零，實驗改用什麼？",
+  "language": "mixed",
+  "category": "mixed",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-04",
+      "quote": "ORA-51962 在向量記憶體池為零時出現；這次改用 IVF。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "IVF"
+      ]
+    }
+  ]
+}

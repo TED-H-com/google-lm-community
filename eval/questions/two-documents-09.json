@@ -1,0 +1,30 @@
+{
+  "id": "two-documents-09",
+  "question": "請分別回答：蒼鷺上傳失敗要查哪個追蹤代碼？ Also: What is Heron's per-file upload limit?",
+  "language": "mixed",
+  "category": "two-documents",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-09",
+      "quote": "蒼鷺上傳失敗的追蹤代碼是 UP-8042。"
+    },
+    {
+      "document": "en-09",
+      "quote": "Heron rejects individual uploads larger than 29 MB."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "UP-8042"
+      ]
+    },
+    {
+      "accept": [
+        "29 MB",
+        "29MB"
+      ]
+    }
+  ]
+}

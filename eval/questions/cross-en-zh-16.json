@@ -1,0 +1,23 @@
+{
+  "id": "cross-en-zh-16",
+  "question": "How long must Wren's reference sample rest after calibration?",
+  "language": "en",
+  "category": "cross-en-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-16",
+      "quote": "鷦鷯校正完成後，參考樣本須靜置 52 分鐘。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "52 分鐘",
+        "52分鐘",
+        "52 minutes"
+      ]
+    }
+  ],
+  "translation": "鷦鷯校正後參考樣本要靜置多久？"
+}

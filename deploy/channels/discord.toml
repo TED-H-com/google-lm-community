@@ -1,0 +1,4 @@
+[accounts.discord]
+channel="discord"
+mode="gateway"
+token="env:DISCORD_BOT_TOKEN"

@@ -1,0 +1,101 @@
+:root {
+  --glm-bg: var(--affine-v2-layer-background-primary);
+  --glm-bg-panel: var(--affine-v2-layer-background-secondary);
+  --glm-bg-overlay: var(--affine-v2-layer-background-overlayPanel);
+  --glm-bg-hover: var(--affine-v2-layer-background-hoverOverlay);
+  --glm-bg-code: var(--affine-v2-layer-background-codeBlock);
+  --glm-scrim: var(--affine-v2-layer-background-modal);
+  --glm-border: var(--affine-v2-layer-insideBorder-border);
+  --glm-border-focus: var(--affine-v2-layer-insideBorder-primaryBorder);
+  --glm-text: var(--affine-v2-text-primary);
+  --glm-text-2: #696969;
+  --glm-text-3: var(--affine-v2-text-placeholder);
+  --glm-link: var(--affine-v2-text-link);
+  --glm-primary: #106db0;
+  --glm-primary-fill: #127bc5;
+  --glm-on-primary: var(--affine-v2-layer-pureWhite);
+  --glm-icon: var(--affine-v2-icon-primary);
+  --glm-danger: #ea1a1a;
+  --glm-danger-text: #d11414;
+  --glm-control-border: #858585;
+  --glm-cite-bg: var(--affine-v2-block-footnote-numberBg);
+  --glm-highlight: var(--affine-v2-text-highlight-bg-yellow);
+  --glm-highlight-bar: var(--affine-v2-chip-tag-yellow);
+  --glm-derived-bg: var(--affine-v2-chip-label-purple);
+  --glm-bg-danger: var(--affine-v2-layer-background-error);
+  --glm-bg-success: var(--affine-v2-layer-background-success);
+  --glm-bg-warning: var(--affine-v2-layer-background-warning);
+  --glm-bg-processing: var(--affine-v2-layer-background-processing);
+  --glm-kind-web: var(--affine-v2-icon-fileIconColors-blue);
+  --glm-kind-sheet: var(--affine-v2-icon-fileIconColors-green);
+  --glm-kind-pdf: var(--affine-v2-icon-fileIconColors-red);
+  --glm-kind-slides: var(--affine-v2-icon-fileIconColors-yellow);
+  --glm-kind-note: var(--affine-v2-icon-fileIconColors-purple);
+  --glm-kind-media: var(--affine-v2-icon-fileIconColors-magenta);
+  --glm-usage-raw_files: var(--affine-v2-chip-tag-blue);
+  --glm-usage-text: var(--affine-v2-chip-tag-green);
+  --glm-usage-vectors: var(--affine-v2-chip-tag-purple);
+  --glm-usage-indexes: var(--affine-v2-chip-tag-orange);
+  --glm-usage-models: var(--affine-v2-chip-tag-teal);
+  --glm-usage-other: var(--affine-v2-chip-tag-grey);
+  --glm-font:
+    "Inter", "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC",
+    sans-serif;
+  --glm-font-mono:
+    "Source Code Pro", "IBM Plex Mono", ui-monospace, Menlo, Consolas,
+    "Noto Sans Mono CJK TC", monospace;
+  --glm-s1: 4px;
+  --glm-s2: 8px;
+  --glm-s3: 12px;
+  --glm-s4: 16px;
+  --glm-s6: 24px;
+  --glm-s8: 32px;
+  --glm-r1: 4px;
+  --glm-r2: 8px;
+  --glm-r3: 12px;
+  --glm-caption: 12px;
+  --glm-ui: 14px;
+  --glm-reading: 15px;
+  --glm-section: 18px;
+  --glm-title: 22px;
+  --glm-code: 13px;
+  --glm-control: 28px;
+  --glm-form-control: 32px;
+  --glm-phone-control: 40px;
+  --glm-phone-text: 16px;
+  --glm-touch: 44px;
+  --glm-header: 52px;
+  --glm-source-width: 280px;
+  --glm-right-width: 360px;
+  --glm-page-width: 1120px;
+  --glm-reading-width: 800px;
+  --glm-settings-width: 944px;
+  --glm-signin-width: 400px;
+  --glm-dialog-width: 480px;
+  --glm-popover-width: 360px;
+  --glm-focus: 0 0 0 2px
+    color-mix(in srgb, var(--glm-border-focus) 30%, transparent);
+  --glm-shadow: var(--affine-shadow-1);
+  --glm-menu-shadow: var(--affine-menu-shadow);
+  --glm-dialog-shadow: var(--affine-popover-shadow);
+  --glm-cite-bg-active: var(--glm-primary-fill);
+}
+[data-theme="dark"] {
+  --glm-text-2: var(--affine-v2-text-secondary);
+  --glm-primary: var(--affine-v2-button-primary);
+  --glm-danger: var(--affine-v2-button-error);
+  --glm-danger-text: #db6868;
+  --glm-control-border: #6e6e6e;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --glm-control: var(--glm-phone-control);
+    --glm-form-control: var(--glm-phone-control);
+  }
+}

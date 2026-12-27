@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "google-lm"
+version = "1.1.0"
+description = "A self-hosted research workspace with versioned citations"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "oracledb>=3.4,<4", "pydantic>=2.12,<3", "pydantic-settings>=2.10,<3",
+  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "typer>=0.16,<1",
+  "python-ulid>=3,<4", "httpx>=0.28,<1",
+  "pypdf>=6,<7", "python-docx>=1.2,<2", "python-pptx>=1,<2", "openpyxl>=3.1,<4",
+  "beautifulsoup4>=4.13,<5", "markdownify>=1.2,<2", "python-multipart>=0.0.20,<1",
+  "lxml>=6,<7",
+  "anthropic>=0.72,<2",
+  "tomlkit>=0.13,<1",
+  "charset-normalizer>=3.5,<4", "pypdfium2>=5.15,<6",
+  # Readability 0.9 caps chardet below its permissively licensed 7.x release.
+  "readability-lxml==0.8.4.1", "chardet>=7,<8",
+  "mcp>=1.26,<2",
+  "openai>=2,<3",
+  "cryptography>=46,<51",
+  "markdown-it-py>=3,<5",
+]
+[project.urls]
+Repository = "https://github.com/TED-H-com/google-lm-community"
+Issues = "https://github.com/TED-H-com/google-lm-community/issues"
+
+[project.scripts]
+glm = "glm.cli.main:app"
+
+[project.optional-dependencies]
+cloud = [
+    "oci>=2.170,<3",
+]
+
+speech-edge = ["edge-tts>=7.2,<8"]
+discord = [
+    "discord.py>=2.6,<3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-asyncio>=1,<2", "pytest-xdist>=3.8,<4",
+       "ruff>=0.12,<1", "pyright>=1.1.400,<2",
+       "hypothesis>=6,<7", "reportlab>=5.1,<6", "psutil>=6,<8",
+       # The cloud SDK is optional for users; development installs it so its tests never skip.
+       "oci>=2.170,<3",
+       "discord.py>=2.6,<3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/glm"]
+artifacts = ["src/glm/web_dist/**", "src/glm/build-info.json", "src/glm/pages/renderer.mjs"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"migrations" = "glm/migrations"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/migrations", "/LICENSE", "/THIRD_PARTY_NOTICES.md"]
+artifacts = ["src/glm/web_dist/**", "src/glm/build-info.json", "src/glm/pages/renderer.mjs"]
+
+[tool.pytest.ini_options]
+# discord.py imports audioop on our required Python 3.12. It is removed in 3.13.
+filterwarnings = [
+    '''ignore:^'audioop' is deprecated and slated for removal in Python 3\.13$:DeprecationWarning:^discord\.player$''',
+]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = ["measure: time or memory measurements; run before releases and when measured code changes",
+           "onnx: loads the real multilingual model into Oracle",
+           "oracle_exclusive: run without other test workers using the host's Oracle instances",
+           "live: needs a real chat model, a real Joplin client or a real cloud account"]
+addopts = "-m 'not live and not measure'"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+include = ["src", "tests"]

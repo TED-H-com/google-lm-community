@@ -1,0 +1,12 @@
+{
+  "id": "unanswerable-16",
+  "question": "What is Wren's bank routing code?",
+  "language": "en",
+  "category": "unanswerable",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "absence_probes": [
+    "BANK-W92131"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "conflicting-versions-13",
+  "question": "How does Drift's CSV row limit differ between v1.4 and v2.0? Name both versions.",
+  "language": "en",
+  "category": "conflicting-versions",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-01",
+      "quote": "In Drift v1.4, CSV row limit is 400 rows."
+    },
+    {
+      "document": "mix-02",
+      "quote": "In Drift v2.0, CSV row limit is 900 rows."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "v1.4",
+        "1.4"
+      ]
+    },
+    {
+      "accept": [
+        "400 rows",
+        "400"
+      ]
+    },
+    {
+      "accept": [
+        "v2.0",
+        "2.0"
+      ]
+    },
+    {
+      "accept": [
+        "900 rows",
+        "900"
+      ]
+    }
+  ]
+}

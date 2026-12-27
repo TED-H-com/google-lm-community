@@ -1,0 +1,23 @@
+{
+  "id": "lookup-en-01",
+  "question": "At what queue lag must Tern ingestion pause?",
+  "language": "en",
+  "category": "lookup-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-01",
+      "quote": "The Tern ingest queue must be paused when lag exceeds 17 minutes."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "17 minutes",
+        "17 分鐘",
+        "17分鐘",
+        "十七分鐘"
+      ]
+    }
+  ]
+}

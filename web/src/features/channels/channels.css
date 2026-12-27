@@ -1,0 +1,116 @@
+.channels-section {
+  min-width: 0;
+}
+.channels-intro {
+  margin-top: var(--glm-s2);
+  max-width: var(--glm-reading-width);
+}
+.channels-subheading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--glm-s2);
+  margin-top: var(--glm-s6);
+  margin-bottom: var(--glm-s2);
+}
+.channels-subheading h3 {
+  margin: 0;
+}
+.channels-accounts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--glm-s6);
+}
+.channels-accounts li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--glm-s2);
+  padding: var(--glm-s2) 0;
+  border-bottom: 1px solid var(--glm-border);
+}
+.channels-accounts li > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.channels-table {
+  width: 100%;
+}
+.channels-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) calc(
+      var(--glm-control) * 6
+    );
+  align-items: center;
+  gap: var(--glm-s3);
+  padding: var(--glm-s3) 0;
+  border-bottom: 1px solid var(--glm-border);
+}
+.channels-column-headings {
+  color: var(--glm-text-2);
+  font-size: var(--glm-caption);
+  padding: var(--glm-s2) 0;
+}
+.channels-chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--glm-s1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.channels-row select {
+  max-width: 100%;
+}
+.channels-row-actions {
+  display: flex;
+  gap: var(--glm-s2);
+  flex-wrap: wrap;
+}
+.channels-footnote {
+  margin-top: var(--glm-s3);
+}
+.channels-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: var(--glm-s4);
+  background: var(--glm-bg-code);
+  border: 1px solid var(--glm-border);
+  border-radius: var(--glm-r2);
+  font-family: var(--glm-font-mono);
+  font-size: var(--glm-code);
+}
+@media (max-width: 767px) {
+  .channels-accounts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .channels-column-headings {
+    display: none;
+  }
+  .channels-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .channels-chat {
+    grid-column: 1 / -1;
+  }
+  .channels-row-actions {
+    grid-column: 1 / -1;
+  }
+  .channels-section .section-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+.channels-passage {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: var(--glm-settings-width);
+  margin: 0 auto;
+}

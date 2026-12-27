@@ -1,0 +1,22 @@
+{
+  "id": "cross-en-zh-10",
+  "question": "When does Alder's quiet period start?",
+  "language": "en",
+  "category": "cross-en-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-10",
+      "quote": "赤楊的夜間靜音時段從 21:40 開始。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "21:40",
+        "9:40 PM"
+      ]
+    }
+  ],
+  "translation": "赤楊夜間靜音從幾點開始？"
+}

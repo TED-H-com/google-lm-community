@@ -1,0 +1,26 @@
+{
+  "id": "follow-up-16",
+  "question": "What was the limit or schedule we agreed for it?",
+  "language": "en",
+  "category": "follow-up",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-16",
+      "quote": "Wren calibration uses a 61 kPa reference pressure."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "61 kPa",
+        "61kPa",
+        "61 千帕"
+      ]
+    }
+  ],
+  "previous_turn": {
+    "question": "What reference pressure does Wren calibration use?",
+    "answer": "Let's check the Wren calibration record before deciding."
+  }
+}

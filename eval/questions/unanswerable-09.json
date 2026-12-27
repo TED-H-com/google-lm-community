@@ -1,0 +1,12 @@
+{
+  "id": "unanswerable-09",
+  "question": "What is Heron's tax registration?",
+  "language": "en",
+  "category": "unanswerable",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "absence_probes": [
+    "TAX-H72881"
+  ]
+}

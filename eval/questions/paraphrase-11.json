@@ -1,0 +1,22 @@
+{
+  "id": "paraphrase-11",
+  "question": "How many earlier safe states are retained by Kestrel?",
+  "language": "en",
+  "category": "paraphrase",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-11",
+      "quote": "Kestrel keeps 9 rollback checkpoints."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "9",
+        "nine",
+        "九"
+      ]
+    }
+  ]
+}

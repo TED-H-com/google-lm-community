@@ -1,0 +1,43 @@
+{
+  "id": "conflicting-versions-03",
+  "question": "How does Drift's upload limit differ between v1.4 and v2.0? Name both versions.",
+  "language": "en",
+  "category": "conflicting-versions",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-01",
+      "quote": "In Drift v1.4, upload limit is 120 MB."
+    },
+    {
+      "document": "mix-02",
+      "quote": "In Drift v2.0, upload limit is 180 MB."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "v1.4",
+        "1.4"
+      ]
+    },
+    {
+      "accept": [
+        "120 MB",
+        "120"
+      ]
+    },
+    {
+      "accept": [
+        "v2.0",
+        "2.0"
+      ]
+    },
+    {
+      "accept": [
+        "180 MB",
+        "180"
+      ]
+    }
+  ]
+}

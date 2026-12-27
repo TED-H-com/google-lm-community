@@ -1,0 +1,22 @@
+{
+  "id": "lookup-zh-03",
+  "question": "港灣個資刪除申請多久要完成？",
+  "language": "zh-Hant",
+  "category": "lookup-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-03",
+      "quote": "港灣的個資刪除申請須在 12 個工作天內完成。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "12 個工作天",
+        "12個工作天",
+        "12 business days"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "two-documents-03",
+  "question": "請分別回答：港灣個資刪除申請多久要完成？ Also: When do Harbor export bundles expire?",
+  "language": "mixed",
+  "category": "two-documents",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-03",
+      "quote": "港灣的個資刪除申請須在 12 個工作天內完成。"
+    },
+    {
+      "document": "en-03",
+      "quote": "Harbor export bundles expire after 73 hours."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "12 個工作天",
+        "12個工作天",
+        "12 business days"
+      ]
+    },
+    {
+      "accept": [
+        "73 hours",
+        "73 小時",
+        "73小時",
+        "七十三小時"
+      ]
+    }
+  ]
+}

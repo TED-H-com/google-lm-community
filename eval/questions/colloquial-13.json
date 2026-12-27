@@ -1,0 +1,22 @@
+{
+  "id": "colloquial-13",
+  "question": "Pine 試跑那群要跑多久才放大？",
+  "language": "zh-Hant",
+  "category": "colloquial",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-13",
+      "quote": "Pine deploys only to the canary group during the first 22 minutes."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "22 minutes",
+        "22 分鐘",
+        "22分鐘"
+      ]
+    }
+  ]
+}

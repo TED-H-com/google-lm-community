@@ -1,0 +1,22 @@
+{
+  "id": "lookup-zh-02",
+  "question": "青杉資料庫備援切換目標多久？",
+  "language": "zh-Hant",
+  "category": "lookup-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-02",
+      "quote": "青杉資料庫的備援切換目標為 95 秒。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "95 秒",
+        "95秒",
+        "95 seconds"
+      ]
+    }
+  ]
+}

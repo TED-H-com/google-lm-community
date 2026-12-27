@@ -1,0 +1,298 @@
+.learn-page {
+  max-width: var(--glm-page-width);
+}
+.learn-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--glm-s4);
+  border-bottom: 1px solid var(--glm-border);
+  margin-bottom: var(--glm-s6);
+}
+.learn-tabs a {
+  color: var(--glm-text-2);
+  padding: var(--glm-s2) 0;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+}
+.learn-tabs a.active {
+  color: var(--glm-text);
+  border-bottom-color: var(--glm-primary);
+}
+.learn-summary-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--glm-s2);
+  color: var(--glm-text-2);
+  padding-bottom: var(--glm-s4);
+  border-bottom: 1px solid var(--glm-border);
+}
+.learn-section {
+  padding: var(--glm-s6) 0;
+  border-bottom: 1px solid var(--glm-border);
+}
+.learn-section h2,
+.learn-panel h2,
+.learn-guide h2 {
+  font-size: var(--glm-section);
+  margin: 0 0 var(--glm-s3);
+}
+.learn-section h3,
+.learn-panel h3,
+.learn-guide h3,
+.learn-settings h3 {
+  font-size: var(--glm-ui);
+  margin: var(--glm-s4) 0 var(--glm-s2);
+}
+.learn-prose {
+  max-width: var(--glm-reading-width);
+  white-space: pre-line;
+  line-height: 1.75;
+}
+.learn-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--glm-s4);
+  margin: var(--glm-s4) 0;
+}
+.learn-topics > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--glm-s1);
+}
+.learn-budget {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--glm-s4);
+  margin-bottom: var(--glm-s4);
+}
+.learn-budget dt {
+  color: var(--glm-text-2);
+  font-size: var(--glm-caption);
+}
+.learn-budget dd {
+  margin: var(--glm-s1) 0;
+  font-variant-numeric: tabular-nums;
+}
+.learn-alert {
+  background: var(--glm-bg-warning);
+  padding: var(--glm-s3);
+  border-radius: var(--glm-r1);
+}
+.learn-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--glm-s3);
+  margin-bottom: var(--glm-s4);
+}
+.learn-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: var(--glm-s2);
+}
+.learn-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--glm-s6);
+  padding: var(--glm-s4) 0;
+  border-top: 1px solid var(--glm-border);
+}
+.learn-item:focus-visible {
+  outline: 2px solid var(--glm-border-focus);
+  outline-offset: var(--glm-s1);
+}
+.learn-item-main {
+  flex: 1;
+  min-width: 0;
+}
+.learn-item-main p {
+  margin: var(--glm-s2) 0;
+  overflow-wrap: anywhere;
+}
+.learn-item-title {
+  display: block;
+  font-weight: 600;
+  color: var(--glm-text);
+  overflow-wrap: anywhere;
+}
+.learn-url {
+  overflow-wrap: anywhere;
+}
+.learn-item-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--glm-s1);
+}
+.learn-question {
+  font-size: var(--glm-section);
+  line-height: 1.5;
+  font-weight: 500;
+  margin: var(--glm-s3) 0 var(--glm-s2);
+  overflow-wrap: anywhere;
+}
+.learn-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--glm-s4);
+}
+.learn-form label:not(.row) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--glm-s2);
+  min-width: 0;
+}
+.learn-form input:not([type="checkbox"]),
+.learn-form select {
+  width: 100%;
+  min-width: 0;
+}
+.learn-form input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--glm-primary);
+}
+.learn-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--glm-s4);
+}
+.learn-form fieldset {
+  margin: 0;
+  padding: var(--glm-s4);
+  border: 1px solid var(--glm-border);
+  border-radius: var(--glm-r2);
+}
+.learn-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--glm-s3) var(--glm-s6);
+}
+.learn-quality-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--glm-s6);
+  padding: var(--glm-s6) 0;
+  border-top: 1px solid var(--glm-border);
+}
+.learn-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--glm-s3);
+}
+.learn-metrics label {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: var(--glm-s3);
+}
+.learn-metrics meter {
+  width: 100%;
+  height: var(--glm-s2);
+}
+.learn-metrics meter::-webkit-meter-bar {
+  background: var(--glm-bg-panel);
+  border: none;
+}
+.learn-metrics meter::-webkit-meter-optimum-value {
+  background: var(--glm-primary);
+}
+.learn-metrics strong {
+  font-size: var(--glm-ui);
+  font-variant-numeric: tabular-nums;
+}
+.learn-panel {
+  padding: var(--glm-s4);
+  overflow: auto;
+  height: 100%;
+}
+.learn-panel p,
+.learn-guide p {
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+}
+.learn-panel button {
+  margin: 0 var(--glm-s1) var(--glm-s2) 0;
+}
+.learn-guide {
+  border-top: 1px solid var(--glm-border);
+  padding-top: var(--glm-s6);
+  margin-top: var(--glm-s6);
+}
+.learn-guide-point {
+  padding: var(--glm-s2) 0;
+}
+.learn-guide details {
+  font-size: var(--glm-ui);
+}
+.learn-guide summary {
+  cursor: pointer;
+  color: var(--glm-link);
+}
+.learn-guide blockquote {
+  margin: var(--glm-s2) 0;
+  padding: var(--glm-s3);
+  background: var(--glm-bg-code);
+  border-left: 2px solid var(--glm-highlight-bar);
+}
+@media (max-width: 767px) {
+  .learn-tabs {
+    gap: var(--glm-s3);
+    margin-bottom: var(--glm-s4);
+  }
+  .learn-tabs a {
+    min-height: var(--glm-touch);
+    display: flex;
+    align-items: center;
+  }
+  .learn-page .page-heading {
+    flex-wrap: wrap;
+    gap: var(--glm-s3);
+  }
+  .learn-item {
+    flex-direction: column;
+    gap: var(--glm-s2);
+  }
+  .learn-item-actions {
+    align-self: flex-end;
+  }
+  .learn-item-actions button,
+  .learn-panel button,
+  .learn-guide summary {
+    min-height: var(--glm-touch);
+  }
+  .learn-quality-row,
+  .learn-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .learn-quality-row {
+    gap: var(--glm-s3);
+  }
+  .learn-form label.row {
+    min-height: var(--glm-touch);
+  }
+}
+
+.learn-form label.row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--glm-s2);
+}
+.learn-form input[type="checkbox"] {
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  flex-shrink: 0;
+}
+.learn-toggles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 767px) {
+  .learn-toggles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

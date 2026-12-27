@@ -1,0 +1,21 @@
+{
+  "id": "lookup-zh-05",
+  "question": "楓樹軟體測試授權有幾個席次？",
+  "language": "zh-Hant",
+  "category": "lookup-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-05",
+      "quote": "楓樹軟體的測試授權提供 14 個席次。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "14",
+        "十四"
+      ]
+    }
+  ]
+}

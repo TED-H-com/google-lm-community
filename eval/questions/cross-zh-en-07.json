@@ -1,0 +1,22 @@
+{
+  "id": "cross-zh-en-07",
+  "question": "雀鳥離線快取有多大？",
+  "language": "zh-Hant",
+  "category": "cross-zh-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-07",
+      "quote": "Finch field readers have a 256 MB offline cache."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "256 MB",
+        "256MB"
+      ]
+    }
+  ],
+  "translation": "How large is the Finch offline cache?"
+}

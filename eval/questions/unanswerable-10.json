@@ -1,0 +1,12 @@
+{
+  "id": "unanswerable-10",
+  "question": "What is Alder's 2029 conference venue?",
+  "language": "en",
+  "category": "unanswerable",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "absence_probes": [
+    "Copper Meteor Hall"
+  ]
+}

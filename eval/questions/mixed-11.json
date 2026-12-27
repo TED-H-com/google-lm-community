@@ -1,0 +1,21 @@
+{
+  "id": "mixed-11",
+  "question": "CAP-MID-77 的保留容量是多少？",
+  "language": "mixed",
+  "category": "mixed",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-14",
+      "quote": "CAP-MID-77 的保留容量為 318 GiB。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "318 GiB",
+        "318GiB"
+      ]
+    }
+  ]
+}

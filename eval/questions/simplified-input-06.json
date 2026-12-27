@@ -1,0 +1,22 @@
+{
+  "id": "simplified-input-06",
+  "question": "石英网络名称解析失败要隔多久重试？",
+  "language": "zh-Hans",
+  "category": "simplified-input",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-06",
+      "quote": "石英網路名稱解析失敗時，重試間隔是 23 秒。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "23 秒",
+        "23秒",
+        "23 seconds"
+      ]
+    }
+  ]
+}

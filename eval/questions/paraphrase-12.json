@@ -1,0 +1,22 @@
+{
+  "id": "paraphrase-12",
+  "question": "What waiting period keeps Otter from announcing several import completions at once?",
+  "language": "en",
+  "category": "paraphrase",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-12",
+      "quote": "Otter announces completed imports after a 650 ms debounce."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "650 ms",
+        "650ms",
+        "650 毫秒"
+      ]
+    }
+  ]
+}

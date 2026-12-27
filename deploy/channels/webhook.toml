@@ -1,0 +1,6 @@
+[accounts.webhook]
+channel="webhook"
+mode="webhook"
+secret="env:GLM_WEBHOOK_SECRET"
+# Set your real notification receiver before enabling outbound notifications.
+outbound_url="https://receiver.example.invalid/notifications"

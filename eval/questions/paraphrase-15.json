@@ -1,0 +1,20 @@
+{
+  "id": "paraphrase-15",
+  "question": "Which catalogue code should procurement order when a Spruce sensor probe fails?",
+  "language": "en",
+  "category": "paraphrase",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-15",
+      "quote": "Spruce probes require replacement part QX-731-B."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "QX-731-B"
+      ]
+    }
+  ]
+}

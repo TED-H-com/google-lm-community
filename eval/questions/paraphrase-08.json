@@ -1,0 +1,21 @@
+{
+  "id": "paraphrase-08",
+  "question": "When should Larch operators start the planned interruption, using the global time standard?",
+  "language": "en",
+  "category": "paraphrase",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-08",
+      "quote": "Larch maintenance begins at 04:35 UTC."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "04:35",
+        "4:35"
+      ]
+    }
+  ]
+}

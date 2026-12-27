@@ -1,0 +1,34 @@
+{
+  "id": "two-documents-01",
+  "question": "請分別回答：燕鷗的人工審閱排在哪一天？ Also: At what queue lag must Tern ingestion pause?",
+  "language": "mixed",
+  "category": "two-documents",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-01",
+      "quote": "燕鷗的人工審閱固定在每週三下午兩點。"
+    },
+    {
+      "document": "en-01",
+      "quote": "The Tern ingest queue must be paused when lag exceeds 17 minutes."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "週三",
+        "星期三",
+        "Wednesday"
+      ]
+    },
+    {
+      "accept": [
+        "17 minutes",
+        "17 分鐘",
+        "17分鐘",
+        "十七分鐘"
+      ]
+    }
+  ]
+}

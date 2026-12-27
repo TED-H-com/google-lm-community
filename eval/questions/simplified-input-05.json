@@ -1,0 +1,21 @@
+{
+  "id": "simplified-input-05",
+  "question": "枫树软件的测试许可证有几个席位？",
+  "language": "zh-Hans",
+  "category": "simplified-input",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-05",
+      "quote": "楓樹軟體的測試授權提供 14 個席次。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "14",
+        "十四"
+      ]
+    }
+  ]
+}

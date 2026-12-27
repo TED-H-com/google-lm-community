@@ -1,0 +1,43 @@
+{
+  "id": "conflicting-versions-01",
+  "question": "How does Drift's export expiry differ between v1.4 and v2.0? Name both versions.",
+  "language": "en",
+  "category": "conflicting-versions",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-01",
+      "quote": "In Drift v1.4, export expiry is 24 hours."
+    },
+    {
+      "document": "mix-02",
+      "quote": "In Drift v2.0, export expiry is 36 hours."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "v1.4",
+        "1.4"
+      ]
+    },
+    {
+      "accept": [
+        "24 hours",
+        "24"
+      ]
+    },
+    {
+      "accept": [
+        "v2.0",
+        "2.0"
+      ]
+    },
+    {
+      "accept": [
+        "36 hours",
+        "36"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "unanswerable-13",
+  "question": "What is Pine's pension contribution?",
+  "language": "en",
+  "category": "unanswerable",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "absence_probes": [
+    "19.731 percent"
+  ]
+}

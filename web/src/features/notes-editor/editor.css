@@ -1,0 +1,250 @@
+.note-block-editor {
+  min-width: 0;
+  isolation: isolate;
+}
+.note-block-editor .milkdown {
+  --crepe-color-background: var(--glm-bg);
+  --crepe-color-on-background: var(--glm-text);
+  --crepe-color-surface: var(--glm-bg-overlay);
+  --crepe-color-surface-low: var(--glm-bg-panel);
+  --crepe-color-on-surface: var(--glm-text);
+  --crepe-color-on-surface-variant: var(--glm-text-2);
+  --crepe-color-outline: var(--glm-border);
+  --crepe-color-primary: var(--glm-primary);
+  --crepe-color-secondary: var(--glm-bg-hover);
+  --crepe-color-on-secondary: var(--glm-text);
+  --crepe-color-inverse: var(--glm-text);
+  --crepe-color-on-inverse: var(--glm-bg);
+  --crepe-color-inline-code: var(--glm-text);
+  --crepe-color-error: var(--glm-danger-text);
+  --crepe-color-hover: var(--glm-bg-hover);
+  --crepe-color-selected: var(--glm-bg-hover);
+  --crepe-color-inline-area: var(--glm-bg-code);
+  --crepe-base-font-size: var(--glm-reading);
+  --crepe-font-title: var(--glm-font);
+  --crepe-font-default: var(--glm-font);
+  --crepe-font-code: var(--glm-font-mono);
+  --crepe-shadow-1: var(--glm-shadow);
+  --crepe-shadow-2: var(--glm-menu-shadow);
+}
+.note-block-editor .milkdown .ProseMirror {
+  padding: var(--glm-s2) var(--glm-s3);
+  min-height: 360px;
+  font-size: var(--glm-reading);
+  line-height: 1.75;
+  outline: none;
+}
+.note-block-editor .milkdown .ProseMirror :is(h1, h2, h3, h4, h5, h6) {
+  font-size: var(--glm-section);
+  line-height: 1.5;
+  font-weight: 600;
+  margin-top: var(--glm-s6);
+  margin-bottom: var(--glm-s2);
+  padding: 0;
+}
+.note-block-editor .milkdown .ProseMirror h1 {
+  font-size: var(--glm-title);
+}
+.note-block-editor .milkdown .ProseMirror p {
+  line-height: 1.75;
+  padding: 0;
+  margin: var(--glm-s2) 0;
+}
+.note-block-editor .milkdown .ProseMirror code {
+  font-size: var(--glm-code);
+  border-radius: var(--glm-r1);
+  background: var(--glm-bg-code);
+  color: var(--glm-text);
+}
+.note-block-editor .milkdown .ProseMirror pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--glm-font-mono);
+  font-size: var(--glm-code);
+}
+.note-block-editor .milkdown .ProseMirror blockquote {
+  border-left: 2px solid var(--glm-highlight-bar);
+  background: var(--glm-bg-code);
+  padding: var(--glm-s3) var(--glm-s4);
+  margin: var(--glm-s4) 0;
+  border-radius: 0;
+}
+.note-block-editor .milkdown .note-literal {
+  background: var(--glm-bg-code);
+  padding: var(--glm-s3);
+  border: 1px solid var(--glm-border);
+  border-radius: var(--glm-r1);
+  margin: var(--glm-s3) 0;
+}
+.note-block-editor .milkdown .note-citation {
+  display: inline;
+  color: var(--glm-text);
+  background: var(--glm-cite-bg);
+  border-radius: var(--glm-r2);
+  font-size: var(--glm-caption);
+  padding: 0 var(--glm-s1);
+  text-decoration: none;
+  cursor: pointer;
+}
+.note-block-editor .milkdown .note-citation:hover {
+  background: var(--glm-primary-fill);
+  color: var(--glm-on-primary);
+}
+.note-block-editor
+  .milkdown
+  :is(
+    .milkdown-slash-menu,
+    .milkdown-toolbar,
+    .milkdown-link-edit,
+    .milkdown-link-preview
+  ) {
+  border: 1px solid var(--glm-border);
+  border-radius: var(--glm-r2);
+  max-width: calc(100vw - var(--glm-s8));
+  font-size: var(--glm-ui);
+}
+.note-block-editor .milkdown .milkdown-slash-menu {
+  max-height: 320px;
+  overflow: auto;
+}
+.note-block-editor .milkdown .milkdown-slash-menu .menu-groups .menu-group h6 {
+  text-transform: none;
+}
+.note-block-editor .milkdown .milkdown-slash-menu .tab-group ul {
+  flex-wrap: wrap;
+  gap: var(--glm-s1);
+}
+.note-block-editor .milkdown .milkdown-slash-menu .tab-group ul li {
+  flex: none;
+  white-space: nowrap;
+  word-break: normal;
+}
+.note-block-editor .milkdown .milkdown-slash-menu :is(.menu-item, .menu-group) {
+  font-size: var(--glm-ui);
+  border-radius: var(--glm-r1);
+}
+.note-block-editor .milkdown button {
+  border-radius: var(--glm-r1);
+  font-size: var(--glm-caption);
+  min-height: var(--glm-control);
+  color: var(--glm-text);
+}
+.note-block-editor .milkdown :is(input, button):focus-visible {
+  outline: 2px solid var(--glm-border-focus);
+}
+.note-block-editor .milkdown .milkdown-code-block {
+  border-radius: var(--glm-r2);
+  background: var(--glm-bg-code);
+  font-size: var(--glm-code);
+  max-width: 100%;
+}
+.note-block-editor .milkdown .milkdown-code-block .tools .language-button,
+.note-block-editor
+  .milkdown
+  .milkdown-code-block
+  .tools
+  .tools-button-group
+  button,
+.note-block-editor .milkdown .milkdown-code-block .preview-panel .preview-label,
+.note-block-editor .milkdown .milkdown-link-edit > .link-edit > .button {
+  font-size: var(--glm-caption);
+}
+.note-block-editor
+  .milkdown
+  .milkdown-code-block
+  .tools
+  .tools-button-group
+  button,
+.note-block-editor
+  .milkdown
+  .milkdown-code-block
+  .tools
+  .tools-button-group
+  button:first-child,
+.note-block-editor
+  .milkdown
+  .milkdown-code-block
+  .tools
+  .tools-button-group
+  button:last-child {
+  border-radius: var(--glm-r1);
+}
+.note-block-editor .milkdown .cm-editor {
+  background: var(--glm-bg-code);
+  color: var(--glm-text);
+  font-family: var(--glm-font-mono);
+}
+.note-block-editor .milkdown .cm-gutters {
+  background: var(--glm-bg-panel);
+  color: var(--glm-text-2);
+  border-color: var(--glm-border);
+}
+.note-block-editor .milkdown .milkdown-image-block {
+  max-width: 100%;
+}
+.note-block-editor .milkdown .milkdown-table-block {
+  max-width: 100%;
+  overflow: auto;
+}
+.note-block-editor .milkdown .milkdown-block-handle {
+  left: 0;
+  gap: 0;
+}
+@media (max-width: 767px) {
+  .note-block-editor .milkdown .ProseMirror {
+    padding: 0;
+    min-height: 320px;
+  }
+  .note-block-editor .milkdown .milkdown-slash-menu {
+    max-height: 280px;
+    max-width: calc(100vw - var(--glm-s8));
+  }
+  .note-block-editor .milkdown .milkdown-toolbar {
+    flex-wrap: wrap;
+  }
+  .note-block-editor .milkdown :is(button, .menu-item) {
+    min-height: var(--glm-touch);
+  }
+}
+.note-block-editor .milkdown .milkdown-list-item-block li .label-wrapper {
+  color: var(--glm-text-2);
+}
+.note-block-editor
+  .milkdown
+  .milkdown-list-item-block
+  li
+  .label-wrapper
+  .label {
+  color: var(--glm-text-2);
+}
+.note-composing
+  :is(.milkdown-slash-menu, .milkdown-toolbar, .milkdown-block-handle) {
+  visibility: hidden !important;
+  pointer-events: none;
+}
+.note-block-editor .milkdown .milkdown-list-item-block li .label-wrapper svg {
+  fill: var(--glm-text-2);
+}
+.note-block-editor .milkdown .cm-panels {
+  background: var(--glm-bg-panel);
+  color: var(--glm-text);
+  font-family: var(--glm-font);
+  font-size: var(--glm-caption);
+  border-color: var(--glm-border);
+}
+.note-block-editor .milkdown .cm-textfield {
+  background: var(--glm-bg);
+  border: 1px solid var(--glm-border);
+  color: var(--glm-text);
+  border-radius: var(--glm-r1);
+}
+.note-block-editor .milkdown .cm-button {
+  background: var(--glm-bg);
+  border: 1px solid var(--glm-border);
+  border-radius: var(--glm-r1);
+  font-family: var(--glm-font);
+}
+.note-block-editor .milkdown .cm-searchMatch {
+  background: var(--glm-highlight);
+  outline: 1px solid var(--glm-highlight-bar);
+}

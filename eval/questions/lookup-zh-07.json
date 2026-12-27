@@ -1,0 +1,21 @@
+{
+  "id": "lookup-zh-07",
+  "question": "雀鳥外勤設備在多少電量停止背景同步？",
+  "language": "zh-Hant",
+  "category": "lookup-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-07",
+      "quote": "雀鳥外勤設備低於 18% 電量時停止背景同步。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "18%",
+        "百分之十八"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "workspace.sources": "來源",
+  "workspace.chat": "對話",
+  "workspace.notes": "筆記",
+  "workspace.settings": "設定",
+  "workspace.activity": "活動",
+  "workspace.toggleSources": "切換來源面板",
+  "workspace.toggleNotes": "切換筆記面板",
+  "workspace.resize": "調整面板寬度",
+  "workspace.viewer": "來源內容",
+  "workspace.passageUnavailable": "這個段落已無法開啟，來源可能已被移除或重新處理。",
+  "workspace.openNotebook": "開啟筆記本"
+}

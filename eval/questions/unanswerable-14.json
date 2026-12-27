@@ -1,0 +1,12 @@
+{
+  "id": "unanswerable-14",
+  "question": "What is Ibis's intern scholarship?",
+  "language": "en",
+  "category": "unanswerable",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "absence_probes": [
+    "5129 scholarship credits"
+  ]
+}

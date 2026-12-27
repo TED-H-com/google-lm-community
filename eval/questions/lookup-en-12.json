@@ -1,0 +1,22 @@
+{
+  "id": "lookup-en-12",
+  "question": "What debounce precedes Otter's completed-import announcement?",
+  "language": "en",
+  "category": "lookup-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-12",
+      "quote": "Otter announces completed imports after a 650 ms debounce."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "650 ms",
+        "650ms",
+        "650 毫秒"
+      ]
+    }
+  ]
+}

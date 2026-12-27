@@ -1,0 +1,12 @@
+{
+  "id": "unanswerable-04",
+  "question": "What is Beacon's share price at flotation?",
+  "language": "en",
+  "category": "unanswerable",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "absence_probes": [
+    "6231 credits per share"
+  ]
+}

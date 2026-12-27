@@ -1,0 +1,20 @@
+{
+  "id": "identifiers-01",
+  "question": "ORA-51962",
+  "language": "mixed",
+  "category": "identifiers",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-04",
+      "quote": "ORA-51962 在向量記憶體池為零時出現；這次改用 IVF。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "IVF"
+      ]
+    }
+  ]
+}

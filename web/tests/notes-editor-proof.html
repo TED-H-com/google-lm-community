@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+  <body>
+    <div id="editor"></div>
+    <script type="module">
+      import { trailing } from "@milkdown/kit/plugin/trailing";
+      import { Crepe } from "@milkdown/crepe";
+      import {
+        editorViewCtx,
+        parserCtx,
+        serializerCtx,
+      } from "@milkdown/kit/core";
+      import {
+        citationNode,
+        passageNode,
+        literalNode,
+        markdownExtensions,
+        MarkdownDraft,
+      } from "../src/features/notes-editor/markdown";
+      import "@milkdown/crepe/theme/common/style.css";
+      window.mount = async (text = "") => {
+        if (window.crepe) await window.crepe.destroy();
+        let raw = [];
+        const crepe = new Crepe({
+          root: "#editor",
+          defaultValue: text,
+          featureConfigs: {
+            [Crepe.Feature.BlockEdit]: {
+              textGroup: {
+                label: "文字",
+                text: { label: "內文" },
+                h1: { label: "標題一" },
+                h2: { label: "標題二" },
+                h3: { label: "標題三" },
+                h4: { label: "標題四" },
+                h5: { label: "標題五" },
+                h6: { label: "標題六" },
+                quote: { label: "引文" },
+                divider: { label: "分隔線" },
+              },
+              listGroup: {
+                label: "清單",
+                bulletList: { label: "項目清單" },
+                orderedList: { label: "編號清單" },
+                taskList: { label: "待辦事項" },
+              },
+              advancedGroup: {
+                label: "進階",
+                image: { label: "圖片" },
+                codeBlock: { label: "程式碼" },
+                table: { label: "表格" },
+                math: { label: "數學" },
+              },
+            },
+            [Crepe.Feature.Placeholder]: { text: "輸入文字，或按 / 插入區塊" },
+            [Crepe.Feature.CodeMirror]: {
+              copyText: "複製",
+              searchPlaceholder: "搜尋語言",
+              noResultText: "沒有結果",
+              previewToggleText: (v) => (v ? "編輯" : "隱藏"),
+              renderLanguage: (v) => v || "純文字",
+            },
+          },
+        });
+        await crepe.editor.remove(trailing);
+        crepe.editor
+          .use(citationNode)
+          .use(passageNode)
+          .use(literalNode)
+          .use(markdownExtensions((value) => (raw = value)));
+        await crepe.create();
+        window.crepe = crepe;
+        crepe.editor.action((ctx) => {
+          const view = ctx.get(editorViewCtx);
+          const draft = new MarkdownDraft(text, view.state.doc, raw);
+          window.read = () =>
+            draft.serialize(view.state.doc, ctx.get(serializerCtx));
+          window.canonical = () => crepe.getMarkdown();
+          window.append = (text) => {
+            const paragraph = view.state.schema.nodes.paragraph.create(
+              null,
+              view.state.schema.text(text),
+            );
+            view.dispatch(
+              view.state.tr.insert(view.state.doc.content.size, paragraph),
+            );
+            let first;
+            view.state.doc.descendants((node, pos) => {
+              if (first === undefined && node.isText) first = pos;
+            });
+            if (first !== undefined)
+              view.dispatch(view.state.tr.insertText("edited ", first));
+          };
+          window.nodes = () => view.state.doc.toJSON();
+        });
+      };
+      await window.mount("");
+    </script>
+  </body>
+</html>

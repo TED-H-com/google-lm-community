@@ -1,0 +1,22 @@
+{
+  "id": "paraphrase-14",
+  "question": "How quickly must someone acknowledge Ibis's most urgent support request?",
+  "language": "en",
+  "category": "paraphrase",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-14",
+      "quote": "Ibis priority-one tickets receive a first response within 46 minutes."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "46 minutes",
+        "46 分鐘",
+        "46分鐘"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "lookup-zh-14",
+  "question": "朱鷺客服轉工程前最多重現幾次？",
+  "language": "zh-Hant",
+  "category": "lookup-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-14",
+      "quote": "朱鷺客服升級工程團隊前最多重現 3 次。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "3 次",
+        "3次",
+        "3 attempts",
+        "three times",
+        "三次"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "identifiers-06",
+  "question": "RUN-U32",
+  "language": "mixed",
+  "category": "identifiers",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-09",
+      "quote": "匯出測試字串為臺灣😀𠮷；RUN-U32 的字元數是 4。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "4",
+        "四"
+      ]
+    }
+  ]
+}

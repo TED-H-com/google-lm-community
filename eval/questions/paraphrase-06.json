@@ -1,0 +1,23 @@
+{
+  "id": "paraphrase-06",
+  "question": "After how many days will Quartz discard the unprocessed observations?",
+  "language": "en",
+  "category": "paraphrase",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-06",
+      "quote": "Quartz keeps raw captures for 83 days."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "83 days",
+        "83 天",
+        "83天",
+        "八十三天"
+      ]
+    }
+  ]
+}

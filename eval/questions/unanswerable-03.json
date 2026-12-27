@@ -1,0 +1,12 @@
+{
+  "id": "unanswerable-03",
+  "question": "What is Harbor's 2028 shipping cost?",
+  "language": "en",
+  "category": "unanswerable",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "absence_probes": [
+    "7359 shipping credits"
+  ]
+}

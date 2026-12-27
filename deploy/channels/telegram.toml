@@ -1,0 +1,4 @@
+[accounts.telegram]
+channel="telegram"
+mode="polling"
+token="env:TELEGRAM_BOT_TOKEN"

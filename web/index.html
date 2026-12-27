@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>google-lm</title>
+    <style>
+      :root,
+      [data-theme="light"] {
+        color-scheme: light;
+        --glm-bg: var(--affine-v2-layer-background-primary, #ffffff);
+        --glm-bg-panel: var(--affine-v2-layer-background-secondary, #f5f5f5);
+        --glm-border: var(--affine-v2-layer-insideBorder-border, #e6e6e6);
+        --glm-border-focus: var(
+          --affine-v2-layer-insideBorder-primaryBorder,
+          #1e96eb
+        );
+        --glm-text: var(--affine-v2-text-primary, #141414);
+        --glm-text-2: #696969;
+        --glm-primary-fill: #127bc5;
+        --glm-on-primary: var(--affine-v2-layer-pureWhite, #ffffff);
+        --glm-font:
+          "Inter", "Source Sans 3", -apple-system, BlinkMacSystemFont,
+          "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+          "Noto Sans CJK TC", sans-serif;
+        --glm-s1: 4px;
+        --glm-s2: 8px;
+        --glm-s3: 12px;
+        --glm-s4: 16px;
+        --glm-s6: 24px;
+        --glm-s8: 32px;
+        --glm-r2: 8px;
+        --glm-ui: 14px;
+        --glm-section: 18px;
+        --glm-control: 28px;
+        --glm-form-control: 32px;
+        --glm-focus: 0 0 0 2px
+          color-mix(in srgb, var(--glm-border-focus) 30%, transparent);
+        --glm-page-width: 1120px;
+        --glm-signin-width: 400px;
+        --glm-touch: 44px;
+      }
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --glm-bg: var(--affine-v2-layer-background-primary, #141414);
+        --glm-bg-panel: var(--affine-v2-layer-background-secondary, #252525);
+        --glm-border: var(--affine-v2-layer-insideBorder-border, #414141);
+        --glm-border-focus: var(
+          --affine-v2-layer-insideBorder-primaryBorder,
+          #1e96eb
+        );
+        --glm-text: var(--affine-v2-text-primary, #e6e6e6);
+        --glm-text-2: var(--affine-v2-text-secondary, #929292);
+        --glm-primary-fill: #127bc5;
+        --glm-on-primary: var(--affine-v2-layer-pureWhite, #ffffff);
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--glm-bg);
+        color: var(--glm-text);
+        font-family: var(--glm-font);
+        font-size: var(--glm-ui);
+        line-height: 22px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .glm-boot-fallback {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--glm-s6);
+        background: var(--glm-bg-panel);
+        color: var(--glm-text);
+        font-family: var(--glm-font);
+      }
+      .glm-boot-card {
+        width: 100%;
+        max-width: var(--glm-signin-width);
+        padding: var(--glm-s6);
+        background: var(--glm-bg);
+        border: 1px solid var(--glm-border);
+        border-radius: var(--glm-r2);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--glm-s3);
+      }
+      .glm-boot-card h1 {
+        margin: 0;
+        font-size: var(--glm-section);
+        line-height: 26px;
+        font-weight: 600;
+        color: var(--glm-text);
+      }
+      .glm-boot-card p {
+        margin: 0;
+        font-size: var(--glm-ui);
+        line-height: 22px;
+        color: var(--glm-text-2);
+      }
+      #glm-boot-reload {
+        min-height: var(--glm-form-control);
+        padding: var(--glm-s1) var(--glm-s3);
+        border-radius: var(--glm-r2);
+        border: 1px solid var(--glm-primary-fill);
+        background: var(--glm-primary-fill);
+        color: var(--glm-on-primary);
+        font-family: var(--glm-font);
+        font-size: var(--glm-ui);
+        line-height: 20px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      @media (max-width: 767px) {
+        #glm-boot-reload {
+          min-height: var(--glm-touch);
+        }
+      }
+      #glm-boot-reload:focus-visible {
+        outline: none;
+        box-shadow: var(--glm-focus);
+      }
+    </style>
+    <script>
+      (() => {
+        const COPY = {
+          en: {
+            title: "Application could not start",
+            detail:
+              "The application did not finish starting in time. Please try again.",
+            reload: "Reload",
+          },
+          "zh-Hant": {
+            title: "應用程式無法啟動",
+            detail: "應用程式未能在時間內完成啟動，請再試一次。",
+            reload: "重新載入",
+          },
+        };
+        const root = document.documentElement;
+        const resolveLang = () => {
+          try {
+            const s = localStorage.getItem("glm.language");
+            if (s === "en" || s === "zh-Hant") return s;
+          } catch {}
+          return (navigator.language || "").startsWith("zh") ? "zh-Hant" : "en";
+        };
+        const resolveTheme = () => {
+          try {
+            const s = localStorage.getItem("glm.theme");
+            if (s === "dark" || s === "light") return s;
+          } catch {}
+          return typeof matchMedia === "function" &&
+            matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        };
+        const syncPrefs = () => {
+          const lang = resolveLang();
+          const theme = resolveTheme();
+          root.lang = lang;
+          root.dataset.theme = theme;
+          const c = COPY[lang] || COPY.en;
+          const t = document.getElementById("glm-boot-title");
+          const d = document.getElementById("glm-boot-detail");
+          const r = document.getElementById("glm-boot-reload");
+          if (t) t.textContent = c.title;
+          if (d) d.textContent = c.detail;
+          if (r) r.textContent = c.reload;
+        };
+        syncPrefs();
+        let booted = false;
+        let failed = false;
+        let timer = 0;
+        const markBooted = () => {
+          if (booted) return;
+          booted = true;
+          failed = false;
+          if (timer) clearTimeout(timer);
+          window.removeEventListener("error", onError, true);
+          const fb = document.getElementById("glm-boot-fallback");
+          if (fb) fb.hidden = true;
+        };
+        const showFallback = () => {
+          if (booted) return;
+          failed = true;
+          const app = document.getElementById("app");
+          if (app && app.childNodes.length > 0) {
+            markBooted();
+            return;
+          }
+          syncPrefs();
+          const btn = document.getElementById("glm-boot-reload");
+          if (btn) btn.onclick = () => window.location.reload();
+          const fb = document.getElementById("glm-boot-fallback");
+          if (fb) {
+            fb.hidden = false;
+          } else {
+            window.setTimeout(showFallback, 50);
+          }
+        };
+        function onError(e) {
+          if (booted) return;
+          const target = e && e.target;
+          if (
+            target &&
+            target.tagName === "SCRIPT" &&
+            (target.type === "module" || target.id === "glm-entry")
+          ) {
+            showFallback();
+          }
+        }
+        window.__glmBooted = markBooted;
+        window.addEventListener("error", onError, true);
+        const bound =
+          typeof window.__GLM_BOOT_TIMEOUT_MS__ === "number"
+            ? window.__GLM_BOOT_TIMEOUT_MS__
+            : 4000;
+        timer = window.setTimeout(showFallback, bound);
+        const wireDom = () => {
+          syncPrefs();
+          const btn = document.getElementById("glm-boot-reload");
+          if (btn) btn.onclick = () => window.location.reload();
+          const app = document.getElementById("app");
+          if (app) {
+            if (app.childNodes.length > 0) {
+              markBooted();
+              return;
+            }
+            const obs = new MutationObserver(() => {
+              if (app.childNodes.length > 0) {
+                obs.disconnect();
+                markBooted();
+              }
+            });
+            obs.observe(app, { childList: true });
+          }
+          if (failed && !booted) showFallback();
+        };
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", wireDom, { once: true });
+        } else {
+          wireDom();
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="glm-boot-fallback" class="glm-boot-fallback" role="alert" hidden>
+      <div class="glm-boot-card">
+        <h1 id="glm-boot-title">Application could not start</h1>
+        <p id="glm-boot-detail">
+          The application did not finish starting in time. Please try again.
+        </p>
+        <button id="glm-boot-reload" type="button" class="glm-boot-reload">
+          Reload
+        </button>
+      </div>
+    </div>
+    <script id="glm-entry" type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

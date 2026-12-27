@@ -1,0 +1,23 @@
+{
+  "id": "cross-en-zh-03",
+  "question": "What is Harbor's deadline for a personal-data deletion request?",
+  "language": "en",
+  "category": "cross-en-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-03",
+      "quote": "港灣的個資刪除申請須在 12 個工作天內完成。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "12 個工作天",
+        "12個工作天",
+        "12 business days"
+      ]
+    }
+  ],
+  "translation": "港灣個資刪除申請多久要完成？"
+}

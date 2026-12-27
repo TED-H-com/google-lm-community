@@ -1,0 +1,20 @@
+{
+  "id": "mixed-08",
+  "question": "CAL-K92 的 offset 是多少 mm？",
+  "language": "mixed",
+  "category": "mixed",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-11",
+      "quote": "CAL-K92 的 offset 固定為 0.037 mm。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "0.037"
+      ]
+    }
+  ]
+}

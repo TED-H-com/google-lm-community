@@ -1,0 +1,21 @@
+{
+  "id": "lookup-en-07",
+  "question": "How large is the Finch offline cache?",
+  "language": "en",
+  "category": "lookup-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-07",
+      "quote": "Finch field readers have a 256 MB offline cache."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "256 MB",
+        "256MB"
+      ]
+    }
+  ]
+}

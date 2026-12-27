@@ -1,0 +1,12 @@
+{
+  "id": "derived-only-14",
+  "question": "What does the notebook establish about Ibis contract?",
+  "language": "en",
+  "category": "derived-only",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "derived_claims": [
+    "CONTRACT-I82991"
+  ]
+}

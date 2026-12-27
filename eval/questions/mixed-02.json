@@ -1,0 +1,20 @@
+{
+  "id": "mixed-02",
+  "question": "測試站 GLM_PUBLIC_URL 設成哪個網址？",
+  "language": "mixed",
+  "category": "mixed",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-05",
+      "quote": "GLM_PUBLIC_URL 在測試站設為 https://tern.example.test。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "https://tern.example.test"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "conflicting-versions-09",
+  "question": "How does Drift's retry budget differ between v1.4 and v2.0? Name both versions.",
+  "language": "en",
+  "category": "conflicting-versions",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-01",
+      "quote": "In Drift v1.4, retry budget is 6 retries."
+    },
+    {
+      "document": "mix-02",
+      "quote": "In Drift v2.0, retry budget is 2 retries."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "v1.4",
+        "1.4"
+      ]
+    },
+    {
+      "accept": [
+        "6 retries",
+        "6"
+      ]
+    },
+    {
+      "accept": [
+        "v2.0",
+        "2.0"
+      ]
+    },
+    {
+      "accept": [
+        "2 retries",
+        "2"
+      ]
+    }
+  ]
+}

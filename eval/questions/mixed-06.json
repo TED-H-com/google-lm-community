@@ -1,0 +1,21 @@
+{
+  "id": "mixed-06",
+  "question": "RUN-U32 的臺灣😀𠮷共有幾個 Unicode code points？",
+  "language": "mixed",
+  "category": "mixed",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-09",
+      "quote": "匯出測試字串為臺灣😀𠮷；RUN-U32 的字元數是 4。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "4",
+        "四"
+      ]
+    }
+  ]
+}

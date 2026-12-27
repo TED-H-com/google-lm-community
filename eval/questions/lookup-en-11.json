@@ -1,0 +1,22 @@
+{
+  "id": "lookup-en-11",
+  "question": "How many rollback checkpoints does Kestrel keep?",
+  "language": "en",
+  "category": "lookup-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-11",
+      "quote": "Kestrel keeps 9 rollback checkpoints."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "9",
+        "nine",
+        "九"
+      ]
+    }
+  ]
+}

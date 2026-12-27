@@ -1,0 +1,111 @@
+.system-section {
+  min-width: 0;
+  scroll-margin-top: var(--glm-header);
+}
+
+.system-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--glm-s2) var(--glm-s4);
+  margin: var(--glm-s3) 0 var(--glm-s4);
+  font-variant-numeric: tabular-nums;
+}
+
+.system-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--glm-s3);
+  margin-top: var(--glm-s4);
+}
+
+.system-card {
+  border: 1px solid var(--glm-border);
+  border-radius: var(--glm-r2);
+  padding: var(--glm-s4);
+  background: var(--glm-bg);
+  min-width: 0;
+}
+
+.system-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--glm-s2);
+  margin-bottom: var(--glm-s3);
+}
+
+.system-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--glm-s3) var(--glm-s6);
+  font-variant-numeric: tabular-nums;
+}
+
+.system-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--glm-s1);
+  min-width: 0;
+}
+
+.system-storage {
+  margin-top: var(--glm-s3);
+  font-variant-numeric: tabular-nums;
+}
+
+.system-storage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--glm-s2);
+}
+
+.system-checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--glm-s2);
+}
+
+.system-check-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--glm-s1);
+  padding: var(--glm-s2) var(--glm-s3);
+  border: 1px solid var(--glm-border);
+  border-radius: var(--glm-r1);
+  background: var(--glm-bg);
+  min-width: 0;
+}
+
+.system-check-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--glm-s2);
+  min-width: 0;
+}
+
+.system-check-id {
+  font-family: var(--glm-font-mono);
+  font-size: var(--glm-code);
+  overflow-wrap: anywhere;
+}
+
+.system-check-msg {
+  overflow-wrap: anywhere;
+}
+
+.system-action {
+  margin: 0;
+  color: var(--glm-text-2);
+  font-size: var(--glm-caption);
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .system-grid {
+    grid-template-columns: 1fr;
+  }
+}

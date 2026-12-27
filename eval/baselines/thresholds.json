@@ -1,0 +1,114 @@
+{
+  "dataset": "e924943bc925d544f1b3435aaae3f15ed18b8cf46883bc59475eaa640f1ec7cc",
+  "note": "Across freshly built disposable notebooks, retrieval is strictly deterministic: glm/store/retrieval.py and glm/retrieve/__init__.py weight multi-query RRF by within-query score and break ties by (source.title, source.origin_uri, chunk.ordinal, chunk.char_start, chunk.id) rather than random chunk ULIDs.",
+  "rules": [
+    {
+      "group": "hybrid/overall",
+      "metric": "recall@5",
+      "tolerance": 0.0,
+      "direction": "higher"
+    },
+    {
+      "group": "hybrid/overall",
+      "metric": "recall@10",
+      "tolerance": 0.0,
+      "direction": "higher"
+    },
+    {
+      "group": "hybrid/overall",
+      "metric": "recall@20",
+      "tolerance": 0.0,
+      "direction": "higher"
+    },
+    {
+      "group": "hybrid/overall",
+      "metric": "mrr@20",
+      "tolerance": 0.0001,
+      "direction": "higher"
+    },
+    {
+      "group": "hybrid/overall",
+      "metric": "derived_hits",
+      "tolerance": 0.0,
+      "direction": "lower"
+    },
+    {
+      "group": "vector/overall",
+      "metric": "recall@5",
+      "tolerance": 0.0,
+      "direction": "higher"
+    },
+    {
+      "group": "vector/overall",
+      "metric": "recall@10",
+      "tolerance": 0.0,
+      "direction": "higher"
+    },
+    {
+      "group": "vector/overall",
+      "metric": "mrr@20",
+      "tolerance": 0.0001,
+      "direction": "higher"
+    },
+    {
+      "group": "vector/overall",
+      "metric": "derived_hits",
+      "tolerance": 0.0,
+      "direction": "lower"
+    },
+    {
+      "group": "text/overall",
+      "metric": "recall@5",
+      "tolerance": 0.0,
+      "direction": "higher"
+    },
+    {
+      "group": "text/overall",
+      "metric": "recall@10",
+      "tolerance": 0.0,
+      "direction": "higher"
+    },
+    {
+      "group": "text/overall",
+      "metric": "mrr@20",
+      "tolerance": 0.0001,
+      "direction": "higher"
+    },
+    {
+      "group": "text/overall",
+      "metric": "derived_hits",
+      "tolerance": 0.0,
+      "direction": "lower"
+    },
+    {
+      "group": "gold/overall",
+      "metric": "recall@5",
+      "tolerance": 0.0,
+      "direction": "higher"
+    },
+    {
+      "group": "gold/overall",
+      "metric": "recall@10",
+      "tolerance": 0.0,
+      "direction": "higher"
+    },
+    {
+      "group": "gold/overall",
+      "metric": "recall@20",
+      "tolerance": 0.0,
+      "direction": "higher"
+    },
+    {
+      "group": "gold/overall",
+      "metric": "mrr@20",
+      "tolerance": 0.0001,
+      "direction": "higher"
+    },
+    {
+      "group": "gold/overall",
+      "metric": "derived_hits",
+      "tolerance": 0.0,
+      "direction": "lower"
+    }
+  ]
+}

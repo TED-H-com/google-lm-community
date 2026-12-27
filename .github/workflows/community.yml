@@ -1,0 +1,36 @@
+name: Community tools
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: astral-sh/setup-uv@6ee6290f1cbc4156c0bdd66691b2c144ef8df19a # v7.4.0
+        with:
+          enable-cache: false
+      - name: Install rclone for local file tests
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 https://downloads.rclone.org/v1.75.2/rclone-v1.75.2-linux-amd64.zip -o rclone.zip
+          echo '349ac8fba6ff65d6247043f1750cdcb518ec5d500ef91463a10d37c0ccdf3702  rclone.zip' | sha256sum --check -
+          unzip -j rclone.zip '*/rclone' -d "$RUNNER_TEMP/rclone-bin"
+          echo "$RUNNER_TEMP/rclone-bin" >> "$GITHUB_PATH"
+      - name: Check licenses, formatting, types and tests
+        run: make tools-check

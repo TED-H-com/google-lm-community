@@ -1,0 +1,20 @@
+{
+  "id": "identifiers-15",
+  "question": "SIG-9F21",
+  "language": "mixed",
+  "category": "identifiers",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-13",
+      "quote": "松木部署套件的簽章識別碼為 SIG-9F21。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "SIG-9F21"
+      ]
+    }
+  ]
+}

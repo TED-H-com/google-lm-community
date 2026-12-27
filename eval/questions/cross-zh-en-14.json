@@ -1,0 +1,23 @@
+{
+  "id": "cross-zh-en-14",
+  "question": "Ibis 第一級工單多久內要首次回覆？",
+  "language": "zh-Hant",
+  "category": "cross-zh-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-14",
+      "quote": "Ibis priority-one tickets receive a first response within 46 minutes."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "46 minutes",
+        "46 分鐘",
+        "46分鐘"
+      ]
+    }
+  ],
+  "translation": "What is Ibis's first-response deadline for priority-one tickets?"
+}

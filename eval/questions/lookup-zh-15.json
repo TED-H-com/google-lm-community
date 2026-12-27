@@ -1,0 +1,22 @@
+{
+  "id": "lookup-zh-15",
+  "question": "雲杉探針承諾哪天交貨？",
+  "language": "zh-Hant",
+  "category": "lookup-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-15",
+      "quote": "雲杉探針的供應商承諾交期為 2026-09-07。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "2026-09-07",
+        "2026 年 9 月 7 日",
+        "September 7, 2026"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "cross-zh-en-02",
+  "question": "青杉簽章金鑰多久輪替一次？",
+  "language": "zh-Hant",
+  "category": "cross-zh-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-02",
+      "quote": "Cedar signing keys rotate every 41 days."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "41 days",
+        "41 天",
+        "41天",
+        "四十一天"
+      ]
+    }
+  ],
+  "translation": "How often are Cedar signing keys rotated?"
+}

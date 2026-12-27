@@ -1,0 +1,15 @@
+{
+  "sources": "Sources",
+  "useful": "Useful",
+  "wrong": "Wrong",
+  "followup": "Follow up",
+  "citation": "Citation",
+  "derived": "Derived",
+  "untitled": "Answer",
+  "untitledSource": "Untitled source",
+  "version": "Version",
+  "grounded": "Original sources cited",
+  "partial": "Partially supported",
+  "none": "No original evidence",
+  "insufficient_evidence": "Original sources do not support a complete answer."
+}

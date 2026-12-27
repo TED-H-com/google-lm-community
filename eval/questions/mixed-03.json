@@ -1,0 +1,20 @@
+{
+  "id": "mixed-03",
+  "question": "PN-Z8-204 缺料時可用哪個料號？",
+  "language": "mixed",
+  "category": "mixed",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-06",
+      "quote": "PN-Z8-204 的替代料是 PN-Z8-209，焊接溫度維持 245 C。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "PN-Z8-209"
+      ]
+    }
+  ]
+}

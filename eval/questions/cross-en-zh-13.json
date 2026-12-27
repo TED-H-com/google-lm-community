@@ -1,0 +1,21 @@
+{
+  "id": "cross-en-zh-13",
+  "question": "Which signature identifier is used for Pine deployment bundles?",
+  "language": "en",
+  "category": "cross-en-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-13",
+      "quote": "松木部署套件的簽章識別碼為 SIG-9F21。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "SIG-9F21"
+      ]
+    }
+  ],
+  "translation": "松木部署套件用哪個簽章識別碼？"
+}

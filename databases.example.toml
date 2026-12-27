@@ -1,0 +1,10 @@
+# Copy to ~/.config/google-lm/databases.toml; keep credentials out of git.
+[databases.ai-research]
+dsn = "127.0.0.1:15210/FREEPDB1"
+user = "GLM_AI_RESEARCH"
+password_env = "GLM_DB_AI_RESEARCH_PASSWORD"
+# Alternatives: password_file = "~/.config/google-lm/ai-research.password"
+# or password = "..." (protect the registry with chmod 600).
+wallet_dir = ""
+wallet_password_env = ""
+quota_gb = 20

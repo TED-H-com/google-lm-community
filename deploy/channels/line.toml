@@ -1,0 +1,5 @@
+[accounts.line]
+channel="line"
+mode="webhook"
+token="env:LINE_CHANNEL_ACCESS_TOKEN"
+secret="env:LINE_CHANNEL_SECRET"

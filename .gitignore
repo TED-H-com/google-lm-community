@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.turbo/
+
+# Local state and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.sso
+*.p12
+wallet*/
+databases.toml
+!databases.example.toml
+
+# Agent scratch
+.agent/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+# Browser test artifacts
+web/test-results/
+web/playwright-report/
+server/src/glm/web_dist/
+web/src/app/route-paths.generated.ts
+
+server/src/glm/build-info.json
+# The browser renderer is built by make web; the Node bundle is committed.
+web/packages/page-renderer/dist/
+
+# Private local configuration, credentials and portable notebook copies
+*.glma
+*.wallet
+*.key
+service.env
+dev.env
+models.toml
+channels.toml
+rclone.conf
+*.token
+owner-token
+.codegraph/
+.opt-ledger.md

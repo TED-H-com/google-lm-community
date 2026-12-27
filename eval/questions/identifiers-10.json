@@ -1,0 +1,21 @@
+{
+  "id": "identifiers-10",
+  "question": "CSV-X61",
+  "language": "mixed",
+  "category": "identifiers",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-13",
+      "quote": "| CSV-X61 | encoding | UTF-8 |"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "UTF-8",
+        "UTF8"
+      ]
+    }
+  ]
+}

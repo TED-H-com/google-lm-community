@@ -1,0 +1,31 @@
+{
+  "id": "two-documents-15",
+  "question": "請分別回答：雲杉探針承諾哪天交貨？ Also: Which replacement part fits Spruce probes?",
+  "language": "mixed",
+  "category": "two-documents",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-15",
+      "quote": "雲杉探針的供應商承諾交期為 2026-09-07。"
+    },
+    {
+      "document": "en-15",
+      "quote": "Spruce probes require replacement part QX-731-B."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "2026-09-07",
+        "2026 年 9 月 7 日",
+        "September 7, 2026"
+      ]
+    },
+    {
+      "accept": [
+        "QX-731-B"
+      ]
+    }
+  ]
+}

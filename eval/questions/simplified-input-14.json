@@ -1,0 +1,24 @@
+{
+  "id": "simplified-input-14",
+  "question": "朱鹭客服转工程团队前最多复现几次？",
+  "language": "zh-Hans",
+  "category": "simplified-input",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-14",
+      "quote": "朱鷺客服升級工程團隊前最多重現 3 次。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "3 次",
+        "3次",
+        "3 attempts",
+        "three times",
+        "三次"
+      ]
+    }
+  ]
+}

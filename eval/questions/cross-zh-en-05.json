@@ -1,0 +1,23 @@
+{
+  "id": "cross-zh-en-05",
+  "question": "楓樹何時演練還原？",
+  "language": "zh-Hant",
+  "category": "cross-zh-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-05",
+      "quote": "Maple restore drills happen on the second Thursday of each month."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "second Thursday",
+        "第二個星期四",
+        "第二個週四"
+      ]
+    }
+  ],
+  "translation": "When does Maple rehearse a restore?"
+}

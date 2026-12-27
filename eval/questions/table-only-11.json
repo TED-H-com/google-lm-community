@@ -1,0 +1,20 @@
+{
+  "id": "table-only-11",
+  "question": "RX-420 的 cold start 是幾 ms？不是額定負載。",
+  "language": "mixed",
+  "category": "table-only",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-03",
+      "quote": "| RX-420 | 327 | 132 | Rack bay B-3, dual-rail 24V sensor bus 標準機櫃安裝 |"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "327"
+      ]
+    }
+  ]
+}

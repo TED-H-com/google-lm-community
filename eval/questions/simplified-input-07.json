@@ -1,0 +1,21 @@
+{
+  "id": "simplified-input-07",
+  "question": "雀鸟外勤设备电量多少时停止后台同步？",
+  "language": "zh-Hans",
+  "category": "simplified-input",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-07",
+      "quote": "雀鳥外勤設備低於 18% 電量時停止背景同步。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "18%",
+        "百分之十八"
+      ]
+    }
+  ]
+}

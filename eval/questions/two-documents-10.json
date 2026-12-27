@@ -1,0 +1,31 @@
+{
+  "id": "two-documents-10",
+  "question": "請分別回答：赤楊夜間靜音從幾點開始？ Also: How many notifications are in one Alder batch?",
+  "language": "mixed",
+  "category": "two-documents",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-10",
+      "quote": "赤楊的夜間靜音時段從 21:40 開始。"
+    },
+    {
+      "document": "en-10",
+      "quote": "Alder dispatches notifications in batches of 37."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "21:40",
+        "9:40 PM"
+      ]
+    },
+    {
+      "accept": [
+        "37",
+        "三十七"
+      ]
+    }
+  ]
+}

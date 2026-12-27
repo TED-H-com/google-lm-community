@@ -1,0 +1,14 @@
+{
+  "connect.title": "Connect",
+  "connect.intro": "Use this notebook from your AI tools. Search sources, read passages, and get answers with citations.",
+  "connect.client": "Choose a client",
+  "connect.empty": "No connection recipes are available.",
+  "connect.copy": "Copy configuration",
+  "connect.copying": "Copying…",
+  "connect.copied": "Configuration copied",
+  "connect.copyError": "Could not copy. Select the configuration and copy it manually.",
+  "connect.configuration": "Client configuration",
+  "connect.tokenHelp": "Create a notebook token above, then replace the token placeholder. Read scope allows questions; add write scope only to save conversations or add sources.",
+  "connect.mcp": "MCP endpoint",
+  "connect.openai": "OpenAI-compatible base URL"
+}

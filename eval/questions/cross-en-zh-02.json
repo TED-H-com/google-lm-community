@@ -1,0 +1,23 @@
+{
+  "id": "cross-en-zh-02",
+  "question": "What is Cedar database's failover target?",
+  "language": "en",
+  "category": "cross-en-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-02",
+      "quote": "青杉資料庫的備援切換目標為 95 秒。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "95 秒",
+        "95秒",
+        "95 seconds"
+      ]
+    }
+  ],
+  "translation": "青杉資料庫備援切換目標多久？"
+}

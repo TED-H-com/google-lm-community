@@ -1,0 +1,33 @@
+# Managed by google-lm service install; format=1
+[Unit]
+Description=google-lm research workspace
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+@USER@
+Environment=@HOME@
+Environment=@PATH@
+Environment=@CONFIG@
+# glm reads service.env from GLM_CONFIG_DIR on startup.
+ExecStart=@EXEC@ up
+Restart=on-failure
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=@STOP_SECONDS@
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=no
+ReadWritePaths=@WRITABLE@
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=@TARGET@

@@ -1,0 +1,8378 @@
+{
+  "AccessToken": {
+    "properties": {
+      "producer": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Producer"
+      },
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "name": {
+        "type": "string",
+        "title": "Name"
+      },
+      "scopes": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Scopes"
+      },
+      "created_at": {
+        "type": "string",
+        "title": "Created At"
+      },
+      "last_used_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Last Used At"
+      },
+      "expires_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Expires At"
+      },
+      "revoked_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Revoked At"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "name",
+      "scopes",
+      "created_at"
+    ],
+    "title": "AccessToken"
+  },
+  "AccountInfo": {
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Name"
+      },
+      "channel": {
+        "type": "string",
+        "title": "Channel"
+      },
+      "mode": {
+        "type": "string",
+        "title": "Mode"
+      },
+      "healthy": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Healthy"
+      },
+      "bot_name": {
+        "type": "string",
+        "title": "Bot Name",
+        "default": ""
+      },
+      "webhook": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Webhook"
+      },
+      "detail": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Detail"
+      }
+    },
+    "type": "object",
+    "required": [
+      "name",
+      "channel",
+      "mode"
+    ],
+    "title": "AccountInfo"
+  },
+  "ActiveJob": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "state": {
+        "type": "string",
+        "title": "State"
+      },
+      "progress": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Progress"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "state",
+      "progress"
+    ],
+    "title": "ActiveJob"
+  },
+  "AgentGrantCopy": {
+    "properties": {
+      "copy_from": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1,
+        "title": "Copy From"
+      },
+      "name": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1,
+        "title": "Name"
+      },
+      "scopes": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "minItems": 1,
+        "title": "Scopes"
+      },
+      "expires_at": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Expires At"
+      },
+      "producer": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Producer"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "copy_from",
+      "name",
+      "scopes"
+    ],
+    "title": "AgentGrantCopy"
+  },
+  "AgentGrantFailure": {
+    "properties": {
+      "notebook": {
+        "type": "string",
+        "title": "Notebook"
+      },
+      "code": {
+        "type": "string",
+        "title": "Code"
+      }
+    },
+    "type": "object",
+    "required": [
+      "notebook",
+      "code"
+    ],
+    "title": "AgentGrantFailure"
+  },
+  "AgentGrantList": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/AgentGrantRecord"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      },
+      "failures": {
+        "items": {
+          "$ref": "#/components/schemas/AgentGrantFailure"
+        },
+        "type": "array",
+        "title": "Failures"
+      },
+      "complete": {
+        "type": "boolean",
+        "title": "Complete"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items",
+      "complete"
+    ],
+    "title": "AgentGrantList"
+  },
+  "AgentGrantRecord": {
+    "properties": {
+      "notebook": {
+        "type": "string",
+        "title": "Notebook"
+      },
+      "record": {
+        "$ref": "#/components/schemas/AccessToken"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "standard",
+          "publisher"
+        ],
+        "title": "Kind"
+      }
+    },
+    "type": "object",
+    "required": [
+      "notebook",
+      "record",
+      "kind"
+    ],
+    "title": "AgentGrantRecord"
+  },
+  "AgentGrantRevokeBatch": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/GrantOutcome"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      },
+      "complete": {
+        "type": "boolean",
+        "title": "Complete"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items",
+      "complete"
+    ],
+    "title": "AgentGrantRevokeBatch"
+  },
+  "AgentGrantRevokeSingle": {
+    "properties": {
+      "notebook": {
+        "type": "string",
+        "title": "Notebook"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "revoked",
+          "absent"
+        ],
+        "title": "Status"
+      }
+    },
+    "type": "object",
+    "required": [
+      "notebook",
+      "status"
+    ],
+    "title": "AgentGrantRevokeSingle"
+  },
+  "AgentGrantSpec": {
+    "properties": {
+      "notebook": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1,
+        "title": "Notebook"
+      },
+      "name": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Name"
+      },
+      "scopes": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "minItems": 1,
+        "title": "Scopes"
+      },
+      "expires_at": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Expires At"
+      },
+      "producer": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Producer"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "notebook",
+      "scopes"
+    ],
+    "title": "AgentGrantSpec"
+  },
+  "AgentTokenCreate": {
+    "properties": {
+      "name": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1,
+        "title": "Name"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "standard",
+          "publisher"
+        ],
+        "title": "Kind",
+        "default": "standard"
+      },
+      "grants": {
+        "items": {
+          "$ref": "#/components/schemas/AgentGrantSpec"
+        },
+        "type": "array",
+        "maxItems": 64,
+        "minItems": 1,
+        "title": "Grants"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "name",
+      "grants"
+    ],
+    "title": "AgentTokenCreate"
+  },
+  "AgentTokenCreated": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "token": {
+        "type": "string",
+        "title": "Token"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "standard",
+          "publisher"
+        ],
+        "title": "Kind"
+      },
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/GrantOutcome"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      },
+      "complete": {
+        "type": "boolean",
+        "title": "Complete"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "token",
+      "kind",
+      "items",
+      "complete"
+    ],
+    "title": "AgentTokenCreated"
+  },
+  "AnswerWarning": {
+    "properties": {
+      "code": {
+        "type": "string",
+        "title": "Code"
+      },
+      "detail": {
+        "type": "string",
+        "title": "Detail"
+      },
+      "marker": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Marker"
+      }
+    },
+    "type": "object",
+    "required": [
+      "code",
+      "detail"
+    ],
+    "title": "AnswerWarning"
+  },
+  "ApproveBody": {
+    "properties": {
+      "version": {
+        "type": "integer",
+        "maximum": 9999999999,
+        "minimum": 1,
+        "title": "Version"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "version"
+    ],
+    "title": "ApproveBody"
+  },
+  "AskRequest": {
+    "properties": {
+      "question": {
+        "type": "string",
+        "maxLength": 16000,
+        "minLength": 1,
+        "title": "Question"
+      },
+      "model": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Model"
+      },
+      "source_ids": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 500
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Ids"
+      },
+      "context_mode": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "retrieval",
+          "full"
+        ],
+        "title": "Context Mode",
+        "default": "auto"
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "markdown",
+          "page",
+          "auto"
+        ],
+        "title": "Format",
+        "default": "markdown"
+      },
+      "thread_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Thread Id"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "question"
+    ],
+    "title": "AskRequest"
+  },
+  "AskResult": {
+    "properties": {
+      "thread_id": {
+        "type": "string",
+        "title": "Thread Id"
+      },
+      "message": {
+        "$ref": "#/components/schemas/Message"
+      }
+    },
+    "type": "object",
+    "required": [
+      "thread_id",
+      "message"
+    ],
+    "title": "AskResult"
+  },
+  "BindRequest": {
+    "properties": {
+      "account": {
+        "type": "string",
+        "maxLength": 80,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "title": "Account"
+      },
+      "role": {
+        "type": "string",
+        "enum": [
+          "reader",
+          "writer"
+        ],
+        "title": "Role",
+        "default": "reader"
+      },
+      "ttl_seconds": {
+        "type": "integer",
+        "maximum": 86400,
+        "minimum": 60,
+        "title": "Ttl Seconds",
+        "default": 900
+      },
+      "chat": {
+        "type": "string",
+        "maxLength": 100,
+        "minLength": 1,
+        "title": "Chat"
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 240,
+        "title": "Title",
+        "default": ""
+      },
+      "language": {
+        "type": "string",
+        "enum": [
+          "en",
+          "zh-Hant"
+        ],
+        "title": "Language",
+        "default": "en"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "account",
+      "chat"
+    ],
+    "title": "BindRequest"
+  },
+  "Binding": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "account": {
+        "type": "string",
+        "title": "Account"
+      },
+      "channel": {
+        "type": "string",
+        "title": "Channel"
+      },
+      "chat_id": {
+        "type": "string",
+        "title": "Chat Id"
+      },
+      "chat_title": {
+        "type": "string",
+        "title": "Chat Title"
+      },
+      "role": {
+        "type": "string",
+        "enum": [
+          "reader",
+          "writer"
+        ],
+        "title": "Role"
+      },
+      "language": {
+        "type": "string",
+        "enum": [
+          "en",
+          "zh-Hant"
+        ],
+        "title": "Language"
+      },
+      "selected_at": {
+        "type": "string",
+        "title": "Selected At"
+      },
+      "deselected_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Deselected At"
+      },
+      "last_activity": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Last Activity"
+      },
+      "deliverable": {
+        "type": "boolean",
+        "title": "Deliverable"
+      },
+      "thread_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Thread Id"
+      },
+      "model_profile": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Model Profile"
+      },
+      "revoked_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Revoked At"
+      },
+      "active_job": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Active Job"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "account",
+      "channel",
+      "chat_id",
+      "chat_title",
+      "role",
+      "language",
+      "selected_at",
+      "last_activity",
+      "deliverable",
+      "thread_id",
+      "model_profile",
+      "revoked_at",
+      "active_job"
+    ],
+    "title": "Binding"
+  },
+  "BindingPatch": {
+    "properties": {
+      "role": {
+        "type": "string",
+        "enum": [
+          "reader",
+          "writer"
+        ],
+        "title": "Role"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "role"
+    ],
+    "title": "BindingPatch"
+  },
+  "Check": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "warning",
+          "failure"
+        ],
+        "title": "Status"
+      },
+      "notebook": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Notebook"
+      },
+      "message": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Message"
+      },
+      "action": {
+        "anyOf": [
+          {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Action"
+      },
+      "metrics": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Metrics"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "status",
+      "message"
+    ],
+    "title": "Check"
+  },
+  "Chunk": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "source_id": {
+        "type": "string",
+        "title": "Source Id"
+      },
+      "version": {
+        "type": "integer",
+        "title": "Version"
+      },
+      "ordinal": {
+        "type": "integer",
+        "title": "Ordinal"
+      },
+      "is_current": {
+        "type": "boolean",
+        "title": "Is Current"
+      },
+      "approved": {
+        "type": "boolean",
+        "title": "Approved",
+        "default": false
+      },
+      "text": {
+        "type": "string",
+        "title": "Text"
+      },
+      "heading_path": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Heading Path"
+      },
+      "page_from": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Page From"
+      },
+      "page_to": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Page To"
+      },
+      "char_start": {
+        "type": "integer",
+        "title": "Char Start"
+      },
+      "char_end": {
+        "type": "integer",
+        "title": "Char End"
+      },
+      "token_estimate": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Token Estimate"
+      },
+      "table_header": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Table Header"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "source_id",
+      "version",
+      "ordinal",
+      "is_current",
+      "text",
+      "char_start",
+      "char_end"
+    ],
+    "title": "Chunk"
+  },
+  "ChunkDetail": {
+    "properties": {
+      "chunk": {
+        "$ref": "#/components/schemas/ChunkView"
+      },
+      "before": {
+        "items": {
+          "$ref": "#/components/schemas/ChunkView"
+        },
+        "type": "array",
+        "title": "Before"
+      },
+      "after": {
+        "items": {
+          "$ref": "#/components/schemas/ChunkView"
+        },
+        "type": "array",
+        "title": "After"
+      },
+      "source": {
+        "$ref": "#/components/schemas/ChunkSource"
+      }
+    },
+    "type": "object",
+    "required": [
+      "chunk",
+      "before",
+      "after",
+      "source"
+    ],
+    "title": "ChunkDetail"
+  },
+  "ChunkSource": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "title": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      },
+      "kind": {
+        "type": "string",
+        "title": "Kind"
+      },
+      "provenance": {
+        "type": "string",
+        "enum": [
+          "original",
+          "derived"
+        ],
+        "title": "Provenance"
+      },
+      "approved": {
+        "type": "boolean",
+        "title": "Approved",
+        "default": false
+      },
+      "approval": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/SourceApproval"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "origin_uri": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Origin Uri"
+      },
+      "media_type": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Media Type"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "title",
+      "kind",
+      "provenance",
+      "origin_uri",
+      "media_type"
+    ],
+    "title": "ChunkSource"
+  },
+  "ChunkView": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "source_id": {
+        "type": "string",
+        "title": "Source Id"
+      },
+      "version": {
+        "type": "integer",
+        "title": "Version"
+      },
+      "ordinal": {
+        "type": "integer",
+        "title": "Ordinal"
+      },
+      "is_current": {
+        "type": "boolean",
+        "title": "Is Current"
+      },
+      "approved": {
+        "type": "boolean",
+        "title": "Approved",
+        "default": false
+      },
+      "text": {
+        "type": "string",
+        "title": "Text"
+      },
+      "heading_path": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Heading Path"
+      },
+      "page_from": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Page From"
+      },
+      "page_to": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Page To"
+      },
+      "char_start": {
+        "type": "integer",
+        "title": "Char Start"
+      },
+      "char_end": {
+        "type": "integer",
+        "title": "Char End"
+      },
+      "token_estimate": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Token Estimate"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "source_id",
+      "version",
+      "ordinal",
+      "is_current",
+      "text",
+      "char_start",
+      "char_end"
+    ],
+    "title": "ChunkView"
+  },
+  "Citation": {
+    "properties": {
+      "notebook": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Notebook"
+      },
+      "notebook_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Notebook Id"
+      },
+      "marker": {
+        "type": "integer",
+        "title": "Marker"
+      },
+      "chunk_id": {
+        "type": "string",
+        "title": "Chunk Id"
+      },
+      "source_id": {
+        "type": "string",
+        "title": "Source Id"
+      },
+      "source_title": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Title"
+      },
+      "source_kind": {
+        "type": "string",
+        "title": "Source Kind"
+      },
+      "provenance": {
+        "type": "string",
+        "enum": [
+          "original",
+          "derived"
+        ],
+        "title": "Provenance"
+      },
+      "approved": {
+        "type": "boolean",
+        "title": "Approved",
+        "default": false
+      },
+      "version": {
+        "type": "integer",
+        "title": "Version"
+      },
+      "char_start": {
+        "type": "integer",
+        "title": "Char Start"
+      },
+      "char_end": {
+        "type": "integer",
+        "title": "Char End"
+      },
+      "page_from": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Page From"
+      },
+      "page_to": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Page To"
+      },
+      "heading_path": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Heading Path"
+      },
+      "quote": {
+        "type": "string",
+        "title": "Quote"
+      },
+      "available": {
+        "type": "boolean",
+        "title": "Available",
+        "default": true
+      }
+    },
+    "type": "object",
+    "required": [
+      "marker",
+      "chunk_id",
+      "source_id",
+      "source_title",
+      "source_kind",
+      "provenance",
+      "version",
+      "char_start",
+      "char_end",
+      "page_from",
+      "page_to",
+      "heading_path",
+      "quote"
+    ],
+    "title": "Citation"
+  },
+  "CitationMarker": {
+    "properties": {
+      "marker": {
+        "type": "integer",
+        "title": "Marker"
+      },
+      "start": {
+        "type": "integer",
+        "title": "Start"
+      },
+      "end": {
+        "type": "integer",
+        "title": "End"
+      }
+    },
+    "type": "object",
+    "required": [
+      "marker",
+      "start",
+      "end"
+    ],
+    "title": "CitationMarker"
+  },
+  "CloudDatabase": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "compartment_id": {
+        "type": "string",
+        "title": "Compartment Id"
+      },
+      "display_name": {
+        "type": "string",
+        "title": "Display Name"
+      },
+      "db_name": {
+        "type": "string",
+        "title": "Db Name"
+      },
+      "db_version": {
+        "type": "string",
+        "title": "Db Version"
+      },
+      "lifecycle_state": {
+        "type": "string",
+        "title": "Lifecycle State"
+      },
+      "is_free_tier": {
+        "type": "boolean",
+        "title": "Is Free Tier"
+      },
+      "tags": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Tags"
+      },
+      "etag": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Etag"
+      },
+      "stops_at": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Stops At"
+      },
+      "deletes_at": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Deletes At"
+      },
+      "maintenance_begin": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Maintenance Begin"
+      },
+      "maintenance_end": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Maintenance End"
+      },
+      "profile": {
+        "type": "string",
+        "title": "Profile",
+        "default": ""
+      },
+      "region": {
+        "type": "string",
+        "title": "Region",
+        "default": ""
+      },
+      "registered_slug": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Registered Slug"
+      },
+      "storage_used_bytes": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Storage Used Bytes"
+      },
+      "storage_error": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Storage Error"
+      },
+      "storage_error_code": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "unregistered",
+              "not_available",
+              "unavailable"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Storage Error Code"
+      },
+      "stop_reason": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "manual",
+              "idle"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Stop Reason"
+      },
+      "notices": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Notices"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "compartment_id",
+      "display_name",
+      "db_name",
+      "db_version",
+      "lifecycle_state",
+      "is_free_tier"
+    ],
+    "title": "CloudDatabase"
+  },
+  "ConnectionHelp": {
+    "properties": {
+      "notebook": {
+        "type": "string",
+        "title": "Notebook"
+      },
+      "mcp_url": {
+        "type": "string",
+        "title": "Mcp Url"
+      },
+      "openai_url": {
+        "type": "string",
+        "title": "Openai Url"
+      },
+      "recipes": {
+        "items": {
+          "$ref": "#/components/schemas/Recipe"
+        },
+        "type": "array",
+        "title": "Recipes"
+      }
+    },
+    "type": "object",
+    "required": [
+      "notebook",
+      "mcp_url",
+      "openai_url",
+      "recipes"
+    ],
+    "title": "ConnectionHelp"
+  },
+  "ContentStructure": {
+    "properties": {
+      "format": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "markdown",
+              "plain"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Format"
+      },
+      "open_fence": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Open Fence"
+      },
+      "starts_mid_line": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Starts Mid Line"
+      },
+      "ends_mid_line": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Ends Mid Line"
+      }
+    },
+    "additionalProperties": true,
+    "type": "object",
+    "title": "ContentStructure"
+  },
+  "ContentView": {
+    "properties": {
+      "source_id": {
+        "type": "string",
+        "title": "Source Id"
+      },
+      "version": {
+        "type": "integer",
+        "title": "Version"
+      },
+      "start": {
+        "type": "integer",
+        "title": "Start"
+      },
+      "end": {
+        "type": "integer",
+        "title": "End"
+      },
+      "total_chars": {
+        "type": "integer",
+        "title": "Total Chars"
+      },
+      "text": {
+        "type": "string",
+        "title": "Text"
+      },
+      "structure": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/ContentStructure"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object",
+    "required": [
+      "source_id",
+      "version",
+      "start",
+      "end",
+      "total_chars",
+      "text",
+      "structure"
+    ],
+    "title": "ContentView"
+  },
+  "Coverage": {
+    "properties": {
+      "notebooks": {
+        "items": {
+          "$ref": "#/components/schemas/NotebookSearchStatus"
+        },
+        "type": "array",
+        "title": "Notebooks"
+      },
+      "partial": {
+        "type": "boolean",
+        "title": "Partial"
+      },
+      "unchecked": {
+        "type": "integer",
+        "title": "Unchecked"
+      },
+      "fusion": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "type": "object",
+        "title": "Fusion"
+      }
+    },
+    "type": "object",
+    "required": [
+      "notebooks",
+      "partial",
+      "unchecked",
+      "fusion"
+    ],
+    "title": "Coverage"
+  },
+  "Create": {
+    "properties": {
+      "kind": {
+        "type": "string",
+        "enum": [
+          "briefing",
+          "study_guide",
+          "faq",
+          "timeline",
+          "mind_map",
+          "flashcards",
+          "quiz",
+          "comparison",
+          "extraction",
+          "custom",
+          "audio_overview"
+        ],
+        "title": "Kind"
+      },
+      "title": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 400
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      },
+      "language": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-Hant"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Language"
+      },
+      "parameters": {
+        "$ref": "#/components/schemas/Parameters-Input"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "kind"
+    ],
+    "title": "Create"
+  },
+  "CreateNote": {
+    "properties": {
+      "creation_key": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Creation Key"
+      },
+      "title": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 1000
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      },
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "default": ""
+      },
+      "provenance": {
+        "type": "string",
+        "enum": [
+          "original",
+          "derived"
+        ],
+        "title": "Provenance",
+        "default": "original"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "CreateNote"
+  },
+  "CreateResearch": {
+    "properties": {
+      "title": {
+        "type": "string",
+        "maxLength": 400,
+        "minLength": 1,
+        "title": "Title"
+      },
+      "selection": {
+        "$ref": "#/components/schemas/Selection"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "title"
+    ],
+    "title": "CreateResearch"
+  },
+  "CreatedSource": {
+    "properties": {
+      "source": {
+        "$ref": "#/components/schemas/SourceView"
+      },
+      "job": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Job"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "duplicate": {
+        "type": "boolean",
+        "title": "Duplicate",
+        "default": false
+      }
+    },
+    "type": "object",
+    "required": [
+      "source",
+      "job"
+    ],
+    "title": "CreatedSource"
+  },
+  "CreatedToken": {
+    "properties": {
+      "token": {
+        "type": "string",
+        "title": "Token"
+      },
+      "record": {
+        "$ref": "#/components/schemas/AccessToken"
+      }
+    },
+    "type": "object",
+    "required": [
+      "token",
+      "record"
+    ],
+    "title": "CreatedToken"
+  },
+  "DatabaseInfo": {
+    "properties": {
+      "federation": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "default",
+              "on_request"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Federation"
+      },
+      "cloud_state": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Cloud State"
+      },
+      "cloud_notice": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Cloud Notice"
+      },
+      "cloud_stop_reason": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "manual",
+              "idle"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Cloud Stop Reason"
+      },
+      "cloud_stops_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Cloud Stops At"
+      },
+      "cloud_deletes_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Cloud Deletes At"
+      },
+      "slug": {
+        "type": "string",
+        "title": "Slug"
+      },
+      "state": {
+        "type": "string",
+        "enum": [
+          "ready",
+          "needs_migration",
+          "uninitialized",
+          "unreachable"
+        ],
+        "title": "State"
+      },
+      "title": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      },
+      "icon": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Icon"
+      },
+      "schema_version": {
+        "type": "integer",
+        "title": "Schema Version",
+        "default": 0
+      },
+      "error": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Error"
+      },
+      "counts": {
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "type": "object",
+        "title": "Counts"
+      },
+      "duplicate_of": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Duplicate Of"
+      }
+    },
+    "type": "object",
+    "required": [
+      "slug",
+      "state"
+    ],
+    "title": "DatabaseInfo"
+  },
+  "DocumentStatus": {
+    "properties": {
+      "receipt": {
+        "type": "string",
+        "title": "Receipt"
+      },
+      "version": {
+        "type": "integer",
+        "title": "Version"
+      },
+      "state": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "processing",
+          "ready",
+          "failed",
+          "cancelled",
+          "retracted",
+          "blocked"
+        ],
+        "title": "State"
+      },
+      "failure": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Failure"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "owner_changed": {
+        "type": "boolean",
+        "const": true,
+        "title": "Owner Changed"
+      },
+      "doc_key": {
+        "type": "string",
+        "title": "Doc Key"
+      }
+    },
+    "type": "object",
+    "required": [
+      "receipt",
+      "version",
+      "state",
+      "doc_key"
+    ],
+    "title": "DocumentStatus"
+  },
+  "EditBody": {
+    "properties": {
+      "base_version": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Base Version"
+      },
+      "base_revision": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 64
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Base Revision"
+      },
+      "text": {
+        "type": "string",
+        "title": "Text"
+      },
+      "title": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 1000
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "title": "EditBody"
+  },
+  "Exchange": {
+    "properties": {
+      "user_message": {
+        "$ref": "#/components/schemas/Message"
+      },
+      "assistant_message": {
+        "$ref": "#/components/schemas/Message"
+      }
+    },
+    "type": "object",
+    "required": [
+      "user_message",
+      "assistant_message"
+    ],
+    "title": "Exchange"
+  },
+  "Exclusions": {
+    "properties": {
+      "folders": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Folders"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "folders"
+    ],
+    "title": "Exclusions"
+  },
+  "ExtractedCell": {
+    "properties": {
+      "field": {
+        "type": "string",
+        "title": "Field"
+      },
+      "value": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Value"
+      },
+      "refs": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array",
+        "title": "Refs"
+      }
+    },
+    "type": "object",
+    "required": [
+      "field"
+    ],
+    "title": "ExtractedCell"
+  },
+  "ExtractedRow": {
+    "properties": {
+      "source_id": {
+        "type": "string",
+        "title": "Source Id"
+      },
+      "source_title": {
+        "type": "string",
+        "title": "Source Title"
+      },
+      "cells": {
+        "items": {
+          "$ref": "#/components/schemas/ExtractedCell"
+        },
+        "type": "array",
+        "title": "Cells"
+      },
+      "incomplete_fields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Incomplete Fields"
+      }
+    },
+    "type": "object",
+    "required": [
+      "source_id",
+      "source_title",
+      "cells"
+    ],
+    "title": "ExtractedRow"
+  },
+  "Failure": {
+    "properties": {
+      "code": {
+        "type": "string",
+        "enum": [
+          "input_too_large",
+          "unsupported_media",
+          "extraction_failed",
+          "processing_failed",
+          "cancelled",
+          "owner_modified",
+          "owner_deleted"
+        ],
+        "title": "Code"
+      }
+    },
+    "type": "object",
+    "required": [
+      "code"
+    ],
+    "title": "Failure"
+  },
+  "FederatedSearchItem": {
+    "properties": {
+      "notebook": {
+        "type": "string",
+        "title": "Notebook"
+      },
+      "rank": {
+        "type": "integer",
+        "title": "Rank"
+      },
+      "local_rank": {
+        "type": "integer",
+        "title": "Local Rank"
+      },
+      "fusion_score": {
+        "type": "number",
+        "title": "Fusion Score"
+      },
+      "hit": {
+        "$ref": "#/components/schemas/Hit"
+      },
+      "citation_uri": {
+        "type": "string",
+        "title": "Citation Uri"
+      }
+    },
+    "type": "object",
+    "required": [
+      "notebook",
+      "rank",
+      "local_rank",
+      "fusion_score",
+      "hit",
+      "citation_uri"
+    ],
+    "title": "FederatedSearchItem"
+  },
+  "FederatedSearchRequest": {
+    "properties": {
+      "query": {
+        "type": "string",
+        "maxLength": 16000,
+        "minLength": 1,
+        "title": "Query",
+        "description": "Words or a question to find across readable notebooks; mixed zh/en supported."
+      },
+      "notebooks": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 64
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Notebooks",
+        "description": "Optional list of unique notebook slugs to search (at most 64). Omit to use scope and readable grants. An empty list searches none."
+      },
+      "scope": {
+        "type": "string",
+        "enum": [
+          "default",
+          "all"
+        ],
+        "title": "Scope",
+        "default": "default"
+      },
+      "k": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "title": "K",
+        "description": "Maximum number of fused passages to return (1-100).",
+        "default": 10
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "hybrid",
+          "vector",
+          "text"
+        ],
+        "title": "Mode",
+        "description": "Retrieval mode within each notebook: hybrid, vector or text.",
+        "default": "hybrid"
+      },
+      "include_derived": {
+        "type": "boolean",
+        "title": "Include Derived",
+        "description": "Include model-written context; derived content is never independent evidence.",
+        "default": false
+      },
+      "include_curated": {
+        "type": "boolean",
+        "title": "Include Curated",
+        "description": "Include approved derived sources (such as curated notes and synthesis documents). Set false with include_derived=false for original evidence only.",
+        "default": true
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "title": "FederatedSearchRequest"
+  },
+  "FederatedSearchResult": {
+    "properties": {
+      "query": {
+        "type": "string",
+        "title": "Query"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "hybrid",
+          "vector",
+          "text"
+        ],
+        "title": "Mode"
+      },
+      "fusion": {
+        "$ref": "#/components/schemas/FusionRule"
+      },
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/FederatedSearchItem"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      },
+      "notebooks": {
+        "items": {
+          "$ref": "#/components/schemas/NotebookSearchStatus"
+        },
+        "type": "array",
+        "title": "Notebooks"
+      },
+      "unchecked": {
+        "type": "integer",
+        "title": "Unchecked",
+        "default": 0
+      },
+      "partial": {
+        "type": "boolean",
+        "title": "Partial",
+        "default": false
+      }
+    },
+    "type": "object",
+    "required": [
+      "query",
+      "mode",
+      "items",
+      "notebooks"
+    ],
+    "title": "FederatedSearchResult"
+  },
+  "Feedback": {
+    "properties": {
+      "block_key": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1,
+        "title": "Block Key"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "useful",
+          "wrong",
+          "followup"
+        ],
+        "title": "Kind"
+      },
+      "note": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 4000
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Note"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "block_key",
+      "kind"
+    ],
+    "title": "Feedback"
+  },
+  "FusionRule": {
+    "properties": {
+      "rule": {
+        "type": "string",
+        "const": "notebook_rrf",
+        "title": "Rule",
+        "default": "notebook_rrf"
+      },
+      "constant": {
+        "type": "integer",
+        "title": "Constant",
+        "default": 60
+      }
+    },
+    "type": "object",
+    "title": "FusionRule"
+  },
+  "GapPatch": {
+    "properties": {
+      "state": {
+        "type": "string",
+        "enum": [
+          "open",
+          "dismissed"
+        ],
+        "title": "State"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "state"
+    ],
+    "title": "GapPatch"
+  },
+  "GrantOutcome": {
+    "properties": {
+      "notebook": {
+        "type": "string",
+        "title": "Notebook"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "created",
+          "unchanged",
+          "revoked",
+          "absent",
+          "failed",
+          "unknown"
+        ],
+        "title": "Status"
+      },
+      "record": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/AccessToken"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Problem"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object",
+    "required": [
+      "notebook",
+      "status"
+    ],
+    "title": "GrantOutcome"
+  },
+  "Health": {
+    "properties": {
+      "status": {
+        "type": "string",
+        "title": "Status",
+        "default": "ok"
+      }
+    },
+    "type": "object",
+    "title": "Health"
+  },
+  "Hit": {
+    "properties": {
+      "chunk": {
+        "$ref": "#/components/schemas/Chunk"
+      },
+      "source": {
+        "$ref": "#/components/schemas/SourceRef"
+      },
+      "score": {
+        "type": "number",
+        "title": "Score"
+      },
+      "vector_rank": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Vector Rank"
+      },
+      "text_rank": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Text Rank"
+      },
+      "passage_text": {
+        "type": "string",
+        "title": "Passage Text"
+      },
+      "query_ranks": {
+        "items": {
+          "$ref": "#/components/schemas/QueryRank"
+        },
+        "type": "array",
+        "title": "Query Ranks"
+      }
+    },
+    "type": "object",
+    "required": [
+      "chunk",
+      "source",
+      "score",
+      "passage_text"
+    ],
+    "title": "Hit"
+  },
+  "HolderNotebook": {
+    "properties": {
+      "slug": {
+        "type": "string",
+        "title": "Slug"
+      },
+      "scopes": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Scopes"
+      },
+      "expires_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Expires At"
+      }
+    },
+    "type": "object",
+    "required": [
+      "slug",
+      "scopes"
+    ],
+    "title": "HolderNotebook"
+  },
+  "HolderNotebookList": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/HolderNotebook"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      },
+      "unchecked": {
+        "type": "integer",
+        "title": "Unchecked",
+        "default": 0
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "HolderNotebookList"
+  },
+  "Host": {
+    "properties": {
+      "name": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1,
+        "title": "Name"
+      },
+      "voice": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 100
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Voice"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "name"
+    ],
+    "title": "Host"
+  },
+  "InitRequest": {
+    "properties": {
+      "title": {
+        "type": "string",
+        "maxLength": 400,
+        "minLength": 1,
+        "title": "Title"
+      },
+      "embedding": {
+        "type": "string",
+        "enum": [
+          "oracle_onnx",
+          "fake"
+        ],
+        "title": "Embedding",
+        "default": "oracle_onnx"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "title"
+    ],
+    "title": "InitRequest"
+  },
+  "Job": {
+    "properties": {
+      "waiting_for_worker": {
+        "type": "boolean",
+        "title": "Waiting For Worker",
+        "default": false
+      },
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "kind": {
+        "type": "string",
+        "title": "Kind"
+      },
+      "payload": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Payload"
+      },
+      "state": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "running",
+          "succeeded",
+          "failed",
+          "cancelled"
+        ],
+        "title": "State"
+      },
+      "priority": {
+        "type": "integer",
+        "title": "Priority"
+      },
+      "run_after": {
+        "type": "string",
+        "title": "Run After"
+      },
+      "attempts": {
+        "type": "integer",
+        "title": "Attempts"
+      },
+      "max_attempts": {
+        "type": "integer",
+        "title": "Max Attempts"
+      },
+      "locked_by": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Locked By"
+      },
+      "lease_until": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Lease Until"
+      },
+      "progress": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Progress"
+      },
+      "result": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Result"
+      },
+      "last_error": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Last Error"
+      },
+      "dedupe_key": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Dedupe Key"
+      },
+      "created_by": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Created By"
+      },
+      "created_at": {
+        "type": "string",
+        "title": "Created At"
+      },
+      "started_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Started At"
+      },
+      "finished_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Finished At"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "kind",
+      "payload",
+      "state",
+      "priority",
+      "run_after",
+      "attempts",
+      "max_attempts",
+      "progress",
+      "created_at"
+    ],
+    "title": "Job"
+  },
+  "Limits": {
+    "properties": {
+      "max_stored_mb": {
+        "anyOf": [
+          {
+            "type": "number",
+            "maximum": 1048576,
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Max Stored Mb"
+      },
+      "can_attest": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Can Attest"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "Limits"
+  },
+  "Message": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "thread_id": {
+        "type": "string",
+        "title": "Thread Id"
+      },
+      "role": {
+        "type": "string",
+        "enum": [
+          "user",
+          "assistant"
+        ],
+        "title": "Role"
+      },
+      "content": {
+        "type": "string",
+        "title": "Content",
+        "default": ""
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "markdown",
+          "page"
+        ],
+        "title": "Format",
+        "default": "markdown"
+      },
+      "page": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Page"
+      },
+      "provenance": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "original",
+              "derived"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Provenance"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "completed",
+          "streaming",
+          "failed",
+          "cancelled"
+        ],
+        "title": "Status"
+      },
+      "coverage": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Coverage"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "queries": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Queries"
+      },
+      "selection": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Selection"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "citations": {
+        "items": {
+          "$ref": "#/components/schemas/Citation"
+        },
+        "type": "array",
+        "title": "Citations"
+      },
+      "markers": {
+        "items": {
+          "$ref": "#/components/schemas/CitationMarker"
+        },
+        "type": "array",
+        "title": "Markers"
+      },
+      "evidence": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "grounded",
+              "partial",
+              "none"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Evidence"
+      },
+      "support": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "original",
+              "curated",
+              "derived"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Support"
+      },
+      "gap": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Gap"
+      },
+      "gap_code": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "insufficient_evidence",
+              "derived_support"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Gap Code"
+      },
+      "suggestions": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Suggestions"
+      },
+      "model": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/ModelRef"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "usage": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Usage"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "warnings": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Warnings"
+      },
+      "warning_details": {
+        "items": {
+          "$ref": "#/components/schemas/AnswerWarning"
+        },
+        "type": "array",
+        "title": "Warning Details"
+      },
+      "error": {
+        "anyOf": [
+          {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Error"
+      },
+      "created_at": {
+        "type": "string",
+        "title": "Created At"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "thread_id",
+      "role",
+      "status",
+      "created_at"
+    ],
+    "title": "Message"
+  },
+  "MessageRequest": {
+    "properties": {
+      "content": {
+        "type": "string",
+        "maxLength": 16000,
+        "minLength": 1,
+        "title": "Content"
+      },
+      "model": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Model"
+      },
+      "source_ids": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 500
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Ids"
+      },
+      "context_mode": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "retrieval",
+          "full"
+        ],
+        "title": "Context Mode",
+        "default": "auto"
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "markdown",
+          "page",
+          "auto"
+        ],
+        "title": "Format",
+        "default": "markdown"
+      },
+      "stream": {
+        "type": "boolean",
+        "title": "Stream",
+        "default": true
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "content"
+    ],
+    "title": "MessageRequest"
+  },
+  "ModelInfo": {
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Name"
+      },
+      "provider": {
+        "type": "string",
+        "title": "Provider"
+      },
+      "model": {
+        "type": "string",
+        "title": "Model"
+      },
+      "label": {
+        "type": "string",
+        "title": "Label"
+      },
+      "available": {
+        "type": "boolean",
+        "title": "Available"
+      },
+      "reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Reason"
+      },
+      "streaming": {
+        "type": "boolean",
+        "title": "Streaming"
+      }
+    },
+    "type": "object",
+    "required": [
+      "name",
+      "provider",
+      "model",
+      "label",
+      "available",
+      "reason",
+      "streaming"
+    ],
+    "title": "ModelInfo"
+  },
+  "ModelList": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/ModelInfo"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "defaults": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type": "object",
+        "title": "Defaults"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items",
+      "defaults"
+    ],
+    "title": "ModelList"
+  },
+  "ModelRef": {
+    "properties": {
+      "profile": {
+        "type": "string",
+        "title": "Profile"
+      },
+      "provider": {
+        "type": "string",
+        "title": "Provider"
+      },
+      "model": {
+        "type": "string",
+        "title": "Model"
+      }
+    },
+    "type": "object",
+    "required": [
+      "profile",
+      "provider",
+      "model"
+    ],
+    "title": "ModelRef"
+  },
+  "NoteResult": {
+    "properties": {
+      "source_id": {
+        "type": "string",
+        "title": "Source Id"
+      },
+      "job_id": {
+        "type": "string",
+        "title": "Job Id"
+      }
+    },
+    "type": "object",
+    "required": [
+      "source_id",
+      "job_id"
+    ],
+    "title": "NoteResult"
+  },
+  "Notebook": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "title": {
+        "type": "string",
+        "title": "Title"
+      },
+      "description": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Description"
+      },
+      "icon": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Icon"
+      },
+      "settings": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Settings"
+      },
+      "created_at": {
+        "type": "string",
+        "title": "Created At"
+      },
+      "updated_at": {
+        "type": "string",
+        "title": "Updated At"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "title",
+      "created_at",
+      "updated_at"
+    ],
+    "title": "Notebook"
+  },
+  "NotebookPatch": {
+    "properties": {
+      "title": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      },
+      "description": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Description"
+      },
+      "icon": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 64
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Icon"
+      },
+      "settings": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Settings"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "NotebookPatch"
+  },
+  "NotebookSearchStatus": {
+    "properties": {
+      "notebook": {
+        "type": "string",
+        "title": "Notebook"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "timeout",
+          "unavailable",
+          "skipped"
+        ],
+        "title": "Status"
+      },
+      "hits": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Hits"
+      },
+      "reason": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "on_request"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Reason"
+      },
+      "code": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "search_timeout",
+              "notebook_unavailable",
+              "notebook_configuration_unavailable",
+              "search_failed"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Code"
+      }
+    },
+    "type": "object",
+    "required": [
+      "notebook",
+      "status"
+    ],
+    "title": "NotebookSearchStatus"
+  },
+  "PageQuestion": {
+    "properties": {
+      "question": {
+        "type": "string",
+        "maxLength": 16000,
+        "minLength": 1,
+        "title": "Question"
+      },
+      "thread_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Thread Id"
+      },
+      "model": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Model"
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "markdown",
+          "page",
+          "auto"
+        ],
+        "title": "Format",
+        "default": "page"
+      },
+      "stream": {
+        "type": "boolean",
+        "title": "Stream",
+        "default": true
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "question"
+    ],
+    "title": "PageQuestion"
+  },
+  "Page_AccessToken_": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/AccessToken"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "Page[AccessToken]"
+  },
+  "Page_AccountInfo_": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/AccountInfo"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "Page[AccountInfo]"
+  },
+  "Page_Binding_": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/Binding"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "Page[Binding]"
+  },
+  "Page_ChunkView_": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/ChunkView"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "Page[ChunkView]"
+  },
+  "Page_CloudDatabase_": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/CloudDatabase"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "Page[CloudDatabase]"
+  },
+  "Page_DatabaseInfo_": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/DatabaseInfo"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "Page[DatabaseInfo]"
+  },
+  "Page_DocumentStatus_": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/DocumentStatus"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "Page[DocumentStatus]"
+  },
+  "Page_Job_": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/Job"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "Page[Job]"
+  },
+  "Page_Message_": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/Message"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "Page[Message]"
+  },
+  "Page_ProfileInfo_": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/ProfileInfo"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "Page[ProfileInfo]"
+  },
+  "Page_ResearchThread_": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/ResearchThread"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "Page[ResearchThread]"
+  },
+  "Page_SourceView_": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/SourceView"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "Page[SourceView]"
+  },
+  "Page_Thread_": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/Thread"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "Page[Thread]"
+  },
+  "Page_VersionView_": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/VersionView"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "Page[VersionView]"
+  },
+  "PairCode": {
+    "properties": {
+      "code": {
+        "type": "string",
+        "title": "Code"
+      },
+      "message": {
+        "type": "string",
+        "title": "Message"
+      },
+      "expires_at": {
+        "type": "string",
+        "title": "Expires At"
+      }
+    },
+    "type": "object",
+    "required": [
+      "code",
+      "message",
+      "expires_at"
+    ],
+    "title": "PairCode"
+  },
+  "PairRequest": {
+    "properties": {
+      "account": {
+        "type": "string",
+        "maxLength": 80,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "title": "Account"
+      },
+      "role": {
+        "type": "string",
+        "enum": [
+          "reader",
+          "writer"
+        ],
+        "title": "Role",
+        "default": "reader"
+      },
+      "ttl_seconds": {
+        "type": "integer",
+        "maximum": 86400,
+        "minimum": 60,
+        "title": "Ttl Seconds",
+        "default": 900
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "account"
+    ],
+    "title": "PairRequest"
+  },
+  "Parameters-Input": {
+    "properties": {
+      "source_ids": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 500
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Ids"
+      },
+      "length": {
+        "type": "string",
+        "enum": [
+          "short",
+          "standard",
+          "long"
+        ],
+        "title": "Length",
+        "default": "standard"
+      },
+      "focus": {
+        "type": "string",
+        "maxLength": 4000,
+        "title": "Focus",
+        "default": ""
+      },
+      "audience": {
+        "type": "string",
+        "maxLength": 1000,
+        "title": "Audience",
+        "default": ""
+      },
+      "model": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Model"
+      },
+      "instruction": {
+        "type": "string",
+        "maxLength": 8000,
+        "title": "Instruction",
+        "default": ""
+      },
+      "template_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Template Id"
+      },
+      "things": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "maxItems": 12,
+        "title": "Things"
+      },
+      "dimensions": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "maxItems": 12,
+        "title": "Dimensions"
+      },
+      "fields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "maxItems": 12,
+        "title": "Fields"
+      },
+      "speech_profile": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Speech Profile"
+      },
+      "hosts": {
+        "items": {
+          "$ref": "#/components/schemas/Host"
+        },
+        "type": "array",
+        "maxItems": 2,
+        "minItems": 2,
+        "title": "Hosts"
+      },
+      "tone": {
+        "type": "string",
+        "maxLength": 200,
+        "title": "Tone",
+        "default": "curious and clear"
+      },
+      "pronunciation": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "maxProperties": 50,
+        "title": "Pronunciation"
+      },
+      "changed_since": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Changed Since"
+      },
+      "notify": {
+        "type": "boolean",
+        "title": "Notify",
+        "default": false
+      },
+      "schedule_name": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Schedule Name"
+      },
+      "duration_minutes": {
+        "anyOf": [
+          {
+            "type": "number",
+            "maximum": 30,
+            "minimum": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Duration Minutes"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "Parameters"
+  },
+  "Parameters-Output": {
+    "properties": {
+      "source_ids": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 500
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Ids"
+      },
+      "length": {
+        "type": "string",
+        "enum": [
+          "short",
+          "standard",
+          "long"
+        ],
+        "title": "Length",
+        "default": "standard"
+      },
+      "focus": {
+        "type": "string",
+        "maxLength": 4000,
+        "title": "Focus",
+        "default": ""
+      },
+      "audience": {
+        "type": "string",
+        "maxLength": 1000,
+        "title": "Audience",
+        "default": ""
+      },
+      "model": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Model"
+      },
+      "instruction": {
+        "type": "string",
+        "maxLength": 8000,
+        "title": "Instruction",
+        "default": ""
+      },
+      "template_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Template Id"
+      },
+      "things": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "maxItems": 12,
+        "title": "Things"
+      },
+      "dimensions": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "maxItems": 12,
+        "title": "Dimensions"
+      },
+      "fields": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "maxItems": 12,
+        "title": "Fields"
+      },
+      "speech_profile": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Speech Profile"
+      },
+      "hosts": {
+        "items": {
+          "$ref": "#/components/schemas/Host"
+        },
+        "type": "array",
+        "maxItems": 2,
+        "minItems": 2,
+        "title": "Hosts"
+      },
+      "tone": {
+        "type": "string",
+        "maxLength": 200,
+        "title": "Tone",
+        "default": "curious and clear"
+      },
+      "pronunciation": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "maxProperties": 50,
+        "title": "Pronunciation"
+      },
+      "changed_since": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Changed Since"
+      },
+      "notify": {
+        "type": "boolean",
+        "title": "Notify",
+        "default": false
+      },
+      "schedule_name": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Schedule Name"
+      },
+      "duration_minutes": {
+        "anyOf": [
+          {
+            "type": "number",
+            "maximum": 30,
+            "minimum": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Duration Minutes"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "Parameters"
+  },
+  "PatchBody": {
+    "properties": {
+      "title": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 1000
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Enabled"
+      },
+      "refresh_policy": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Refresh Policy"
+      },
+      "metadata": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Metadata"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "PatchBody"
+  },
+  "PinNote": {
+    "properties": {
+      "pinned": {
+        "type": "boolean",
+        "title": "Pinned"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "pinned"
+    ],
+    "title": "PinNote"
+  },
+  "Policy": {
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "title": "Enabled",
+        "default": true
+      },
+      "watches": {
+        "type": "boolean",
+        "title": "Watches",
+        "default": true
+      },
+      "gaps": {
+        "type": "boolean",
+        "title": "Gaps",
+        "default": true
+      },
+      "guides": {
+        "type": "boolean",
+        "title": "Guides",
+        "default": true
+      },
+      "overview": {
+        "type": "boolean",
+        "title": "Overview",
+        "default": true
+      },
+      "quality": {
+        "type": "boolean",
+        "title": "Quality",
+        "default": true
+      },
+      "digest": {
+        "type": "boolean",
+        "title": "Digest",
+        "default": true
+      },
+      "notifications": {
+        "type": "boolean",
+        "title": "Notifications",
+        "default": true
+      },
+      "daily_at": {
+        "type": "string",
+        "title": "Daily At",
+        "default": "07:00"
+      },
+      "timezone": {
+        "type": "string",
+        "title": "Timezone",
+        "default": "UTC"
+      },
+      "language": {
+        "type": "string",
+        "enum": [
+          "en",
+          "zh-Hant"
+        ],
+        "title": "Language",
+        "default": "zh-Hant"
+      },
+      "model_profile": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 100
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Model Profile"
+      },
+      "model_calls": {
+        "type": "integer",
+        "maximum": 1000,
+        "minimum": 0,
+        "title": "Model Calls",
+        "default": 40
+      },
+      "model_tokens": {
+        "type": "integer",
+        "maximum": 10000000,
+        "minimum": 0,
+        "title": "Model Tokens",
+        "default": 100000
+      },
+      "pages_fetched": {
+        "type": "integer",
+        "maximum": 10000,
+        "minimum": 0,
+        "title": "Pages Fetched",
+        "default": 100
+      },
+      "new_sources": {
+        "type": "integer",
+        "maximum": 1000,
+        "minimum": 0,
+        "title": "New Sources",
+        "default": 20
+      },
+      "megabytes": {
+        "type": "number",
+        "maximum": 1000,
+        "minimum": 0,
+        "title": "Megabytes",
+        "default": 50
+      },
+      "max_items": {
+        "type": "integer",
+        "maximum": 200,
+        "minimum": 1,
+        "title": "Max Items",
+        "default": 50
+      },
+      "guide_tokens": {
+        "type": "integer",
+        "maximum": 200000,
+        "minimum": 100,
+        "title": "Guide Tokens",
+        "default": 24000
+      },
+      "overview_changes": {
+        "type": "integer",
+        "maximum": 200,
+        "minimum": 1,
+        "title": "Overview Changes",
+        "default": 3
+      },
+      "inbox_days": {
+        "type": "integer",
+        "maximum": 365,
+        "minimum": 1,
+        "title": "Inbox Days",
+        "default": 30
+      },
+      "retention_days": {
+        "type": "integer",
+        "maximum": 3650,
+        "minimum": 1,
+        "title": "Retention Days",
+        "default": 30
+      },
+      "quality_k": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "title": "Quality K",
+        "default": 5
+      },
+      "quality_questions": {
+        "type": "integer",
+        "maximum": 200,
+        "minimum": 1,
+        "title": "Quality Questions",
+        "default": 30
+      },
+      "quality_drop": {
+        "type": "number",
+        "maximum": 1,
+        "exclusiveMinimum": 0,
+        "title": "Quality Drop",
+        "default": 0.2
+      },
+      "gap_similarity": {
+        "type": "number",
+        "maximum": 1,
+        "minimum": 0,
+        "title": "Gap Similarity",
+        "default": 0.88
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "Policy"
+  },
+  "Preview": {
+    "properties": {
+      "draft": {
+        "type": "string",
+        "maxLength": 65536,
+        "title": "Draft"
+      },
+      "message_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Message Id"
+      },
+      "lang": {
+        "type": "string",
+        "enum": [
+          "en",
+          "zh-TW"
+        ],
+        "title": "Lang",
+        "default": "en"
+      },
+      "theme": {
+        "type": "string",
+        "enum": [
+          "workspace",
+          "paper"
+        ],
+        "title": "Theme",
+        "default": "workspace"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "light",
+          "dark"
+        ],
+        "title": "Mode",
+        "default": "light"
+      },
+      "template": {
+        "type": "string",
+        "enum": [
+          "doc",
+          "sheet"
+        ],
+        "title": "Template",
+        "default": "doc"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "draft"
+    ],
+    "title": "Preview"
+  },
+  "PriorTurn": {
+    "properties": {
+      "role": {
+        "type": "string",
+        "enum": [
+          "user",
+          "assistant"
+        ],
+        "title": "Role"
+      },
+      "content": {
+        "type": "string",
+        "maxLength": 16000,
+        "minLength": 1,
+        "title": "Content"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "role",
+      "content"
+    ],
+    "title": "PriorTurn"
+  },
+  "Problem": {
+    "properties": {
+      "type": {
+        "type": "string",
+        "title": "Type",
+        "default": "about:blank"
+      },
+      "title": {
+        "type": "string",
+        "title": "Title"
+      },
+      "status": {
+        "type": "integer",
+        "title": "Status"
+      },
+      "detail": {
+        "type": "string",
+        "title": "Detail"
+      },
+      "code": {
+        "type": "string",
+        "title": "Code"
+      }
+    },
+    "type": "object",
+    "required": [
+      "title",
+      "status",
+      "detail",
+      "code"
+    ],
+    "title": "Problem"
+  },
+  "ProducerInfo": {
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Name"
+      },
+      "can_attest": {
+        "type": "boolean",
+        "title": "Can Attest"
+      },
+      "restore_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Restore Id"
+      }
+    },
+    "type": "object",
+    "required": [
+      "name",
+      "can_attest"
+    ],
+    "title": "ProducerInfo"
+  },
+  "ProfileInfo": {
+    "properties": {
+      "profile": {
+        "type": "string",
+        "title": "Profile"
+      },
+      "tenancy_id": {
+        "type": "string",
+        "title": "Tenancy Id",
+        "default": ""
+      },
+      "tenancy_name": {
+        "type": "string",
+        "title": "Tenancy Name",
+        "default": ""
+      },
+      "home_region": {
+        "type": "string",
+        "title": "Home Region",
+        "default": ""
+      },
+      "eligible_26ai": {
+        "type": "boolean",
+        "title": "Eligible 26Ai",
+        "default": false
+      },
+      "eligibility_source": {
+        "type": "string",
+        "title": "Eligibility Source",
+        "default": ""
+      },
+      "free_used": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Free Used"
+      },
+      "free_available": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Free Available"
+      },
+      "free_limit": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Free Limit"
+      },
+      "error": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Error"
+      },
+      "error_code": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Error Code"
+      }
+    },
+    "type": "object",
+    "required": [
+      "profile"
+    ],
+    "title": "ProfileInfo"
+  },
+  "PublisherAttribution": {
+    "properties": {
+      "producer": {
+        "type": "string",
+        "title": "Producer"
+      },
+      "doc_key": {
+        "type": "string",
+        "title": "Doc Key"
+      },
+      "control": {
+        "type": "string",
+        "enum": [
+          "producer",
+          "owner"
+        ],
+        "title": "Control"
+      }
+    },
+    "type": "object",
+    "required": [
+      "producer",
+      "doc_key",
+      "control"
+    ],
+    "title": "PublisherAttribution"
+  },
+  "QueryRank": {
+    "properties": {
+      "query": {
+        "type": "string",
+        "title": "Query"
+      },
+      "rank": {
+        "type": "integer",
+        "title": "Rank"
+      },
+      "score": {
+        "type": "number",
+        "title": "Score"
+      },
+      "vector_rank": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Vector Rank"
+      },
+      "text_rank": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Text Rank"
+      }
+    },
+    "type": "object",
+    "required": [
+      "query",
+      "rank",
+      "score"
+    ],
+    "title": "QueryRank"
+  },
+  "Receipt": {
+    "properties": {
+      "receipt": {
+        "type": "string",
+        "title": "Receipt"
+      },
+      "version": {
+        "type": "integer",
+        "title": "Version"
+      },
+      "accepted": {
+        "type": "boolean",
+        "const": true,
+        "title": "Accepted",
+        "default": true
+      }
+    },
+    "type": "object",
+    "required": [
+      "receipt",
+      "version"
+    ],
+    "title": "Receipt"
+  },
+  "Recipe": {
+    "properties": {
+      "client": {
+        "type": "string",
+        "title": "Client"
+      },
+      "title": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Title"
+      },
+      "instructions": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Instructions"
+      },
+      "config": {
+        "type": "string",
+        "title": "Config"
+      }
+    },
+    "type": "object",
+    "required": [
+      "client",
+      "title",
+      "instructions",
+      "config"
+    ],
+    "title": "Recipe"
+  },
+  "ReferenceQuote": {
+    "properties": {
+      "marker": {
+        "type": "integer",
+        "minimum": 1,
+        "title": "Marker"
+      },
+      "quote": {
+        "type": "string",
+        "maxLength": 2000,
+        "minLength": 1,
+        "title": "Quote"
+      }
+    },
+    "type": "object",
+    "required": [
+      "marker",
+      "quote"
+    ],
+    "title": "ReferenceQuote"
+  },
+  "References": {
+    "properties": {
+      "urls": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "maxItems": 500,
+        "title": "Urls"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "urls"
+    ],
+    "title": "References"
+  },
+  "Regenerate": {
+    "properties": {
+      "kind": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "briefing",
+              "study_guide",
+              "faq",
+              "timeline",
+              "mind_map",
+              "flashcards",
+              "quiz",
+              "comparison",
+              "extraction",
+              "custom",
+              "audio_overview"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Kind"
+      },
+      "title": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 400
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      },
+      "language": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-Hant"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Language"
+      },
+      "parameters": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Parameters-Input"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "Regenerate"
+  },
+  "Release": {
+    "properties": {
+      "expected_version": {
+        "type": "integer",
+        "maximum": 9999999999,
+        "minimum": 1,
+        "title": "Expected Version"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "resume",
+          "recreate"
+        ],
+        "title": "Mode"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "expected_version",
+      "mode"
+    ],
+    "title": "Release"
+  },
+  "Report": {
+    "properties": {
+      "version": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Version"
+      },
+      "checked_at": {
+        "type": "string",
+        "format": "date-time",
+        "title": "Checked At"
+      },
+      "duration_ms": {
+        "type": "number",
+        "title": "Duration Ms",
+        "default": 0
+      },
+      "checks": {
+        "items": {
+          "$ref": "#/components/schemas/Check"
+        },
+        "type": "array",
+        "title": "Checks"
+      },
+      "ok": {
+        "type": "boolean",
+        "title": "Ok",
+        "default": true
+      }
+    },
+    "type": "object",
+    "required": [
+      "version"
+    ],
+    "title": "Report"
+  },
+  "ResearchSend": {
+    "properties": {
+      "content": {
+        "type": "string",
+        "maxLength": 16000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "title": "Content"
+      },
+      "model": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 256
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Model"
+      },
+      "selection": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Selection"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "stream": {
+        "type": "boolean",
+        "title": "Stream",
+        "default": true
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "content"
+    ],
+    "title": "ResearchSend"
+  },
+  "ResearchThread": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "title": {
+        "type": "string",
+        "title": "Title"
+      },
+      "created_at": {
+        "type": "string",
+        "title": "Created At"
+      },
+      "updated_at": {
+        "type": "string",
+        "title": "Updated At"
+      },
+      "message_count": {
+        "type": "integer",
+        "title": "Message Count",
+        "default": 0
+      },
+      "last_message_preview": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Last Message Preview"
+      },
+      "selection": {
+        "$ref": "#/components/schemas/Selection"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "title",
+      "created_at",
+      "updated_at",
+      "selection"
+    ],
+    "title": "ResearchThread"
+  },
+  "RunInput": {
+    "properties": {
+      "dry_run": {
+        "type": "boolean",
+        "title": "Dry Run",
+        "default": false
+      },
+      "force_digest": {
+        "type": "boolean",
+        "title": "Force Digest",
+        "default": false
+      },
+      "watch_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Watch Id"
+      },
+      "embedding_set_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Embedding Set Id"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "RunInput"
+  },
+  "ScheduleBody": {
+    "properties": {
+      "name": {
+        "type": "string",
+        "maxLength": 100,
+        "minLength": 1,
+        "title": "Name"
+      },
+      "spec": {
+        "$ref": "#/components/schemas/ScheduleSpec"
+      },
+      "weekday": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "maximum": 6,
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Weekday"
+      },
+      "changed_only": {
+        "type": "boolean",
+        "title": "Changed Only",
+        "default": true
+      },
+      "enabled": {
+        "type": "boolean",
+        "title": "Enabled",
+        "default": true
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "name",
+      "spec"
+    ],
+    "title": "ScheduleBody"
+  },
+  "SchedulePatch": {
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "title": "Enabled"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "enabled"
+    ],
+    "title": "SchedulePatch"
+  },
+  "ScheduleSpec": {
+    "properties": {
+      "interval_seconds": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Interval Seconds"
+      },
+      "daily_at": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Daily At"
+      },
+      "timezone": {
+        "type": "string",
+        "title": "Timezone",
+        "default": "UTC"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "ScheduleSpec",
+    "description": "Exactly one of interval_seconds and daily_at (HH:MM); daily uses IANA timezone."
+  },
+  "SearchRequest": {
+    "properties": {
+      "query": {
+        "type": "string",
+        "maxLength": 16000,
+        "minLength": 1,
+        "title": "Query"
+      },
+      "k": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "title": "K",
+        "default": 10
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "hybrid",
+          "vector",
+          "text"
+        ],
+        "title": "Mode",
+        "default": "hybrid"
+      },
+      "source_ids": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 500
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Ids"
+      },
+      "kinds": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Kinds"
+      },
+      "include_derived": {
+        "type": "boolean",
+        "title": "Include Derived",
+        "default": true
+      },
+      "include_curated": {
+        "type": "boolean",
+        "title": "Include Curated",
+        "default": false
+      },
+      "expand": {
+        "type": "boolean",
+        "title": "Expand",
+        "default": false
+      },
+      "expand_neighbors": {
+        "type": "integer",
+        "maximum": 5,
+        "minimum": 0,
+        "title": "Expand Neighbors",
+        "default": 0
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "title": "SearchRequest"
+  },
+  "SearchResult": {
+    "properties": {
+      "query": {
+        "type": "string",
+        "title": "Query"
+      },
+      "queries": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Queries"
+      },
+      "planning": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Planning"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "hybrid",
+          "vector",
+          "text"
+        ],
+        "title": "Mode"
+      },
+      "hits": {
+        "items": {
+          "$ref": "#/components/schemas/Hit"
+        },
+        "type": "array",
+        "title": "Hits"
+      },
+      "timing_ms": {
+        "additionalProperties": {
+          "type": "number"
+        },
+        "type": "object",
+        "title": "Timing Ms"
+      }
+    },
+    "type": "object",
+    "required": [
+      "query",
+      "mode",
+      "hits",
+      "timing_ms"
+    ],
+    "title": "SearchResult"
+  },
+  "Selection": {
+    "properties": {
+      "notebooks": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 64,
+            "minItems": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Notebooks"
+      },
+      "scope": {
+        "type": "string",
+        "enum": [
+          "default",
+          "all"
+        ],
+        "title": "Scope",
+        "default": "default"
+      },
+      "include_derived": {
+        "type": "boolean",
+        "title": "Include Derived",
+        "default": false
+      },
+      "include_curated": {
+        "type": "boolean",
+        "title": "Include Curated",
+        "default": true
+      },
+      "k": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "title": "K",
+        "default": 12
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "Selection"
+  },
+  "SessionInfo": {
+    "properties": {
+      "authenticated": {
+        "type": "boolean",
+        "title": "Authenticated"
+      },
+      "auth_disabled": {
+        "type": "boolean",
+        "title": "Auth Disabled"
+      },
+      "actor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Actor"
+      },
+      "notebook": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Notebook"
+      },
+      "scopes": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Scopes"
+      }
+    },
+    "type": "object",
+    "required": [
+      "authenticated",
+      "auth_disabled"
+    ],
+    "title": "SessionInfo"
+  },
+  "SignIn": {
+    "properties": {
+      "token": {
+        "type": "string",
+        "format": "password",
+        "title": "Token",
+        "writeOnly": true
+      },
+      "notebook": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Notebook"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "token"
+    ],
+    "title": "SignIn"
+  },
+  "SourceApproval": {
+    "properties": {
+      "version": {
+        "type": "integer",
+        "title": "Version"
+      },
+      "at": {
+        "type": "string",
+        "title": "At"
+      },
+      "by": {
+        "type": "string",
+        "title": "By"
+      },
+      "via": {
+        "type": "string",
+        "enum": [
+          "owner",
+          "producer"
+        ],
+        "title": "Via"
+      }
+    },
+    "type": "object",
+    "required": [
+      "version",
+      "at",
+      "by",
+      "via"
+    ],
+    "title": "SourceApproval"
+  },
+  "SourceBody": {
+    "properties": {
+      "kind": {
+        "type": "string",
+        "enum": [
+          "url",
+          "text",
+          "note"
+        ],
+        "title": "Kind"
+      },
+      "url": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 4000
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Url"
+      },
+      "title": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 1000
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      },
+      "text": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Text"
+      },
+      "media_type": {
+        "type": "string",
+        "enum": [
+          "text/plain",
+          "text/markdown"
+        ],
+        "title": "Media Type",
+        "default": "text/markdown"
+      },
+      "provenance": {
+        "type": "string",
+        "enum": [
+          "original",
+          "derived"
+        ],
+        "title": "Provenance",
+        "default": "original"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "kind"
+    ],
+    "title": "SourceBody"
+  },
+  "SourceRef": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "title": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      },
+      "kind": {
+        "type": "string",
+        "title": "Kind"
+      },
+      "provenance": {
+        "type": "string",
+        "enum": [
+          "original",
+          "derived"
+        ],
+        "title": "Provenance"
+      },
+      "approved": {
+        "type": "boolean",
+        "title": "Approved",
+        "default": false
+      },
+      "origin_uri": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Origin Uri"
+      },
+      "media_type": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Media Type"
+      },
+      "metadata": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Metadata"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "kind",
+      "provenance"
+    ],
+    "title": "SourceRef"
+  },
+  "SourceStats": {
+    "properties": {
+      "char_count": {
+        "type": "integer",
+        "title": "Char Count",
+        "default": 0
+      },
+      "token_estimate": {
+        "type": "integer",
+        "title": "Token Estimate",
+        "default": 0
+      },
+      "chunk_count": {
+        "type": "integer",
+        "title": "Chunk Count",
+        "default": 0
+      },
+      "raw_bytes": {
+        "type": "integer",
+        "title": "Raw Bytes",
+        "default": 0
+      }
+    },
+    "type": "object",
+    "title": "SourceStats"
+  },
+  "SourceView": {
+    "properties": {
+      "kind": {
+        "type": "string",
+        "maxLength": 24,
+        "minLength": 1,
+        "pattern": "^[a-z][a-z0-9_-]*$",
+        "title": "Kind"
+      },
+      "title": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 1000
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      },
+      "provenance": {
+        "type": "string",
+        "enum": [
+          "original",
+          "derived"
+        ],
+        "title": "Provenance",
+        "default": "original"
+      },
+      "origin_uri": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Origin Uri"
+      },
+      "media_type": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Media Type"
+      },
+      "enabled": {
+        "type": "boolean",
+        "title": "Enabled",
+        "default": true
+      },
+      "metadata": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Metadata"
+      },
+      "refresh_policy": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Refresh Policy"
+      },
+      "created_by": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Created By"
+      },
+      "publisher": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/PublisherAttribution"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "approved": {
+        "type": "boolean",
+        "title": "Approved",
+        "default": false
+      },
+      "approval": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/SourceApproval"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "processing",
+          "ready",
+          "failed",
+          "archived"
+        ],
+        "title": "Status"
+      },
+      "status_detail": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Status Detail"
+      },
+      "current_version": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Current Version"
+      },
+      "last_checked_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Last Checked At"
+      },
+      "last_changed_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Last Changed At"
+      },
+      "created_at": {
+        "type": "string",
+        "title": "Created At"
+      },
+      "updated_at": {
+        "type": "string",
+        "title": "Updated At"
+      },
+      "stats": {
+        "$ref": "#/components/schemas/SourceStats"
+      },
+      "job": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/ActiveJob"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object",
+    "required": [
+      "kind",
+      "id",
+      "status",
+      "created_at",
+      "updated_at",
+      "stats"
+    ],
+    "title": "SourceView"
+  },
+  "StatelessAsk": {
+    "properties": {
+      "notebooks": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 64,
+            "minItems": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Notebooks"
+      },
+      "scope": {
+        "type": "string",
+        "enum": [
+          "default",
+          "all"
+        ],
+        "title": "Scope",
+        "default": "default"
+      },
+      "include_derived": {
+        "type": "boolean",
+        "title": "Include Derived",
+        "default": false
+      },
+      "include_curated": {
+        "type": "boolean",
+        "title": "Include Curated",
+        "default": true
+      },
+      "k": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 1,
+        "title": "K",
+        "default": 12
+      },
+      "question": {
+        "type": "string",
+        "maxLength": 16000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "title": "Question"
+      },
+      "model": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 256
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Model"
+      },
+      "stream": {
+        "type": "boolean",
+        "title": "Stream",
+        "default": true
+      },
+      "history": {
+        "items": {
+          "$ref": "#/components/schemas/PriorTurn"
+        },
+        "type": "array",
+        "maxItems": 20,
+        "title": "History"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "question"
+    ],
+    "title": "StatelessAsk"
+  },
+  "Status": {
+    "properties": {
+      "receipt": {
+        "type": "string",
+        "title": "Receipt"
+      },
+      "version": {
+        "type": "integer",
+        "title": "Version"
+      },
+      "state": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "processing",
+          "ready",
+          "failed",
+          "cancelled",
+          "retracted",
+          "blocked"
+        ],
+        "title": "State"
+      },
+      "failure": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Failure"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "owner_changed": {
+        "type": "boolean",
+        "const": true,
+        "title": "Owner Changed"
+      }
+    },
+    "type": "object",
+    "required": [
+      "receipt",
+      "version",
+      "state"
+    ],
+    "title": "Status"
+  },
+  "StorageStats": {
+    "properties": {
+      "bytes_by_category": {
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "type": "object",
+        "title": "Bytes By Category"
+      },
+      "total_bytes": {
+        "type": "integer",
+        "title": "Total Bytes"
+      },
+      "quota_bytes": {
+        "type": "integer",
+        "title": "Quota Bytes"
+      },
+      "sources_by_status": {
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "type": "object",
+        "title": "Sources By Status"
+      },
+      "chunks": {
+        "type": "integer",
+        "title": "Chunks"
+      },
+      "vectors": {
+        "type": "integer",
+        "title": "Vectors"
+      },
+      "models": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Models"
+      }
+    },
+    "type": "object",
+    "required": [
+      "bytes_by_category",
+      "total_bytes",
+      "quota_bytes",
+      "sources_by_status",
+      "chunks",
+      "vectors",
+      "models"
+    ],
+    "title": "StorageStats"
+  },
+  "StoredScheduleSpec": {
+    "properties": {
+      "interval_seconds": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Interval Seconds"
+      },
+      "daily_at": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Daily At"
+      },
+      "timezone": {
+        "type": "string",
+        "title": "Timezone",
+        "default": "UTC"
+      }
+    },
+    "type": "object",
+    "title": "StoredScheduleSpec",
+    "description": "Persisted specs tolerate keys removed by later application versions."
+  },
+  "StudioAccounting": {
+    "properties": {
+      "profile": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Profile"
+      },
+      "reducer_profile": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Reducer Profile"
+      },
+      "provider": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Provider"
+      },
+      "source_basis": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "originals",
+              "guides"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Basis"
+      },
+      "mapped_groups": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Mapped Groups"
+      },
+      "source_count": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Count"
+      },
+      "dropped_units": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Dropped Units"
+      },
+      "unverified_units": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Unverified Units"
+      },
+      "verified_refs_first_attempt": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Verified Refs First Attempt"
+      },
+      "verified_refs_after_repair": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Verified Refs After Repair"
+      },
+      "budget_tokens": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Budget Tokens"
+      },
+      "context_budget": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Context Budget"
+      },
+      "output_budget": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Output Budget"
+      },
+      "total_budget": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Total Budget"
+      },
+      "input_tokens": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Input Tokens"
+      },
+      "output_tokens": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Output Tokens"
+      },
+      "generation_seconds": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Generation Seconds"
+      },
+      "attempt_seconds": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Attempt Seconds"
+      }
+    },
+    "type": "object",
+    "title": "StudioAccounting"
+  },
+  "StudioArtifact": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "briefing",
+          "study_guide",
+          "faq",
+          "timeline",
+          "mind_map",
+          "flashcards",
+          "quiz",
+          "comparison",
+          "extraction",
+          "custom",
+          "audio_overview"
+        ],
+        "title": "Kind"
+      },
+      "title": {
+        "type": "string",
+        "title": "Title"
+      },
+      "language": {
+        "type": "string",
+        "enum": [
+          "en",
+          "zh-Hant"
+        ],
+        "title": "Language",
+        "default": "en"
+      },
+      "provenance": {
+        "type": "string",
+        "const": "derived",
+        "title": "Provenance",
+        "default": "derived"
+      },
+      "state": {
+        "type": "string",
+        "title": "State"
+      },
+      "progress": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/StudioProgress"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "last_error": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Last Error"
+      },
+      "job_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Job Id"
+      },
+      "note_source_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Note Source Id"
+      },
+      "created_by": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Created By"
+      },
+      "created_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Created At"
+      },
+      "updated_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Updated At"
+      },
+      "completed_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Completed At"
+      },
+      "parameters": {
+        "$ref": "#/components/schemas/Parameters-Output"
+      },
+      "schedules": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Schedules"
+      },
+      "content": {
+        "$ref": "#/components/schemas/StudioContent"
+      },
+      "markdown": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Markdown",
+        "default": ""
+      },
+      "citations": {
+        "items": {
+          "$ref": "#/components/schemas/Citation"
+        },
+        "type": "array",
+        "title": "Citations"
+      },
+      "accounting": {
+        "$ref": "#/components/schemas/StudioAccounting"
+      },
+      "parts": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "type": "array",
+        "title": "Parts"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "kind",
+      "title",
+      "state",
+      "progress",
+      "parameters",
+      "content",
+      "accounting"
+    ],
+    "title": "StudioArtifact"
+  },
+  "StudioAudioChapter": {
+    "properties": {
+      "title": {
+        "type": "string",
+        "title": "Title"
+      },
+      "start": {
+        "type": "number",
+        "title": "Start"
+      }
+    },
+    "type": "object",
+    "required": [
+      "title",
+      "start"
+    ],
+    "title": "StudioAudioChapter"
+  },
+  "StudioAudioInfo": {
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "title": "Enabled"
+      },
+      "reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Reason"
+      },
+      "provider": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Provider"
+      },
+      "duration": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Duration"
+      },
+      "bytes": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Bytes"
+      },
+      "chapters": {
+        "anyOf": [
+          {
+            "items": {
+              "$ref": "#/components/schemas/StudioAudioChapter"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Chapters"
+      },
+      "transcript": {
+        "anyOf": [
+          {
+            "items": {
+              "$ref": "#/components/schemas/StudioAudioTranscriptTurn"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Transcript"
+      }
+    },
+    "type": "object",
+    "required": [
+      "enabled"
+    ],
+    "title": "StudioAudioInfo"
+  },
+  "StudioAudioTranscriptTurn": {
+    "properties": {
+      "provenance": {
+        "type": "string",
+        "const": "derived",
+        "title": "Provenance",
+        "default": "derived"
+      },
+      "name": {
+        "type": "string",
+        "title": "Name"
+      },
+      "text": {
+        "type": "string",
+        "title": "Text"
+      },
+      "refs": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array",
+        "title": "Refs"
+      },
+      "start": {
+        "type": "number",
+        "title": "Start"
+      },
+      "end": {
+        "type": "number",
+        "title": "End"
+      },
+      "unverified": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Unverified"
+      },
+      "unverified_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Unverified Reason"
+      }
+    },
+    "type": "object",
+    "required": [
+      "name",
+      "text",
+      "refs",
+      "start",
+      "end"
+    ],
+    "title": "StudioAudioTranscriptTurn"
+  },
+  "StudioContent": {
+    "properties": {
+      "view": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "View"
+      },
+      "sections": {
+        "items": {
+          "$ref": "#/components/schemas/StudioSection"
+        },
+        "type": "array",
+        "title": "Sections"
+      },
+      "outline": {
+        "anyOf": [
+          {
+            "items": {
+              "$ref": "#/components/schemas/Unit"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Outline"
+      },
+      "audio": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/StudioAudioInfo"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "table": {
+        "anyOf": [
+          {
+            "items": {
+              "$ref": "#/components/schemas/ExtractedRow"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Table"
+      }
+    },
+    "type": "object",
+    "title": "StudioContent"
+  },
+  "StudioEstimate": {
+    "properties": {
+      "source_count": {
+        "type": "integer",
+        "title": "Source Count"
+      },
+      "passage_count": {
+        "type": "integer",
+        "title": "Passage Count"
+      },
+      "source_tokens": {
+        "type": "integer",
+        "title": "Source Tokens"
+      },
+      "model": {
+        "type": "string",
+        "title": "Model"
+      },
+      "reducer_model": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Reducer Model"
+      },
+      "source_basis": {
+        "type": "string",
+        "enum": [
+          "originals",
+          "guides"
+        ],
+        "title": "Source Basis"
+      },
+      "map_calls": {
+        "type": "integer",
+        "title": "Map Calls"
+      },
+      "section_calls": {
+        "type": "integer",
+        "title": "Section Calls"
+      },
+      "estimated_calls": {
+        "type": "integer",
+        "title": "Estimated Calls"
+      },
+      "estimated_input_tokens": {
+        "type": "integer",
+        "title": "Estimated Input Tokens"
+      },
+      "estimated_output_tokens": {
+        "type": "integer",
+        "title": "Estimated Output Tokens"
+      },
+      "estimated_total_tokens": {
+        "type": "integer",
+        "title": "Estimated Total Tokens"
+      },
+      "total_budget": {
+        "type": "integer",
+        "title": "Total Budget"
+      },
+      "within_budget": {
+        "type": "boolean",
+        "title": "Within Budget"
+      },
+      "estimated_speech_minutes": {
+        "type": "number",
+        "title": "Estimated Speech Minutes"
+      },
+      "estimated_speech_characters": {
+        "type": "integer",
+        "title": "Estimated Speech Characters"
+      }
+    },
+    "type": "object",
+    "required": [
+      "source_count",
+      "passage_count",
+      "source_tokens",
+      "model",
+      "source_basis",
+      "map_calls",
+      "section_calls",
+      "estimated_calls",
+      "estimated_input_tokens",
+      "estimated_output_tokens",
+      "estimated_total_tokens",
+      "total_budget",
+      "within_budget",
+      "estimated_speech_minutes",
+      "estimated_speech_characters"
+    ],
+    "title": "StudioEstimate"
+  },
+  "StudioFeedToken": {
+    "properties": {
+      "url": {
+        "type": "string",
+        "title": "Url"
+      }
+    },
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "title": "StudioFeedToken"
+  },
+  "StudioKind": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "enum": [
+          "briefing",
+          "study_guide",
+          "faq",
+          "timeline",
+          "mind_map",
+          "flashcards",
+          "quiz",
+          "comparison",
+          "extraction",
+          "custom",
+          "audio_overview"
+        ],
+        "title": "Id"
+      },
+      "labels": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Labels"
+      },
+      "view": {
+        "type": "string",
+        "title": "View"
+      },
+      "parameters": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Parameters"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "labels",
+      "view",
+      "parameters"
+    ],
+    "title": "StudioKind"
+  },
+  "StudioKindList": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/StudioKind"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "StudioKindList"
+  },
+  "StudioProgress": {
+    "properties": {
+      "fraction": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Fraction"
+      },
+      "stage": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Stage"
+      }
+    },
+    "type": "object",
+    "title": "StudioProgress"
+  },
+  "StudioSavedNote": {
+    "properties": {
+      "source_id": {
+        "type": "string",
+        "title": "Source Id"
+      },
+      "job_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Job Id"
+      },
+      "duplicate": {
+        "type": "boolean",
+        "title": "Duplicate",
+        "default": false
+      }
+    },
+    "type": "object",
+    "required": [
+      "source_id"
+    ],
+    "title": "StudioSavedNote"
+  },
+  "StudioScheduleLastArtifact": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "state": {
+        "type": "string",
+        "title": "State"
+      },
+      "last_error": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Last Error"
+      },
+      "accounting": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/StudioAccounting"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "created_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Created At"
+      },
+      "updated_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Updated At"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "state"
+    ],
+    "title": "StudioScheduleLastArtifact"
+  },
+  "StudioScheduleList": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/StudioScheduleView"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "StudioScheduleList"
+  },
+  "StudioScheduleRequest": {
+    "properties": {
+      "kind": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "briefing",
+              "study_guide",
+              "faq",
+              "timeline",
+              "mind_map",
+              "flashcards",
+              "quiz",
+              "comparison",
+              "extraction",
+              "custom",
+              "audio_overview"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Kind"
+      },
+      "title": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      },
+      "language": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Language"
+      },
+      "parameters": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Parameters"
+      }
+    },
+    "type": "object",
+    "title": "StudioScheduleRequest"
+  },
+  "StudioScheduleView": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "name": {
+        "type": "string",
+        "title": "Name"
+      },
+      "schedule_name": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Schedule Name"
+      },
+      "artifact_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Artifact Id"
+      },
+      "enabled": {
+        "type": "boolean",
+        "title": "Enabled"
+      },
+      "paused_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Paused Reason"
+      },
+      "consecutive_failures": {
+        "type": "integer",
+        "title": "Consecutive Failures",
+        "default": 0
+      },
+      "spec": {
+        "$ref": "#/components/schemas/StoredScheduleSpec"
+      },
+      "weekday": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Weekday"
+      },
+      "timezone": {
+        "type": "string",
+        "title": "Timezone"
+      },
+      "changed_only": {
+        "type": "boolean",
+        "title": "Changed Only",
+        "default": true
+      },
+      "request": {
+        "$ref": "#/components/schemas/StudioScheduleRequest"
+      },
+      "last_run_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Last Run At"
+      },
+      "next_run_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Run At"
+      },
+      "created_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Created At"
+      },
+      "updated_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Updated At"
+      },
+      "last_artifact": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/StudioScheduleLastArtifact"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "name",
+      "enabled",
+      "spec",
+      "timezone",
+      "request"
+    ],
+    "title": "StudioScheduleView"
+  },
+  "StudioSection": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "title": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      },
+      "units": {
+        "items": {
+          "$ref": "#/components/schemas/Unit"
+        },
+        "type": "array",
+        "title": "Units"
+      },
+      "source_basis": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "originals",
+              "guides"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Basis"
+      },
+      "original_passages": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Original Passages"
+      },
+      "guide_units": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Guide Units"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "units"
+    ],
+    "title": "StudioSection"
+  },
+  "StudioSourceOption": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "title": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      },
+      "kind": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Kind"
+      },
+      "current_version": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Current Version"
+      },
+      "updated_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Updated At"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "title": "StudioSourceOption"
+  },
+  "StudioSourceOptionList": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/StudioSourceOption"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "StudioSourceOptionList"
+  },
+  "StudioSummary": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "briefing",
+          "study_guide",
+          "faq",
+          "timeline",
+          "mind_map",
+          "flashcards",
+          "quiz",
+          "comparison",
+          "extraction",
+          "custom",
+          "audio_overview"
+        ],
+        "title": "Kind"
+      },
+      "title": {
+        "type": "string",
+        "title": "Title"
+      },
+      "language": {
+        "type": "string",
+        "enum": [
+          "en",
+          "zh-Hant"
+        ],
+        "title": "Language",
+        "default": "en"
+      },
+      "provenance": {
+        "type": "string",
+        "const": "derived",
+        "title": "Provenance",
+        "default": "derived"
+      },
+      "state": {
+        "type": "string",
+        "title": "State"
+      },
+      "progress": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/StudioProgress"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "last_error": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Last Error"
+      },
+      "job_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Job Id"
+      },
+      "note_source_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Note Source Id"
+      },
+      "created_by": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Created By"
+      },
+      "created_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Created At"
+      },
+      "updated_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Updated At"
+      },
+      "completed_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Completed At"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "kind",
+      "title",
+      "state",
+      "progress"
+    ],
+    "title": "StudioSummary"
+  },
+  "StudioSummaryList": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/StudioSummary"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "StudioSummaryList"
+  },
+  "StudioTemplateList": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/StudioTemplateView"
+        },
+        "type": "array",
+        "title": "Items"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "title": "StudioTemplateList"
+  },
+  "StudioTemplateView": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "title": {
+        "type": "string",
+        "title": "Title"
+      },
+      "instruction": {
+        "type": "string",
+        "title": "Instruction"
+      },
+      "created_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Created At"
+      },
+      "updated_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Updated At"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "title",
+      "instruction"
+    ],
+    "title": "StudioTemplateView"
+  },
+  "Template": {
+    "properties": {
+      "title": {
+        "type": "string",
+        "maxLength": 400,
+        "minLength": 1,
+        "title": "Title"
+      },
+      "instruction": {
+        "type": "string",
+        "maxLength": 8000,
+        "minLength": 1,
+        "title": "Instruction"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "title",
+      "instruction"
+    ],
+    "title": "Template"
+  },
+  "Thread": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "title": {
+        "type": "string",
+        "title": "Title"
+      },
+      "created_at": {
+        "type": "string",
+        "title": "Created At"
+      },
+      "updated_at": {
+        "type": "string",
+        "title": "Updated At"
+      },
+      "message_count": {
+        "type": "integer",
+        "title": "Message Count",
+        "default": 0
+      },
+      "last_message_preview": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Last Message Preview"
+      }
+    },
+    "type": "object",
+    "required": [
+      "id",
+      "title",
+      "created_at",
+      "updated_at"
+    ],
+    "title": "Thread"
+  },
+  "ThreadCreate": {
+    "properties": {
+      "title": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "ThreadCreate"
+  },
+  "ThreadPatch": {
+    "properties": {
+      "title": {
+        "type": "string",
+        "maxLength": 400,
+        "minLength": 1,
+        "title": "Title"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "title"
+    ],
+    "title": "ThreadPatch"
+  },
+  "TokenCreate": {
+    "properties": {
+      "producer": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Producer"
+      },
+      "name": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1,
+        "title": "Name"
+      },
+      "scopes": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Scopes"
+      },
+      "expires_at": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Expires At"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "name"
+    ],
+    "title": "TokenCreate"
+  },
+  "Unit": {
+    "properties": {
+      "text": {
+        "type": "string",
+        "maxLength": 12000,
+        "minLength": 1,
+        "title": "Text"
+      },
+      "provenance": {
+        "type": "string",
+        "const": "derived",
+        "title": "Provenance",
+        "default": "derived"
+      },
+      "refs": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array",
+        "maxItems": 100,
+        "title": "Refs"
+      },
+      "quotes": {
+        "items": {
+          "$ref": "#/components/schemas/ReferenceQuote"
+        },
+        "type": "array",
+        "maxItems": 100,
+        "title": "Quotes"
+      },
+      "question": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 2000
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Question"
+      },
+      "choices": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 6,
+            "minItems": 2
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Choices"
+      },
+      "correct": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "maximum": 5,
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Correct"
+      },
+      "date": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 100
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Date"
+      },
+      "subject": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 300
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Subject"
+      },
+      "dimension": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 300
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Dimension"
+      },
+      "speaker": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Speaker"
+      },
+      "unverified": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Unverified"
+      },
+      "unverified_reason": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 500
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Unverified Reason"
+      },
+      "children": {
+        "items": {
+          "$ref": "#/components/schemas/Unit"
+        },
+        "type": "array",
+        "maxItems": 30,
+        "title": "Children"
+      }
+    },
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "title": "Unit",
+    "description": "One factual unit. Every field in it is supported by the same passage references."
+  },
+  "Usage": {
+    "properties": {
+      "input_tokens": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Input Tokens"
+      },
+      "output_tokens": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Output Tokens"
+      },
+      "uncached_input_tokens": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Uncached Input Tokens"
+      },
+      "cache_creation_input_tokens": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Cache Creation Input Tokens"
+      },
+      "cache_read_input_tokens": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Cache Read Input Tokens"
+      }
+    },
+    "type": "object",
+    "title": "Usage"
+  },
+  "VersionView": {
+    "properties": {
+      "version": {
+        "type": "integer",
+        "title": "Version"
+      },
+      "content_sha256": {
+        "type": "string",
+        "title": "Content Sha256"
+      },
+      "extractor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Extractor"
+      },
+      "char_count": {
+        "type": "integer",
+        "title": "Char Count"
+      },
+      "token_estimate": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Token Estimate"
+      },
+      "created_at": {
+        "type": "string",
+        "title": "Created At"
+      },
+      "raw_released_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Raw Released At"
+      },
+      "is_current": {
+        "type": "boolean",
+        "title": "Is Current"
+      }
+    },
+    "type": "object",
+    "required": [
+      "version",
+      "content_sha256",
+      "extractor",
+      "char_count",
+      "token_estimate",
+      "created_at",
+      "is_current"
+    ],
+    "title": "VersionView"
+  },
+  "WatchInput": {
+    "properties": {
+      "kind": {
+        "type": "string",
+        "enum": [
+          "url",
+          "feed",
+          "query",
+          "sitemap",
+          "sources"
+        ],
+        "title": "Kind"
+      },
+      "target": {
+        "type": "string",
+        "maxLength": 1000,
+        "title": "Target",
+        "default": ""
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 300,
+        "title": "Title",
+        "default": ""
+      },
+      "enabled": {
+        "type": "boolean",
+        "title": "Enabled",
+        "default": true
+      },
+      "interval_hours": {
+        "type": "integer",
+        "maximum": 8760,
+        "minimum": 1,
+        "title": "Interval Hours",
+        "default": 24
+      },
+      "auto_accept": {
+        "type": "boolean",
+        "title": "Auto Accept",
+        "default": false
+      },
+      "relevance_threshold": {
+        "type": "number",
+        "maximum": 1,
+        "minimum": 0,
+        "title": "Relevance Threshold",
+        "default": 0.84
+      },
+      "daily_cap": {
+        "type": "integer",
+        "maximum": 100,
+        "minimum": 0,
+        "title": "Daily Cap",
+        "default": 5
+      },
+      "url_prefix": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 1000
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Url Prefix"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "kind"
+    ],
+    "title": "WatchInput"
+  },
+  "Wipe": {
+    "properties": {
+      "confirm": {
+        "type": "string",
+        "title": "Confirm"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "confirm"
+    ],
+    "title": "Wipe"
+  }
+}

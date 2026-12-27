@@ -1,0 +1,43 @@
+{
+  "id": "conflicting-versions-05",
+  "question": "How does Drift's worker count differ between v1.4 and v2.0? Name both versions.",
+  "language": "en",
+  "category": "conflicting-versions",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-01",
+      "quote": "In Drift v1.4, worker count is 4 workers."
+    },
+    {
+      "document": "mix-02",
+      "quote": "In Drift v2.0, worker count is 7 workers."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "v1.4",
+        "1.4"
+      ]
+    },
+    {
+      "accept": [
+        "4 workers",
+        "4"
+      ]
+    },
+    {
+      "accept": [
+        "v2.0",
+        "2.0"
+      ]
+    },
+    {
+      "accept": [
+        "7 workers",
+        "7"
+      ]
+    }
+  ]
+}

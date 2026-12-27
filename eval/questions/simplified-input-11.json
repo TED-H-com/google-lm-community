@@ -1,0 +1,22 @@
+{
+  "id": "simplified-input-11",
+  "question": "红隼回退后要观察多久？",
+  "language": "zh-Hans",
+  "category": "simplified-input",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-11",
+      "quote": "紅隼回復後須觀察 34 分鐘才可關閉事件。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "34 分鐘",
+        "34分鐘",
+        "34 minutes"
+      ]
+    }
+  ]
+}

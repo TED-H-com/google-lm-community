@@ -1,0 +1,12 @@
+# Managed by google-lm service install; format=1
+[Unit]
+Description=google-lm nightly notebook backup
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=15m
+Persistent=yes
+Unit=@NAME@-backup.service
+
+[Install]
+WantedBy=timers.target

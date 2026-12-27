@@ -1,0 +1,12 @@
+{
+  "id": "unanswerable-07",
+  "question": "What is Finch's annual carbon offset?",
+  "language": "en",
+  "category": "unanswerable",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "absence_probes": [
+    "4419 carbon tonnes"
+  ]
+}

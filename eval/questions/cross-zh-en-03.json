@@ -1,0 +1,24 @@
+{
+  "id": "cross-zh-en-03",
+  "question": "港灣匯出套件多久過期？",
+  "language": "zh-Hant",
+  "category": "cross-zh-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-03",
+      "quote": "Harbor export bundles expire after 73 hours."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "73 hours",
+        "73 小時",
+        "73小時",
+        "七十三小時"
+      ]
+    }
+  ],
+  "translation": "When do Harbor export bundles expire?"
+}

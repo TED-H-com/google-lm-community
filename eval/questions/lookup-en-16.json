@@ -1,0 +1,22 @@
+{
+  "id": "lookup-en-16",
+  "question": "What reference pressure does Wren calibration use?",
+  "language": "en",
+  "category": "lookup-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-16",
+      "quote": "Wren calibration uses a 61 kPa reference pressure."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "61 kPa",
+        "61kPa",
+        "61 千帕"
+      ]
+    }
+  ]
+}

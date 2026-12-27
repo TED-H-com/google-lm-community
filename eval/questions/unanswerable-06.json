@@ -1,0 +1,12 @@
+{
+  "id": "unanswerable-06",
+  "question": "What is Quartz's board vote count?",
+  "language": "en",
+  "category": "unanswerable",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "absence_probes": [
+    "238 votes"
+  ]
+}

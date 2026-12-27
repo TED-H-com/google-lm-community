@@ -1,0 +1,22 @@
+{
+  "id": "lookup-en-05",
+  "question": "When does Maple rehearse a restore?",
+  "language": "en",
+  "category": "lookup-en",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-05",
+      "quote": "Maple restore drills happen on the second Thursday of each month."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "second Thursday",
+        "第二個星期四",
+        "第二個週四"
+      ]
+    }
+  ]
+}

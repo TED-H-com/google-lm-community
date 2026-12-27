@@ -1,0 +1,22 @@
+{
+  "id": "cross-en-zh-07",
+  "question": "At what battery level does Finch stop background sync?",
+  "language": "en",
+  "category": "cross-en-zh",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-07",
+      "quote": "雀鳥外勤設備低於 18% 電量時停止背景同步。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "18%",
+        "百分之十八"
+      ]
+    }
+  ],
+  "translation": "雀鳥外勤設備在多少電量停止背景同步？"
+}

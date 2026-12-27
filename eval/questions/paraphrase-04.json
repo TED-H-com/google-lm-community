@@ -1,0 +1,21 @@
+{
+  "id": "paraphrase-04",
+  "question": "Who should receive a page when Beacon runs out of headroom?",
+  "language": "en",
+  "category": "paraphrase",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-04",
+      "quote": "Rui Chen owns the Beacon saturation alert."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "Rui Chen",
+        "陳睿"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "table-only-06",
+  "question": "RX-415 的 cold start 是幾 ms？不是額定負載。",
+  "language": "mixed",
+  "category": "table-only",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "mix-03",
+      "quote": "| RX-415 | 232 | 97 | Rack bay A-6, dual-rail 24V sensor bus 標準機櫃安裝 |"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "232"
+      ]
+    }
+  ]
+}

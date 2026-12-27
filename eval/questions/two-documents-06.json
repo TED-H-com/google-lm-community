@@ -1,0 +1,34 @@
+{
+  "id": "two-documents-06",
+  "question": "請分別回答：石英網路名稱解析失敗要隔多久重試？ Also: How long does Quartz retain raw captures?",
+  "language": "mixed",
+  "category": "two-documents",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-06",
+      "quote": "石英網路名稱解析失敗時，重試間隔是 23 秒。"
+    },
+    {
+      "document": "en-06",
+      "quote": "Quartz keeps raw captures for 83 days."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "23 秒",
+        "23秒",
+        "23 seconds"
+      ]
+    },
+    {
+      "accept": [
+        "83 days",
+        "83 天",
+        "83天",
+        "八十三天"
+      ]
+    }
+  ]
+}

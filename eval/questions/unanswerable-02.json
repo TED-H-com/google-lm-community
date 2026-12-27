@@ -1,0 +1,12 @@
+{
+  "id": "unanswerable-02",
+  "question": "What is Cedar's founder birthday?",
+  "language": "en",
+  "category": "unanswerable",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "absence_probes": [
+    "1941-02-23"
+  ]
+}

@@ -1,0 +1,65 @@
+.connect-section {
+  min-width: 0;
+  scroll-margin-top: var(--glm-header);
+}
+.connect-toolbar {
+  display: flex;
+  align-items: end;
+  gap: var(--glm-s4);
+  flex-wrap: wrap;
+}
+.connect-toolbar label {
+  display: grid;
+  gap: var(--glm-s2);
+}
+.connect-toolbar select {
+  min-width: 0;
+}
+.connect-instructions {
+  max-width: var(--glm-reading-width);
+}
+.connect-code {
+  margin: var(--glm-s4) 0;
+  padding: var(--glm-s4);
+  background: var(--glm-bg-panel);
+  border: 1px solid var(--glm-border);
+  border-radius: var(--glm-r2);
+  font-size: var(--glm-code);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.connect-endpoints {
+  display: grid;
+  gap: var(--glm-s3);
+  margin-top: var(--glm-s6);
+}
+.connect-endpoints div {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--glm-s4);
+}
+.connect-endpoints dt {
+  color: var(--glm-text-2);
+}
+.connect-endpoints dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .connect-toolbar {
+    align-items: end;
+    gap: var(--glm-s3);
+  }
+  .connect-toolbar label {
+    flex: 1;
+  }
+  .connect-endpoints div {
+    grid-template-columns: 1fr;
+    gap: var(--glm-s1);
+  }
+}
+
+.connect-token-help {
+  font-size: var(--glm-ui);
+  line-height: 1.6;
+}

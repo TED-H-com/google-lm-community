@@ -1,0 +1,22 @@
+{
+  "id": "colloquial-05",
+  "question": "Maple 備分還原演練排哪天？",
+  "language": "zh-Hant",
+  "category": "colloquial",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-05",
+      "quote": "Maple restore drills happen on the second Thursday of each month."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "second Thursday",
+        "第二個星期四",
+        "第二個週四"
+      ]
+    }
+  ]
+}

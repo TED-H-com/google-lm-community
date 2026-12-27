@@ -1,0 +1,21 @@
+{
+  "id": "colloquial-04",
+  "question": "Beacon 快滿了那個警示是誰顧？",
+  "language": "zh-Hant",
+  "category": "colloquial",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-04",
+      "quote": "Rui Chen owns the Beacon saturation alert."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "Rui Chen",
+        "陳睿"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "two-documents-04",
+  "question": "請分別回答：燈塔週末由誰值班？ Also: Who owns the Beacon saturation alert?",
+  "language": "mixed",
+  "category": "two-documents",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-04",
+      "quote": "燈塔週末值班窗口是林郁庭。"
+    },
+    {
+      "document": "en-04",
+      "quote": "Rui Chen owns the Beacon saturation alert."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "林郁庭",
+        "Yu-Ting Lin"
+      ]
+    },
+    {
+      "accept": [
+        "Rui Chen",
+        "陳睿"
+      ]
+    }
+  ]
+}

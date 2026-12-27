@@ -1,0 +1,15 @@
+{
+  "sources": "來源",
+  "useful": "有幫助",
+  "wrong": "有誤",
+  "followup": "追問",
+  "citation": "引用",
+  "derived": "衍生",
+  "untitled": "回答",
+  "untitledSource": "未命名來源",
+  "version": "版本",
+  "grounded": "已引用原始來源",
+  "partial": "部分有來源依據",
+  "none": "缺乏原始來源佐證",
+  "insufficient_evidence": "原始來源不足以支持完整回答。"
+}

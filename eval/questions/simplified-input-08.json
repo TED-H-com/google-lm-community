@@ -1,0 +1,22 @@
+{
+  "id": "simplified-input-08",
+  "question": "落叶松这次维护是哪一天？",
+  "language": "zh-Hans",
+  "category": "simplified-input",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "zh-08",
+      "quote": "落葉松本次維護日期為 2026-08-19。"
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "2026-08-19",
+        "2026 年 8 月 19 日",
+        "August 19, 2026"
+      ]
+    }
+  ]
+}

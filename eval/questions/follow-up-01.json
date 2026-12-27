@@ -1,0 +1,27 @@
+{
+  "id": "follow-up-01",
+  "question": "What was the limit or schedule we agreed for it?",
+  "language": "en",
+  "category": "follow-up",
+  "answerable": true,
+  "evidence": [
+    {
+      "document": "en-01",
+      "quote": "The Tern ingest queue must be paused when lag exceeds 17 minutes."
+    }
+  ],
+  "facts": [
+    {
+      "accept": [
+        "17 minutes",
+        "17 分鐘",
+        "17分鐘",
+        "十七分鐘"
+      ]
+    }
+  ],
+  "previous_turn": {
+    "question": "At what queue lag must Tern ingestion pause?",
+    "answer": "Let's check the Tern incident playbook before deciding."
+  }
+}

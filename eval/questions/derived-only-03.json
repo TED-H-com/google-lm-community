@@ -1,0 +1,12 @@
+{
+  "id": "derived-only-03",
+  "question": "What does the notebook establish about Harbor certification?",
+  "language": "en",
+  "category": "derived-only",
+  "answerable": false,
+  "evidence": [],
+  "facts": [],
+  "derived_claims": [
+    "ISO-99971"
+  ]
+}
