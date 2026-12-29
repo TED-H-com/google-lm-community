@@ -2967,6 +2967,30 @@ export interface components {
             token: string;
             record: components["schemas"]["AccessToken"];
         };
+        /** CurrentStatus */
+        CurrentStatus: {
+            /** Content Sha256 */
+            content_sha256?: string | null;
+            /** Chars */
+            chars?: number | null;
+            /** Receipt */
+            receipt: string;
+            /** Version */
+            version: number;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "queued" | "processing" | "ready" | "failed" | "cancelled" | "retracted" | "blocked";
+            failure?: components["schemas"]["Failure"] | null;
+            /**
+             * Owner Changed
+             * @constant
+             */
+            owner_changed?: true;
+            /** Approved */
+            approved: boolean;
+        };
         /** DatabaseInfo */
         DatabaseInfo: {
             /** Federation */
@@ -3008,6 +3032,10 @@ export interface components {
         };
         /** DocumentStatus */
         DocumentStatus: {
+            /** Content Sha256 */
+            content_sha256?: string | null;
+            /** Chars */
+            chars?: number | null;
             /** Receipt */
             receipt: string;
             /** Version */
@@ -3023,6 +3051,8 @@ export interface components {
              * @constant
              */
             owner_changed?: true;
+            /** Approved */
+            approved: boolean;
             /** Doc Key */
             doc_key: string;
         };
@@ -4055,6 +4085,10 @@ export interface components {
         };
         /** Receipt */
         Receipt: {
+            /** Content Sha256 */
+            content_sha256?: string | null;
+            /** Chars */
+            chars?: number | null;
             /** Receipt */
             receipt: string;
             /** Version */
@@ -4524,6 +4558,10 @@ export interface components {
         };
         /** Status */
         Status: {
+            /** Content Sha256 */
+            content_sha256?: string | null;
+            /** Chars */
+            chars?: number | null;
             /** Receipt */
             receipt: string;
             /** Version */
@@ -29983,7 +30021,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Status"];
+                    "application/json": components["schemas"]["CurrentStatus"];
                 };
             };
             /** @description Problem details */

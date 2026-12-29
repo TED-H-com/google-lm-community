@@ -186,6 +186,7 @@ Each feature router in `server/src/glm/api/routers/` has its own specification i
 - [`docs/api/pages.md`](api/pages.md) — Interactive visual answer pages, isolated Node/seccomp rendering, page data, feedback, and inline page answers (`glm.api.routers.pages`).
 - [`docs/api/notes-editor.md`](api/notes-editor.md) — Milkdown/CodeMirror notes, citation/passage references, backlinks (`/notes/citing/{id}`), attachments, pinning, and inline Q&A (`glm.api.routers.notes`).
 - [`docs/api/learn.md`](api/learn.md) — Source and topic watches, Inbox candidates (`accept`/`reject`), Knowledge Gaps, source guides, digests, and notebook quality reports (`glm.api.routers.learn`).
+- [`docs/api/ctx.md`](api/ctx.md) — Project context Preview. A bearer-authenticated client can read approved notes at `/ctx/{project}.md` when explicitly enabled.
 - [`docs/api/mcp.md`](api/mcp.md) — Model Context Protocol Streamable HTTP endpoint (`/mcp/{nb}`, `/mcp`) and client connection recipes (`/notebooks/{nb}/connect`) (`glm.api.routers.mcp`, `glm.api.routers.connect`).
 - [`docs/api/openai-compat.md`](api/openai-compat.md) — OpenAI-compatible `/v1/models` and `/v1/chat/completions` backed by notebook retrieval (`/v1/responses` answers 404 so that clients fall back to chat completions) (`glm.api.routers.openai_compat`).
 - [`docs/api/joplin.md`](api/joplin.md) — Joplin WebDAV synchronization target (`/dav/{nb}/*`) and notebook Joplin management/import routes (`glm.api.routers.joplin_dav`, `glm.api.routers.joplin`).

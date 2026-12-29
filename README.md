@@ -41,6 +41,8 @@ cd google-lm-community
 
 ## 延伸使用
 
+使用 MCP 連線後，在另一個終端機執行 `./quickstart glm audit reads welcome`，就能核對用戶端何時讀取了哪些來源。詳見[讀取稽核](docs/api/mcp.md#read-audit)與 [1.2.0 升級說明](CHANGELOG.md)。
+
 - [安裝與維運](docs/INSTALL.zh-TW.md) · [雲端部署](docs/CLOUD.md) · [備份格式與還原](docs/BACKUP.zh-TW.md) · [架構](docs/ARCHITECTURE.zh-TW.md)
 - [MCP 與 Joplin](docs/CONNECT.md) · [Telegram 與 Discord](docs/CHANNELS.md) · [發布 API](docs/api/publish.md)。`ted-brain` 是選用的外部發布端，啟動及匯入皆無須安裝。
 - [貢獻指南](CONTRIBUTING.md) · [安全通報](SECURITY.md) · [MIT 授權](LICENSE) · [第三方授權](THIRD_PARTY_NOTICES.md)

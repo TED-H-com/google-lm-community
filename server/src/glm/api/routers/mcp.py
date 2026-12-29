@@ -99,7 +99,13 @@ async def mcp(request: Request, nb: str | None = None) -> Response:
             deadline=deadline,
             record_use=lambda slug, tok: record_usage(request, slug, tok),
         )
-        server = create_server(tools, nb, client_name)
+        server = create_server(
+            tools,
+            nb,
+            client_name,
+            protocol_version=request.headers.get("mcp-protocol-version"),
+            trace_header=request.headers.get("traceparent"),
+        )
         manager = StreamableHTTPSessionManager(
             server,
             stateless=True,

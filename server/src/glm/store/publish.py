@@ -8,7 +8,14 @@ from glm.api.errors import APIError
 from glm.db import events
 from glm.db.sql import Connection, error_code, execute, one, rows
 from glm.dto import AccessToken, Job, JsonObject, Page, Source, VersionResult, new_id
-from glm.ingest.publish_models import DocumentStatus, Failure, FailureCode, Receipt, Status
+from glm.ingest.publish_models import (
+    CurrentStatus,
+    DocumentStatus,
+    Failure,
+    FailureCode,
+    Receipt,
+    Status,
+)
 from glm.ingest.publish_settings import PublishSettings
 from glm.store import audit
 
@@ -77,7 +84,12 @@ class Outcome:
 def acknowledgement(row: dict[str, Any]) -> Outcome:
     return Outcome(
         202 if row["operation"] == "put" else 200,
-        Receipt(receipt=row["receipt_id"], version=row["revision"]).model_dump(),
+        Receipt(
+            receipt=row["receipt_id"],
+            version=row["revision"],
+            content_sha256=row.get("content_sha256"),
+            chars=row.get("char_count"),
+        ).model_dump(),
     )
 
 
@@ -105,12 +117,13 @@ async def lock(conn: Connection, token: AccessToken, doc_key: str) -> dict[str, 
         d.replay_allowed,d.next_enabled,s.kind source_kind,s.provenance source_provenance,
         s.enabled source_enabled,s.deleted_at source_deleted,s.latest_ingest_job,
         r.id receipt_id,r.operation,r.fingerprint,r.state,r.failure_code,r.job_id,
-        j.state job_state
+        j.state job_state,v.content_sha256,v.char_count
         from publish_producers p
         left join publish_documents d on d.producer_id=p.id and d.doc_key=:key
         left join sources s on s.id=d.source_id
         left join publish_receipts r on r.document_id=d.id and r.revision=d.revision
         left join jobs j on j.id=r.job_id
+        left join source_versions v on v.source_id=r.source_id and v.version=r.evidence_version
         where p.id=:producer and exists (
           select 1 from access_tokens t where t.id=:token and t.producer_id=p.id
           and t.revoked_at is null and (t.expires_at is null or t.expires_at>systimestamp))
@@ -419,6 +432,8 @@ def _status_fields(row: dict[str, Any]) -> dict[str, Any]:
         "state": value,
         "failure": Failure(code=code) if code else None,
         "owner_changed": owner_changed,
+        "content_sha256": row["content_sha256"],
+        "chars": row["char_count"],
     }
 
 
@@ -434,9 +449,12 @@ async def status(
         """
     select r.id receipt_id,r.revision,r.operation,r.state,r.failure_code,r.job_id,
            j.state job_state,d.revision doc_revision,d.hold_reason,d.replay_allowed,
-           s.latest_ingest_job
+           s.latest_ingest_job,v.content_sha256,v.char_count,
+           case when s.id=d.source_id and s.deleted_at is null
+                     and s.approved_version=s.current_version then 1 else 0 end approved
     from publish_documents d join publish_receipts r on r.document_id=d.id
     left join jobs j on j.id=r.job_id left join sources s on s.id=r.source_id
+    left join source_versions v on v.source_id=r.source_id and v.version=r.evidence_version
     where d.producer_id=:producer and
       ((:receipt is not null and r.id=:receipt)
        or (:receipt is null and d.doc_key=:key and r.revision=d.revision))""",
@@ -444,7 +462,10 @@ async def status(
     )
     if row is None:
         raise APIError(404, "not_found", "Publisher submission not found")
-    return Status.model_validate(_status_fields(row))
+    fields = _status_fields(row)
+    if receipt is None:
+        return CurrentStatus(approved=bool(row["approved"]), **fields)
+    return Status.model_validate(fields)
 
 
 async def list_documents(
@@ -463,15 +484,18 @@ async def list_documents(
         """
     select d.doc_key,r.id receipt_id,r.revision,r.operation,r.state,r.failure_code,
            r.job_id,j.state job_state,d.revision doc_revision,d.hold_reason,
-           d.replay_allowed,s.latest_ingest_job
+           d.replay_allowed,s.latest_ingest_job,v.content_sha256,v.char_count,
+           case when s.id=d.source_id and s.deleted_at is null
+                     and s.approved_version=s.current_version then 1 else 0 end approved
     from publish_documents d join publish_receipts r on r.document_id=d.id and r.revision=d.revision
     left join jobs j on j.id=r.job_id left join sources s on s.id=r.source_id
+    left join source_versions v on v.source_id=r.source_id and v.version=r.evidence_version
     where d.producer_id=:producer and (:after is null or d.doc_key>:after)
     order by d.doc_key fetch first :page_limit rows only""",
         {"producer": producer_id, "after": cursor, "page_limit": limit + 1},
     )
     items = [
-        DocumentStatus.model_validate({"doc_key": r["doc_key"], **_status_fields(r)})
+        DocumentStatus(doc_key=r["doc_key"], approved=bool(r["approved"]), **_status_fields(r))
         for r in result[:limit]
     ]
     return Page(items=items, next_cursor=items[-1].doc_key if len(result) > limit else None)

@@ -2,15 +2,19 @@
 
 [繁體中文](ROADMAP.zh-TW.md) · [Release notes](../CHANGELOG.md) · [Delivery plan](PLAN.md)
 
+## Delivered in 1.2.0
+
+- The [read audit](api/mcp.md#read-audit) records MCP and `/ctx` reads in each participating notebook. The owner can check the operation, outcome and source IDs with `glm audit reads NOTEBOOK`. The log omits query text.
+- After scope checks, named and global MCP return the same `not_found` for unknown, deleted or inaccessible sources and unknown document keys. `list_notebooks` shows only notebooks the caller can access.
+- [`get_source`](api/mcp.md#tools) lists up to 20 evidence versions, newest first. Version entries, search hits and `read_source` share the same `content_sha256` for the full text of a given version.
+- **Content hashes in [publisher status](api/publish.md#status-replacement-and-retry).** If a publish response is lost, look up the document or receipt. When the evidence version is available, compare `content_sha256` and `chars` with the hash and length of the extracted text. Document status and the document list also show whether the live source's current version is approved.
+- [Project context](api/ctx.md) is a Preview, off by default. When enabled, `/ctx/{project}.md` serves only approved project notes as Markdown. Clients need a bearer token.
+
 ## Delivered in 1.1.0
 
 - [Cross-notebook research](api/research.md) checks access per notebook and reports incomplete coverage. The owner can keep a conversation and its quoted evidence in a chosen notebook. Changing where to save starts a new conversation.
 - [Studio](STUDIO.md) extracts a table from original sources in one notebook with up to 12 user-defined columns. Check the field assignments and any blanks against the sources.
 - [Job history cleanup](JOB_RETENTION.md) is optional. Preview the eligible batch and verify a backup before enabling deletion.
-
-## Not built
-
-- **Content hashes in publish status.** If a publish response is lost, a publisher can look up the receipt, version and state. The [status response](api/publish.md) has no content hash to confirm which draft landed. Adding one requires agreement between the publisher and the server.
 
 ## Known limits of what is built
 

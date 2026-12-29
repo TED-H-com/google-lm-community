@@ -67,8 +67,8 @@ docs/              ARCHITECTURE.md, API.md, technical guides
   UTF-8 blob (`text/markdown`) first. Only the ingestion package extracts, chunks and embeds.
 - **Migration number ranges** keep parallel work from colliding: core 001–009, ingestion 010–019,
   answers 020–029, Joplin gateway 030–039, MCP 040–044, channels 045–049, self-update 050–059,
-  pages 060–064, studio 065–069, notes editor 070–079, cloud 080–089, archive 090–092 and 100–102,
-  operations 093–096, evaluation 097–099. When an area fills its range, it gets a new one from 100 upward,
+  pages 060–064, studio 065–069, notes editor 070–079, cloud 080–089, archive 090–092 and 100,
+  operations 093–096, evaluation 097–099, read audit 101–102. Allocate new ranges from 103 upward,
   named here.
 - **HTTP API** lives under `/api/v1`, documented in `docs/API.md`: bearer tokens, `application/problem+json`
   errors, lists as `{"items": [...], "next_cursor": ...}`, long answers as server-sent events.

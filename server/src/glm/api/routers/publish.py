@@ -16,6 +16,7 @@ from glm.dto import AccessToken, Page
 from glm.ingest import publish_service, publish_upload
 from glm.ingest.extract import normalize
 from glm.ingest.publish_models import (
+    CurrentStatus,
     DocumentStatus,
     ProducerInfo,
     Receipt,
@@ -164,7 +165,7 @@ async def documents(
     return JSONResponse(result.model_dump(), headers={"Cache-Control": "no-store"})
 
 
-@router.get("/documents/{doc_key}", response_model=Status)
+@router.get("/documents/{doc_key}", response_model=CurrentStatus)
 async def document(request: Request, nb: str, doc_key: Key, token: Publisher) -> JSONResponse:
     async with registry(request).connection(nb) as conn:
         result = await publish.status(conn, token.producer_id, doc_key=doc_key)

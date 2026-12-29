@@ -142,7 +142,7 @@ export function Pages({ nb }: { nb: string }) {
     }
   }
   return (
-    <main className="pages-screen">
+    <section className="pages-screen" aria-label={t("pages.title")}>
       <header className="pages-heading">
         <div>
           <h1>{t("pages.title")}</h1>
@@ -319,6 +319,6 @@ export function Pages({ nb }: { nb: string }) {
           </div>
         )}
       </Modal>
-    </main>
+    </section>
   );
 }

@@ -12,13 +12,15 @@ flowchart LR
   Backup --> Read["Offline search"]
 ```
 
-See [known limits](ROADMAP.md) and [contribution guidelines](../CONTRIBUTING.md). Pull request history starts with this repository.
+See [known limits](ROADMAP.md) and [contribution guidelines](../CONTRIBUTING.md). For the latest status beyond this snapshot, see [all pull requests](https://github.com/TED-H-com/google-lm-community/pulls?q=is%3Apr).
 
 <!-- pull-requests:start -->
 
-MERGED 0 · OPEN 0 · DRAFT 0 · CLOSED 0
+MERGED 2 · OPEN 0 · DRAFT 0 · CLOSED 0
 
 | PR | 狀態 State | 基底 Base | CI | 工作 Work |
 |---|---|---|---|---|
+| [#1](https://github.com/TED-H-com/google-lm-community/pull/1) | MERGED | main | PASS | Update document processing, math rendering and the Vitest toolchain |
+| [#2](https://github.com/TED-H-com/google-lm-community/pull/2) | MERGED | main | PASS | Keep quickstart compatible with pnpm 12 release-age checks |
 
 <!-- pull-requests:end -->

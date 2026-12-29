@@ -223,3 +223,13 @@ describe("page question kept when the stream fails", () => {
     expect(box.closest("details")).not.toHaveAttribute("open");
   });
 });
+
+it.each(["en", "zh-Hant"] as const)(
+  "names the pages region inside the shell's main landmark (%s)",
+  async (language) => {
+    mount(language, () => {});
+    expect(screen.queryByRole("main")).not.toBeInTheDocument();
+    const name = language === "en" ? "Pages" : "回答頁面";
+    expect(await screen.findByRole("region", { name })).toBeVisible();
+  },
+);

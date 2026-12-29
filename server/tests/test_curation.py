@@ -11,7 +11,7 @@ import pytest
 from archive_support import FAST, target  # noqa: F401
 from conftest import Sandbox, present
 from test_api_exposure import OWNER, client_for
-from test_publish import BASE, body, credential, finish
+from test_publish import BASE, body, credential, evidence_fields, finish
 from typer.testing import CliRunner
 
 from glm.answer import citations as answer_citations
@@ -1002,7 +1002,14 @@ async def test_producer_declaration_fingerprint_and_rejections(db: Sandbox) -> N
 
         await finish(db, first_json["receipt"])
         status_resp = await client.get(f"{BASE}/documents/der-doc", headers=headers)
-        assert set(status_resp.json()) == {"receipt", "version", "state", "failure"}
+        assert set(status_resp.json()) == {
+            "receipt",
+            "version",
+            "state",
+            "failure",
+            "approved",
+            *evidence_fields(),
+        }
         assert status_resp.json()["state"] == "ready"
 
         # 5. Grant can_attest; sending same text with approved=True and expected_version=1
@@ -2853,6 +2860,8 @@ async def test_f11_status_reports_owner_changed(db: Sandbox) -> None:
         assert put1.status_code == 202
         r1 = put1.json()["receipt"]
         await finish(db, r1)
+        original = evidence_fields(decl_v1["text"])
+        recreated = evidence_fields("Recreated producer text.")
 
         for url in (
             "/api/v1/notebooks/test/publish/documents/note-o1",
@@ -2861,8 +2870,15 @@ async def test_f11_status_reports_owner_changed(db: Sandbox) -> None:
             st1 = await client.get(url, headers=pub_hdr)
             assert st1.status_code == 200
             b1 = st1.json()
-            assert set(b1) == {"receipt", "version", "state", "failure"}
-            assert b1 == {"receipt": r1, "version": 1, "state": "ready", "failure": None}
+            if "/documents/" in url:
+                assert b1.pop("approved") is False
+            assert b1 == {
+                **original,
+                "receipt": r1,
+                "version": 1,
+                "state": "ready",
+                "failure": None,
+            }
 
         # Find source_id for owner actions.
         ls = await client.get("/api/v1/notebooks/test/sources", headers=OWNER)
@@ -2884,8 +2900,10 @@ async def test_f11_status_reports_owner_changed(db: Sandbox) -> None:
             st2 = await client.get(url, headers=pub_hdr)
             assert st2.status_code == 200
             b2 = st2.json()
-            assert set(b2) == {"receipt", "version", "state", "failure", "owner_changed"}
+            if "/documents/" in url:
+                assert b2.pop("approved") is False
             assert b2 == {
+                **original,
                 "receipt": r1,
                 "version": 1,
                 "state": "blocked",
@@ -2908,8 +2926,10 @@ async def test_f11_status_reports_owner_changed(db: Sandbox) -> None:
             st3 = await client.get(url, headers=pub_hdr)
             assert st3.status_code == 200
             b3 = st3.json()
-            assert set(b3) == {"receipt", "version", "state", "failure", "owner_changed"}
+            if "/documents/" in url:
+                assert b3.pop("approved") is False
             assert b3 == {
+                **original,
                 "receipt": r1,
                 "version": 1,
                 "state": "ready",
@@ -2938,8 +2958,15 @@ async def test_f11_status_reports_owner_changed(db: Sandbox) -> None:
             st4 = await client.get(url, headers=pub_hdr)
             assert st4.status_code == 200
             b4 = st4.json()
-            assert set(b4) == {"receipt", "version", "state", "failure"}
-            assert b4 == {"receipt": r2, "version": 2, "state": "ready", "failure": None}
+            if "/documents/" in url:
+                assert b4.pop("approved") is False
+            assert b4 == {
+                **original,
+                "receipt": r2,
+                "version": 2,
+                "state": "ready",
+                "failure": None,
+            }
 
         # 5. The owner deletes the source: present.
         del_resp = await client.delete(f"/api/v1/notebooks/test/sources/{source_id}", headers=OWNER)
@@ -2952,8 +2979,10 @@ async def test_f11_status_reports_owner_changed(db: Sandbox) -> None:
             st5 = await client.get(url, headers=pub_hdr)
             assert st5.status_code == 200
             b5 = st5.json()
-            assert set(b5) == {"receipt", "version", "state", "failure", "owner_changed"}
+            if "/documents/" in url:
+                assert b5.pop("approved") is False
             assert b5 == {
+                **original,
                 "receipt": r2,
                 "version": 2,
                 "state": "blocked",
@@ -2965,8 +2994,8 @@ async def test_f11_status_reports_owner_changed(db: Sandbox) -> None:
         st_old = await client.get(f"/api/v1/notebooks/test/publish/receipts/{r1}", headers=pub_hdr)
         assert st_old.status_code == 200
         b_old = st_old.json()
-        assert set(b_old) == {"receipt", "version", "state", "failure"}
         assert b_old == {
+            **original,
             "receipt": r1,
             "version": 1,
             "state": "blocked",
@@ -2987,8 +3016,13 @@ async def test_f11_status_reports_owner_changed(db: Sandbox) -> None:
         )
         assert st_old_rel.status_code == 200
         b_old_rel = st_old_rel.json()
-        assert set(b_old_rel) == {"receipt", "version", "state", "failure"}
-        assert b_old_rel == {"receipt": r1, "version": 1, "state": "ready", "failure": None}
+        assert b_old_rel == {
+            **original,
+            "receipt": r1,
+            "version": 1,
+            "state": "ready",
+            "failure": None,
+        }
 
         put3 = await client.put(
             "/api/v1/notebooks/test/publish/documents/note-o1",
@@ -3006,15 +3040,27 @@ async def test_f11_status_reports_owner_changed(db: Sandbox) -> None:
             st5b = await client.get(url, headers=pub_hdr)
             assert st5b.status_code == 200
             b5b = st5b.json()
-            assert set(b5b) == {"receipt", "version", "state", "failure"}
-            assert b5b == {"receipt": r3, "version": 3, "state": "ready", "failure": None}
+            if "/documents/" in url:
+                assert b5b.pop("approved") is False
+            assert b5b == {
+                **recreated,
+                "receipt": r3,
+                "version": 3,
+                "state": "ready",
+                "failure": None,
+            }
 
         # Also check older receipt r2 when v3 is latest: absent.
         st_old2 = await client.get(f"/api/v1/notebooks/test/publish/receipts/{r2}", headers=pub_hdr)
         assert st_old2.status_code == 200
         b_old2 = st_old2.json()
-        assert set(b_old2) == {"receipt", "version", "state", "failure"}
-        assert b_old2 == {"receipt": r2, "version": 2, "state": "ready", "failure": None}
+        assert b_old2 == {
+            **original,
+            "receipt": r2,
+            "version": 2,
+            "state": "ready",
+            "failure": None,
+        }
 
         # 7. A retraction: absent.
         ret = await client.delete(
@@ -3031,6 +3077,8 @@ async def test_f11_status_reports_owner_changed(db: Sandbox) -> None:
             st7 = await client.get(url, headers=pub_hdr)
             assert st7.status_code == 200
             b7 = st7.json()
+            if "/documents/" in url:
+                assert b7.pop("approved") is False
             assert set(b7) == {"receipt", "version", "state", "failure"}
             assert b7 == {"receipt": r4, "version": 4, "state": "retracted", "failure": None}
 

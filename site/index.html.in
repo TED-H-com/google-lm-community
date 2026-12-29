@@ -229,6 +229,8 @@ cd google-lm-community
           <p>{{google-lm 是獨立的 MIT 開源專案，與 Google 或 NotebookLM 無隸屬關係。這個網站只提供說明與預設範例。要處理自己的檔案，請先部署工作區。|google-lm is an independent MIT-licensed project unaffiliated with Google or NotebookLM. This site hosts documentation and prepared examples. Deploy the workspace to use your own files.}}</p></details>
         <details><summary>{{哪些資料可以放進筆記本？|Which sources can I add?}}</summary>
           <p>{{可以上傳 PDF、Office 文件、EPUB，加入網頁、YouTube、RSS 或手寫的筆記。圖片 OCR 和影音轉錄需要額外工具。雲端資料夾匯入支援的格式與大小請見|Upload PDFs, Office documents and EPUBs, or add web pages, YouTube links, RSS feeds and notes. Image OCR and transcription require additional tools. See format and size limits in the }}<a href="${blob}docs/IMPORT_SOURCES.md">{{匯入教學|folder import guide}}</a>{{。|.}}</p></details>
+        <details><summary>{{怎麼查 MCP 用戶端讀過哪些來源？|How do I check which sources an MCP client read?}}</summary>
+          <p>{{保持範例執行，在另一個終端機輸入|With the sample running, open another terminal and run}} <code>./quickstart glm audit reads welcome</code>{{。你可以看到讀取時間、身分、操作結果與來源 ID。紀錄不含提問或原文，也不涵蓋一般 REST 讀取。|. See the time, caller, outcome and source IDs. The log omits queries and passage text. Ordinary REST reads are outside its scope.}} <a href="${blob}docs/api/mcp.md#read-audit">{{讀取稽核|Read audit}} ↗</a></p></details>
         <details><summary>{{用既有的 CLI 訂閱會另外收費嗎？|Does a CLI subscription cover usage?}}</summary>
           <p>{{已登入的 CLI 可沿用帳戶的授權。用量限制與費用依供應商、方案及登入方式而定。產生語音摘要的音檔也需要設定語音服務。|A signed-in CLI uses your existing credentials. Quotas and charges depend on your provider, plan and authentication method. Audio rendering also requires a configured speech service.}}</p></details>
         <details><summary>{{自架之後，內容還會離開我的電腦嗎？|Does any content leave my computer?}}</summary>

@@ -158,6 +158,19 @@ ERRORS = {
 }
 
 
+def _receipt_keys(body: dict, required: set[str]) -> bool:
+    """The only optional evidence fields are a complete hash/length pair."""
+    if set(body) == required:
+        return True
+    return (
+        set(body) == required | {"content_sha256", "chars"}
+        and isinstance(body["content_sha256"], str)
+        and re.fullmatch(r"[0-9a-f]{64}", body["content_sha256"]) is not None
+        and type(body["chars"]) is int
+        and 0 <= body["chars"] < 10**12
+    )
+
+
 def _valid_status_body(body: object, *, with_key: bool = False) -> bool:
     if not isinstance(body, dict):
         return False
@@ -166,9 +179,15 @@ def _valid_status_body(body: object, *, with_key: bool = False) -> bool:
         base_keys = {"doc_key", *base_keys}
         if not isinstance(body.get("doc_key"), str) or not KEY.fullmatch(body["doc_key"]):
             return False
-    if set(body) not in (base_keys, {*base_keys, "owner_changed"}):
-        return False
-    if "owner_changed" in body and body["owner_changed"] is not True:
+    if with_key or "approved" in body:
+        if type(body.get("approved")) is not bool:
+            return False
+        base_keys.add("approved")
+    if "owner_changed" in body:
+        if body["owner_changed"] is not True:
+            return False
+        base_keys.add("owner_changed")
+    if not _receipt_keys(body, base_keys):
         return False
     receipt = body.get("receipt")
     version = body.get("version")
@@ -232,7 +251,7 @@ def safe_response(status: int, body: object) -> JSONResponse:
             and version >= 1
         )
         if valid and status in {200, 202}:
-            if set(body) == {"receipt", "version", "accepted"} and body["accepted"] is True:
+            if _receipt_keys(body, {"receipt", "version", "accepted"}) and body["accepted"] is True:
                 return JSONResponse(body, status_code=status, headers=headers)
             if _valid_status_body(body):
                 return JSONResponse(body, status_code=status, headers=headers)

@@ -14,6 +14,7 @@ from glm.api.auth_delay import FailedAuthenticationDelay
 from glm.api.errors import ERROR_RESPONSES, APIError, response
 from glm.api.problems import public_problem
 from glm.api.publisher_gate import PublisherGate
+from glm.api.routers.ctx import ContextPreviewGate
 from glm.api.usage import TokenUsageRecorder, UsageMiddleware
 from glm.archive.errors import ArchiveError
 from glm.asyncio_tools import protected
@@ -57,7 +58,7 @@ def create_app(
     # /api/v1/openapi.json (see glm.api.routers.core), and clients are generated from that.
     app = FastAPI(
         title="google-lm",
-        version="1.1.0",
+        version="1.2.0",
         lifespan=lifespan,
         responses=ERROR_RESPONSES,
         openapi_url=None,
@@ -147,5 +148,6 @@ def create_app(
     install(app, browser_settings.web_dist)
     # The publisher boundary encloses extensions; the delay also covers its denials.
     app.add_middleware(PublisherGate, registry=reg)
+    app.add_middleware(ContextPreviewGate)
     app.add_middleware(FailedAuthenticationDelay, registry=reg)
     return app

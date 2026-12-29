@@ -230,6 +230,7 @@ async def survey(
     *,
     deadline: float | None = None,
     scopes: Iterable[str] = (),
+    allow_auth_disabled: bool = True,
     any_scopes: tuple[str, ...] = (),
 ) -> Survey:
     """Credentials first, then the notebooks: bounded parallel fan-out, or the one named.
@@ -239,7 +240,7 @@ async def survey(
     grant may see an anonymous count of other notebooks that could not be checked.
     """
     reg: DatabaseRegistry = request.app.state.registry
-    privileged, secret = extract_bearer(request)
+    privileged, secret = extract_bearer(request, allow_auth_disabled=allow_auth_disabled)
     entries = await reg.entries()
     if slug and slug not in entries:
         if privileged:

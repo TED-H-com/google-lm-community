@@ -135,7 +135,14 @@ def canonical(value: JsonObject) -> bytes:
     ).encode()
 
 
-class Receipt(DTO):
+class EvidenceIdentity(DTO):
+    content_sha256: str | None = Field(
+        default=None, pattern=r"^[0-9a-f]{64}$", exclude_if=lambda value: value is None
+    )
+    chars: int | None = Field(default=None, ge=0, exclude_if=lambda value: value is None)
+
+
+class Receipt(EvidenceIdentity):
     receipt: str
     version: int
     accepted: Literal[True] = True
@@ -145,7 +152,7 @@ class Failure(DTO):
     code: FailureCode
 
 
-class Status(DTO):
+class Status(EvidenceIdentity):
     receipt: str
     version: int
     state: Literal["queued", "processing", "ready", "failed", "cancelled", "retracted", "blocked"]
@@ -170,7 +177,11 @@ class Status(DTO):
         return handler(core_schema)
 
 
-class DocumentStatus(Status):
+class CurrentStatus(Status):
+    approved: bool
+
+
+class DocumentStatus(CurrentStatus):
     doc_key: str
 
 

@@ -6,34 +6,32 @@ import stat
 from collections.abc import Awaitable, Callable
 from contextlib import aclosing
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, Self
 
 import anyio
 from fastapi.encoders import jsonable_encoder
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from glm.answer.service import Answers
 from glm.answer.types import MessageRequest
 from glm.api.errors import APIError
-from glm.db.sql import transaction
-from glm.dto import AccessToken, Chunk, SourceCreate, SourceFilters
+from glm.db.sql import Connection, transaction
+from glm.dto import AccessToken, Chunk, SourceCreate, SourceFilters, UTCDateTime
 from glm.ingest import service as ingest
+from glm.ingest.api_models import SourceView
 from glm.ingest.settings import IngestSettings
 from glm.llm.base import ModelError
-from glm.mcp import answer
-from glm.mcp.auth import LOCAL, Access, Unavailable
+from glm.mcp import answer, reads
+from glm.mcp.auth import LOCAL, Access, NotebookUnavailable, Unavailable, explain
 from glm.mcp.progress import Progress
+from glm.mcp.reads import InvalidToolRequest as InvalidToolRequest
 from glm.mcp.settings import MCPSettings
 from glm.research import service as research
 from glm.research.types import ResearchAsk, ResearchSend
 from glm.retrieve.federated import FederatedSearchRequest, execute_federated_search
 from glm.retrieve.types import SearchRequest
-from glm.store import audit, chunks, ingestion, sources
+from glm.store import audit, ingestion
 from glm.store import mcp as store
-
-
-class InvalidToolRequest(ValueError):
-    """A tool-specific argument error before the requested operation can run."""
 
 
 class Arguments(BaseModel):
@@ -107,6 +105,80 @@ class ReadPassage(Arguments):
 
 class SourceID(Arguments):
     source_id: str = Field(description="Source ID from list_sources, search, or add_source.")
+
+
+class GetSource(Arguments):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "oneOf": [
+                {
+                    "required": ["source_id"],
+                    "properties": {
+                        "source_id": {"type": "string"},
+                        "producer": False,
+                        "doc_key": False,
+                    },
+                },
+                {
+                    "required": ["doc_key"],
+                    "properties": {"doc_key": {"type": "string"}, "source_id": False},
+                },
+            ]
+        }
+    )
+    source_id: str | None = Field(default=None, description="Source ID from search or a citation.")
+    doc_key: str | None = Field(default=None, description="Case-sensitive publisher document key.")
+    producer: str | None = Field(
+        default=None, min_length=1, description="Producer to disambiguate doc_key."
+    )
+
+    @model_validator(mode="after")
+    def one_identifier(self) -> Self:
+        if self.source_id is not None and self.model_fields_set == {"source_id"}:
+            return self
+        if self.doc_key is not None and "source_id" not in self.model_fields_set:
+            return self
+        raise ValueError("Give source_id or doc_key with an optional producer")
+
+
+VERSION_LIMIT = 20
+
+
+class EvidenceVersion(BaseModel):
+    version: int
+    created_at: UTCDateTime
+    content_sha256: str
+    chars: int
+    current: bool
+    approved: bool
+
+
+class Inspection(SourceView):
+    versions: list[EvidenceVersion] = Field(max_length=VERSION_LIMIT)
+    versions_truncated: bool
+
+
+async def inspect_source(conn: Connection, args: GetSource) -> dict[str, Any]:
+    ident = args.source_id
+    if ident is None:
+        assert args.doc_key is not None
+        ident = await store.published_source(conn, args.doc_key, args.producer)
+    detail = await ingestion.detail(conn, ident)
+    current = detail["current_version"]
+    history = (
+        await store.version_history(conn, ident, current, VERSION_LIMIT + 1) if current else []
+    )
+    versions = [
+        EvidenceVersion(
+            **row,
+            current=row["version"] == current,
+            approved=detail["approved"] and row["version"] == current,
+        )
+        for row in history[:VERSION_LIMIT]
+    ]
+    return Inspection(
+        **detail, versions=versions, versions_truncated=len(history) > VERSION_LIMIT
+    ).model_dump(mode="json")
 
 
 class ReadSource(SourceID):
@@ -251,11 +323,11 @@ DEFINITIONS: dict[str, tuple[type[Arguments], str, str]] = {
         ),
     ),
     "get_source": (
-        SourceID,
+        GetSource,
         "read",
         (
-            "Inspect source metadata, provenance, extraction details and ingestion job "
-            "before reading it."
+            "Inspect metadata, publisher, ingestion and the latest 20 evidence versions. "
+            "Give source_id or doc_key with an optional producer."
         ),
     ),
     "source_status": (
@@ -346,7 +418,18 @@ class Tools:
         self.deadline = deadline
         self._record_use = record_use
 
-    def use(self, slug: str, access: Access | None = None) -> None:
+    async def require_ready(self, slug: str) -> None:
+        # HTTP grants were checked for this request. Local sessions can span upgrades.
+        if self.stdio:
+            info = await self.registry.probe(slug, force=True)
+            if info.state != "ready":
+                config = (await self.registry.entries()).get(slug)
+                raise NotebookUnavailable(explain(slug, info, config))
+
+    def use(self, slug: str, access: Access | None = None, *, audit: bool = True) -> None:
+        # Federated searches probe again and may reach a previously unavailable notebook.
+        if audit:
+            reads.used(slug)
         if self._record_use is None:
             return
         acc = access or self.access.get(slug) or self.verified.get(slug)
@@ -409,7 +492,7 @@ class Tools:
         return jsonable_encoder(res)
 
     async def read_source(self, slug: str, args: ReadSource) -> dict[str, Any]:
-        async with self.registry.connection(slug) as conn:
+        async with reads.connection(self.registry, slug) as conn:
             row = await store.read_text(
                 conn, args.source_id, args.version, args.offset, args.offset + args.limit
             )
@@ -423,6 +506,7 @@ class Tools:
             "provenance": row["provenance"],
             "approved": bool(row["approved"]),
             "version": row["version"],
+            "content_sha256": row["content_sha256"],
             "char_start": args.offset,
             "char_end": end,
             "total_chars": total,
@@ -431,27 +515,29 @@ class Tools:
         }
 
     async def read_passage(self, slug: str, args: ReadPassage) -> dict[str, Any]:
-        def passage(row: dict[str, Any]) -> dict[str, Any]:
+        def passage(row: dict[str, Any], digest: str) -> dict[str, Any]:
             chunk = Chunk.model_validate(row)
             return {
                 **chunk.model_dump(exclude={"text_content"}),
                 "text": chunk.text_content,
+                "content_sha256": digest,
                 "chunk_id": chunk.id,
             }
 
-        async with self.registry.connection(slug) as conn:
+        async with reads.connection(self.registry, slug) as conn:
             if args.chunk_id is not None:
-                chunk = await chunks.get(conn, args.chunk_id)
-                if not chunk or not await sources.get(conn, chunk.source_id):
+                found = await store.passages_by_id(conn, args.chunk_id, args.neighbors)
+                if not found:
                     raise KeyError(args.chunk_id)
-                found = await chunks.neighbours(conn, args.chunk_id, args.neighbors)
+                target = next(c for c in found if c["id"] == args.chunk_id)
                 return {
-                    "source_id": chunk.source_id,
-                    "version": chunk.version,
-                    "start": chunk.char_start,
-                    "end": chunk.char_end,
-                    "text": chunk.text_content,
-                    "passages": [passage(c.model_dump()) for c in found],
+                    "source_id": target["source_id"],
+                    "version": target["version"],
+                    "content_sha256": target["content_sha256"],
+                    "start": target["char_start"],
+                    "end": target["char_end"],
+                    "text": target["text_content"],
+                    "passages": [passage(c, c["content_sha256"]) for c in found],
                 }
             if None in (args.source_id, args.version, args.start, args.end):
                 raise InvalidToolRequest("Give source_id, version, start and end (or a chunk_id)")
@@ -478,7 +564,8 @@ class Tools:
             "start": start,
             "end": args.end,
             "text": row["text"],
-            "passages": [passage(r) for r in found],
+            "content_sha256": row["content_sha256"],
+            "passages": [passage(r, row["content_sha256"]) for r in found],
         }
 
     async def ask(
@@ -539,6 +626,7 @@ class Tools:
             definition = LocalSource
         if name == "ask" and data.get("thread_id"):
             access.require("write")
+        await self.require_ready(slug)
         self.use(slug, access)
         args = definition.model_validate(data)
         if isinstance(args, Search):
@@ -551,6 +639,7 @@ class Tools:
                     {
                         **h.chunk.model_dump(),
                         "chunk_id": h.chunk.id,
+                        "content_sha256": h._version_sha256,
                         "source_title": h.source.title,
                         "provenance": h.source.provenance,
                         "approved": h.source.approved,
@@ -623,7 +712,9 @@ class Tools:
                     **created,
                 }
             )
-        async with self.registry.connection(slug) as conn:
+        async with reads.connection(self.registry, slug) as conn:
+            if isinstance(args, GetSource):
+                return await inspect_source(conn, args)
             if isinstance(args, SourceID):
                 return jsonable_encoder(await ingestion.detail(conn, args.source_id))
             if isinstance(args, ListSources):

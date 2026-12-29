@@ -128,6 +128,15 @@ def list_sources(value: dict[str, Any]) -> str:
 
 def source(value: dict[str, Any]) -> str:
     lines = [_source_line(value)]
+    if publisher := value.get("publisher"):
+        lines.append(f"Publisher {publisher['producer']} doc_key={publisher['doc_key']}")
+    for v in value.get("versions", []):
+        lines.append(
+            f"Version {v['version']} {v['created_at']} {v['chars']} chars "
+            f"content_sha256={v['content_sha256']} current={v['current']} approved={v['approved']}"
+        )
+    if value.get("versions_truncated"):
+        lines.append("Earlier versions omitted.")
     if value.get("origin_uri"):
         lines.append(f"Origin: {value['origin_uri']}")
     metadata = value.get("metadata") or {}

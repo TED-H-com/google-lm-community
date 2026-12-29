@@ -26,7 +26,7 @@ def install(app: FastAPI, dist: Path) -> None:
 
     @app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     async def application(request: Request, path: str) -> Response:
-        if path.split("/", 1)[0] in {"api", "dav", "mcp"}:
+        if path.split("/", 1)[0] in {"api", "ctx", "dav", "mcp"}:
             raise APIError(404, "not_found", "Unknown service endpoint")
         headers = {
             "Content-Security-Policy": CSP,

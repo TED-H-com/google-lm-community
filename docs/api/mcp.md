@@ -1,6 +1,6 @@
 # MCP and connection help
 
-Run `glm serve` and a separate `glm worker`. Apply migration `040_mcp_threads.sql`
+Run `glm serve` and a separate `glm worker`. Apply migrations through `102_read_audit_ctx.sql`
 with the existing database migration command before serving this version.
 
 The official MCP Python SDK implements both transports:
@@ -31,6 +31,28 @@ cancels generation and releases its semaphore. Stdio also supports
 request cannot target an in-memory request on another load-balanced process;
 HTTP clients should close the active POST response to cancel. No output is
 resumable after disconnect.
+
+## Protocol versions
+
+Pin `MCP-Protocol-Version: 2025-11-25`. Both HTTP endpoints support the SDK versions
+through 2025-11-25. The 2026-07-28 stateless core, `server/discover` and `resultType`
+are still unsupported. A POST such as `tools/list` with that version header gets
+HTTP 400 and JSON-RPC error `-32600` with this message.
+
+```text
+Bad Request: Unsupported protocol version: 2026-07-28. Supported versions: 2024-11-05, 2025-03-26, 2025-06-18, 2025-11-25
+```
+
+The read audit accepts a valid W3C `params._meta.traceparent`, using the HTTP
+`traceparent` header only when that key is absent. Invalid values become null.
+Unknown metadata keys are ignored and never echoed.
+
+用戶端請固定使用 `MCP-Protocol-Version: 2025-11-25`。兩個 HTTP 端點均支援上列版本，
+最高為 2025-11-25。尚未支援 2026-07-28 的無狀態核心、`server/discover` 與
+`resultType`。以該版本標頭傳送 `tools/list` 等 POST 請求會收到 HTTP 400、
+JSON-RPC 錯誤 `-32600` 及上列訊息。
+讀取稽核只記錄有效的 W3C `params._meta.traceparent`，缺少該鍵時才採用 HTTP
+`traceparent` 標頭。無效值記為空值，其他未知鍵一律忽略且不回傳。
 
 ## Notebooks that are not ready
 
@@ -138,20 +160,47 @@ a protocol error.
 
 | Tool | Scope | Arguments and result |
 | --- | --- | --- |
-| `search` | read | `query`, `k=10` (1–100), `source_ids`, `kinds`, `include_derived=false`, `include_curated=true`, `expand=false`; ranked exact passages with source, version, title, text, heading/page, Unicode range, provenance, `approved` (`[CURATED: approved note, model-written, not independent evidence]` in text output for approved derived notes); structured: also ids, score, `queries` (every query actually searched) and `planning` |
+| `search` | read | `query`, `k=10` (1–100), `source_ids`, `kinds`, `include_derived=false`, `include_curated=true`, `expand=false`; ranked exact passages with source, version, title, text, heading/page, Unicode range, provenance, `approved` (`[CURATED: approved note, model-written, not independent evidence]` in text output for approved derived notes); structured: also `content_sha256` on each hit, ids, score, `queries` (every query actually searched) and `planning` |
 | `ask_notebooks` (global `/mcp` only) | read | [Stateless cited research](research.md), including notebook identity and coverage. |
 | `search_notebooks` (global `/mcp` only) | read | `query`, optional `notebooks` (≤64 unique slugs; omit for default scope), `k=10` (1–100), `mode="hybrid"` (`hybrid`\|`vector`\|`text`), `include_derived=false`, `include_curated=true`; federated equal-rank RRF search (`1/(60 + local_rank)`, not calibrated across notebooks; equal-rank ties ordered by `-hit.score` before `notebook` slug) sharing the request's 30 s deadline and returning `{query, mode, fusion, items: [{notebook, rank, local_rank, fusion_score, hit, citation_uri}], next_cursor: null, notebooks: [{notebook, status, hits\|code}], unchecked, partial}`. Each `citation_uri` is `glm://{notebook}/passages/{source_id}/{version}/{start}-{end}` and resolves via `resources/read` or `read_passage`. |
-| `read_passage` | read | `source_id`, `version`, `start`, `end` (code points) — or a `chunk_id` — and `neighbors=0` (0–5); a range read returns `provenance` and `approved` at the top level along with the exact range text and containing passages; a `chunk_id` read returns them on each passage. `approved` is `true` only when the version read equals both `approved_version` and `current_version`, rendered as `[CURATED: approved note, model-written, not independent evidence]` in text output; older versions are never approved. |
-| `read_source` | read | `source_id`, `offset=0`, `limit=8000` (1–50000), optional `version`; `text`, `provenance`, `approved` (`true` only when the version read equals both `approved_version` and `current_version`, rendered with `[CURATED: ...]` in text output), `char_start/end`, `total_chars`, `next_offset` |
+| `read_passage` | read | `source_id`, `version`, `start`, `end` (code points) — or a `chunk_id` — and `neighbors=0` (0–5), returning `content_sha256` at the top level and on each passage; a range read returns `provenance` and `approved` at the top level along with the exact range text and containing passages; a `chunk_id` read returns them on each passage. `approved` is `true` only when the version read equals both `approved_version` and `current_version`, rendered as `[CURATED: approved note, model-written, not independent evidence]` in text output; older versions are never approved. |
+| `read_source` | read | `source_id`, `offset=0`, `limit=8000` (1–50000), optional `version`; `text`, `content_sha256`, `provenance`, `approved` (`true` only when the version read equals both `approved_version` and `current_version`, rendered with `[CURATED: ...]` in text output), `char_start/end`, `total_chars`, `next_offset` |
 | `ask` | read | `question`, optional `thread_id`, `model` profile, `context_mode=auto`; answer, citations (each with `provenance` and `approved`), `evidence`, `support` (`"original"`, `"curated"`, or `"derived"` when citations are present), `gap`, derived provenance |
 | `list_sources` | read | optional title `query`, `kind`, `status`, `cursor`, `limit=50`; items and next_cursor |
-| `get_source`, `source_status` | read | `source_id`; metadata, statistics and active ingestion job |
+| `get_source` | read | Exactly one of `source_id` or `doc_key` (optionally qualified by `producer`). Metadata, statistics, active ingestion job, publisher attribution and evidence version history. |
+| `source_status` | read | `source_id`; metadata, statistics and active ingestion job |
 | `add_source` | write | exactly one of `url`, `text` (requires title), or stdio `file_path`; queues ingestion and returns source ID, status and job |
 | `add_note` | write | `title`, `body`; a derived Markdown source through ingestion |
 | `notebook_info` | read | title, description, source counts, allocated storage, model profiles and update timestamps |
 
+**Inspect a source.** `get_source` resolves a case-sensitive `doc_key` to a live
+source in the selected notebook. When multiple producers have the same visible
+key it returns `ambiguous_doc_key` with the detail
+`doc_key matches documents of more than one producer; pass producer`.
+The result includes `publisher` (`producer`, `doc_key`, `control` or null for an
+ordinary source), `current_version` (null before first ingestion), `versions`
+and `versions_truncated`. The newest 20 evidence versions appear first, one
+per line in text. Each entry has `version`, `created_at`, `content_sha256`, `chars`
+(Unicode code points), `current` and `approved`. Only an approved current
+version has `approved: true`. Publisher revisions can advance without creating
+a new evidence version.
+
+`get_source` 請擇一提供 `source_id` 或區分大小寫的 `doc_key`。多個發布者使用相同
+有效鍵時會回傳 `ambiguous_doc_key`，請加上 `producer`。結果含發布者資訊、
+目前版本及由新到舊最多 20 筆證據版本，每筆列出建立時間、雜湊、碼點數、
+是否為目前版本及核准狀態。只有目前版本可能已核准。`versions_truncated`
+為真表示還有更早版本。發布修訂號可能與證據版本不同。
+
 For stored answers, citation `approved` and `support` reflect current source approval and
 availability; the saved answer text and citation snapshots remain as originally written.
+
+For `search`, `read_source`, `read_passage` and `get_source`, `content_sha256`
+covers the entire extracted text of the indicated evidence version encoded as UTF-8,
+even for a single page or passage. It matches [publisher status](publish.md) for
+that evidence version.
+
+`content_sha256` 是該證據版本完整擷取文字的 UTF-8 雜湊，即使只讀一頁或一段，
+也可與同一證據版本的發布回執核對。
 
 **Stable handles.** A passage id changes when a source is reprocessed (passages are
 rebuilt in place; source, version and ranges stay). Anything a client keeps — a
@@ -199,6 +248,66 @@ returned version is approved.
 Every MCP write appends `mcp.add_source`, `mcp.add_note` or `mcp.answer` audit
 entries containing `token_name` and `client_name`. No new token scopes or jobs
 are introduced. Sources use the existing `source.ingest` contract.
+
+Unknown, deleted, withdrawn and retracted sources all return `not_found` with
+`Resource not found / 找不到資源`. The same applies to an inaccessible or unknown
+`notebook` argument at the global endpoint. Tool failures carry this pair in
+`structuredContent`. Resources and prompts use JSON-RPC error `-32002` with
+the same pair in `error.data`. The `summarise_source` prompt checks source
+visibility before returning a prompt. Authentication and scope checks still
+precede reading.
+
+找不到、已刪除或已撤回的來源，以及全域端點上不存在或未獲授權的筆記本參數，
+皆回傳相同的 `not_found`。工具在 `structuredContent` 回報，資源與提示則在
+JSON-RPC 錯誤的 `error.data` 回報。驗證身分及權限的順序不變。
+
+## Local notebook readiness
+
+Local stdio sessions recheck the selected notebook before a direct tool call,
+resource read or prompt. A notebook waiting for migration returns
+`notebook_needs_migration` and receives no read audit for that request.
+Resource lists skip unavailable notebooks. After migration, retry in the
+same session.
+
+本機 stdio 連線每次直接呼叫工具、讀取資源或取得提示詞前，都會重新確認指定的
+筆記本是否就緒。待遷移的筆記本會回傳 `notebook_needs_migration`，這次要求不會
+新增讀取稽核紀錄。資源清單會略過未就緒的筆記本。遷移完成後可在同一條連線重試。
+
+## Read audit
+
+After scope checks, MCP records one read per participating notebook in `read_audit`.
+This includes saved and unsaved questions, resource listings and reads, prompts,
+and each ready notebook listed or actually searched at the global endpoint.
+Discovery (`initialize`, tool, template and prompt lists) creates no record.
+The log contains the owner or local grant identity, surface, operation, time,
+unverified client name, protocol version, outcome and up to 50 distinct returned
+source IDs with the full distinct count. It omits queries, arguments and text.
+If recording fails, the call fails with `operation_failed` and returns no data.
+
+**Known limitation for saved answers.** An `ask` with a thread ID commits the
+answer before writing its read audit. If the audit insert fails, the caller
+receives `operation_failed`, but authorized readers can still retrieve the
+answer from the thread over REST. REST reads are unaudited by design.
+
+The [project preview](ctx.md) uses the same audit log and retention period.
+Its surface and operation are both `ctx`. An audit failure returns HTTP 503.
+
+Owners can run `glm audit reads SLUG [--since ISO8601] [--token NAME] [--limit N] [--json]`
+locally. Results are newest first (default 50). Times without an offset use UTC.
+Each insert removes at most 100 expired records in the same transaction, so a
+quiet notebook can retain records longer than the configured period.
+
+通過權限檢查後，MCP 會在每本實際讀取的筆記本中記錄一次操作，包含結果、
+身分、未驗證的用戶端名稱、相異來源總數及最多 50 個來源 ID。查詢、參數、
+段落和回答內容不會寫入。寫入失敗會回傳 `operation_failed`，不提供資料。
+
+**儲存回答的已知限制。** 指定對話串 ID 的 `ask` 會先儲存回答，再寫入讀取稽核紀錄。
+若稽核寫入失敗，呼叫端會收到 `operation_failed`，有權限的讀者仍可透過 REST
+讀取該對話串中的回答。依設計，REST 讀取不會寫入稽核紀錄。
+
+[專案脈絡預覽](ctx.md) 共用同一份稽核紀錄與保留期限，介面與操作皆記為 `ctx`。
+稽核寫入失敗時回傳 HTTP 503。
+擁有者可在本機執行 `glm audit reads SLUG`。每次寫入最多清除 100 筆過期紀錄。
 
 ## Resources and prompts
 
@@ -250,6 +359,7 @@ Settings (feature-owned `MCPSettings`, same `GLM_` prefix):
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `GLM_PUBLIC_URL` | request origin / CLI loopback and GLM_PORT | External base URL, including any deployment path prefix; used for snippets, citation links and MCP allowed host/origin |
+| `GLM_READ_AUDIT_DAYS` | 30 | Read history retention in days (1–365) |
 | `GLM_MCP_FILE_ROOT` | unset | Explicit stdio import directory |
 | `GLM_MCP_PAGE_SIZE` | 50 | Resource-list page size, 1–200 |
 | `GLM_MCP_MAX_BODY_BYTES` | 2000000 | HTTP body limit for MCP and completions |

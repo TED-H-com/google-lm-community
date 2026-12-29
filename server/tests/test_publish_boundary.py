@@ -13,7 +13,7 @@ from test_api_exposure import client_for
 from glm.answer.service import Answers
 from glm.api.errors import APIError
 from glm.api.publisher_gate import publisher_path
-from glm.db.sql import transaction
+from glm.db.sql import rows, transaction
 from glm.dto import TokenCreate
 from glm.mcp.auth import LOCAL, Access
 from glm.mcp.server import create_server
@@ -48,6 +48,7 @@ def routes(app, prefix=""):
 
 
 async def test_route_walk_and_future_route(db: Sandbox, monkeypatch):
+    monkeypatch.setenv("GLM_CTX_PREVIEW", "false")
     issued = await issue(db)
     async with client_for(db) as client:
         assert isinstance(client._transport, httpx.ASGITransport)
@@ -80,8 +81,18 @@ async def test_route_walk_and_future_route(db: Sandbox, monkeypatch):
             if method == "GET" and path in {"/health", "/api/v1/health"}:
                 assert response.status_code == 200
                 assert response.json() == {"status": "ok"}
+            elif path.startswith("/ctx/"):
+                assert response.status_code == 404
+                assert response.content == (b"" if method == "HEAD" else b"# Not found\n")
+                assert response.headers["content-type"].startswith("text/markdown")
             else:
                 assert response.status_code == 403, (method, path, response.text)
+        monkeypatch.setenv("GLM_CTX_PREVIEW", "true")
+        for method in ("GET", "HEAD"):
+            response = await client.request(
+                method, "/ctx/p.md", headers={"Authorization": "Bearer " + issued.token}
+            )
+            assert response.status_code == 403
         # The gate runs even in local-development mode.
         db.registry.settings.auth_disabled = True
         assert (
@@ -159,3 +170,5 @@ async def test_mcp_tool_walk(db: Sandbox):
 
     with pytest.raises(APIError):
         await tools.call("future_undeclared_tool", "test", {}, "test", progress)
+    async with db.connection() as conn:
+        assert not await rows(conn, "select id from read_audit")
