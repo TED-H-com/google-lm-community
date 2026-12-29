@@ -153,7 +153,7 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | @inquirer/core | 12.0.6 | MIT |
 | @inquirer/figures | 2.0.10 | MIT |
 | @inquirer/type | 4.2.1 | MIT |
-| @isaacs/nonrecursive-glob-match | 1.1.14 | BlueOak-1.0.0 |
+| @isaacs/nonrecursive-glob-match | 1.1.13 | BlueOak-1.0.0 |
 | @jridgewell/gen-mapping | 0.3.13 | MIT |
 | @jridgewell/remapping | 2.3.5 | MIT |
 | @jridgewell/resolve-uri | 3.1.2 | MIT |
@@ -510,7 +510,7 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | micromark-util-symbol | 2.0.1 | MIT |
 | micromark-util-types | 2.0.3 | MIT |
 | min-indent | 1.0.1 | MIT |
-| minimatch | 11.0.30 | BlueOak-1.0.0 |
+| minimatch | 11.0.28 | BlueOak-1.0.0 |
 | minimatch | 3.1.5, 5.1.9 | ISC |
 | ms | 2.1.3 | MIT |
 | msw | 2.15.0 | MIT |
