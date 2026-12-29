@@ -10,6 +10,7 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 |---|---|---|
 | @blocksuite/icons | 2.2.17 | MIT |
 | @codemirror/state | 6.7.6 | MIT |
+| @codemirror/view | 6.43.15 | MIT |
 | @dagrejs/dagre | 3.1.3 | MIT |
 | @milkdown/crepe | 7.23.0 | MIT |
 | @milkdown/kit | 7.23.0 | MIT |
@@ -20,7 +21,7 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | @tanstack/react-query | 5.107.1 | MIT |
 | @tanstack/react-router | 1.170.46 | MIT |
 | @toeverything/theme | 1.1.23 | MPL-2.0 (LICENSE file) |
-| katex | 0.16.47, 0.19.1 | MIT |
+| katex | 0.19.1 | MIT |
 | marked | 18.1.2 | MIT |
 | react | 19.3.1 | MIT |
 | react-dom | 19.3.1 | MIT |
@@ -55,7 +56,7 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | typescript | 5.9.3 | Apache-2.0 |
 | typescript-eslint | 8.72.1 | MIT |
 | vite | 7.3.8 | MIT |
-| vitest | 3.2.7 | MIT |
+| vitest | 4.1.12 | MIT |
 
 ## Complete installed dependency closure (runtime and development)
 
@@ -152,6 +153,7 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | @inquirer/core | 12.0.6 | MIT |
 | @inquirer/figures | 2.0.10 | MIT |
 | @inquirer/type | 4.2.1 | MIT |
+| @isaacs/nonrecursive-glob-match | 1.1.14 | BlueOak-1.0.0 |
 | @jridgewell/gen-mapping | 0.3.13 | MIT |
 | @jridgewell/remapping | 2.3.5 | MIT |
 | @jridgewell/resolve-uri | 3.1.2 | MIT |
@@ -239,6 +241,7 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | @redocly/openapi-core | 1.34.24 | MIT |
 | @rolldown/pluginutils | 1.0.0-rc.3 | MIT |
 | @rollup/rollup-linux-x64-gnu | 4.68.1 | MIT |
+| @standard-schema/spec | 1.1.0 | MIT |
 | @tanstack/history | 1.162.5 | MIT |
 | @tanstack/query-core | 5.107.1 | MIT |
 | @tanstack/react-query | 5.107.1 | MIT |
@@ -286,13 +289,13 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | @typescript-eslint/visitor-keys | 8.72.1 | MIT |
 | @ungap/structured-clone | 1.4.0 | ISC |
 | @vitejs/plugin-react | 5.2.0 | MIT |
-| @vitest/expect | 3.2.7 | MIT |
-| @vitest/mocker | 3.2.7 | MIT |
-| @vitest/pretty-format | 3.2.7 | MIT |
-| @vitest/runner | 3.2.7 | MIT |
-| @vitest/snapshot | 3.2.7 | MIT |
-| @vitest/spy | 3.2.7 | MIT |
-| @vitest/utils | 3.2.7 | MIT |
+| @vitest/expect | 4.1.12 | MIT |
+| @vitest/mocker | 4.1.12 | MIT |
+| @vitest/pretty-format | 4.1.12 | MIT |
+| @vitest/runner | 4.1.12 | MIT |
+| @vitest/snapshot | 4.1.12 | MIT |
+| @vitest/spy | 4.1.12 | MIT |
+| @vitest/utils | 4.1.12 | MIT |
 | @vue/compiler-core | 3.5.45 | MIT |
 | @vue/compiler-dom | 3.5.45 | MIT |
 | @vue/compiler-sfc | 3.5.45 | MIT |
@@ -317,22 +320,20 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | balanced-match | 1.0.2, 4.0.4 | MIT |
 | baseline-browser-mapping | 2.11.35 | Apache-2.0 |
 | bidi-js | 1.1.0 | MIT |
-| brace-expansion | 1.1.21, 2.1.7, 5.0.12 | MIT |
+| brace-expansion | 1.1.21, 2.1.7, 5.1.6 | MIT |
 | browserslist | 4.29.5 | MIT |
-| cac | 6.7.14 | MIT |
 | callsites | 3.1.0 | MIT |
 | camel-case | 4.1.2 | MIT |
 | caniuse-lite | 1.0.30001823 | CC-BY-4.0 |
 | capital-case | 1.0.4 | MIT |
 | ccount | 2.0.1 | MIT |
-| chai | 5.3.3 | MIT |
+| chai | 6.3.0 | MIT |
 | chalk | 4.1.2 | MIT |
 | change-case | 4.1.2, 5.4.4 | MIT |
 | character-entities | 2.0.2 | MIT |
 | character-entities-html4 | 2.1.0 | MIT |
 | character-entities-legacy | 3.0.0 | MIT |
 | character-reference-invalid | 2.0.1 | MIT |
-| check-error | 2.1.3 | MIT |
 | cli-width | 4.1.0 | ISC |
 | cliui | 8.0.1 | ISC |
 | clsx | 2.1.1 | MIT |
@@ -341,14 +342,14 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | color-name | 1.1.4 | MIT |
 | colorette | 1.4.0 | MIT |
 | comma-separated-tokens | 2.0.3 | MIT |
-| commander | 8.3.0, 15.1.0 | MIT |
+| commander | 15.1.0 | MIT |
 | concat-map | 0.0.1 | MIT |
 | constant-case | 3.0.4 | MIT |
 | convert-source-map | 2.0.0 | MIT |
 | cookie | 1.1.1 | MIT |
 | cookie-es | 3.1.1 | MIT |
 | crelt | 1.0.7 | MIT |
-| cross-spawn | 7.0.6 | MIT |
+| cross-spawn | 7.1.2 | MIT |
 | css-tree | 3.2.1 | MIT |
 | css.escape | 1.5.1 | MIT |
 | cssstyle | 5.3.7 | MIT |
@@ -357,18 +358,17 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | debug | 4.4.3 | MIT |
 | decimal.js | 10.6.0 | MIT |
 | decode-named-character-reference | 1.3.0 | MIT |
-| deep-eql | 5.0.2 | MIT |
 | deep-is | 0.1.4 | MIT |
 | dequal | 2.0.3 | MIT |
 | detect-node-es | 1.1.0 | MIT |
 | devlop | 1.1.0 | MIT |
 | dom-accessibility-api | 0.5.16, 0.6.3 | MIT |
-| dompurify | 3.4.17 | (MPL-2.0 OR Apache-2.0) |
+| dompurify | 3.5.2 | (MPL-2.0 OR Apache-2.0) |
 | dot-case | 3.0.4 | MIT |
 | electron-to-chromium | 1.5.478 | ISC |
 | emoji-regex | 8.0.0 | MIT |
 | entities | 7.0.1, 9.0.0 | BSD-2-Clause |
-| es-module-lexer | 1.7.0 | MIT |
+| es-module-lexer | 2.3.2 | MIT |
 | esbuild | 0.25.12, 0.28.2 | MIT |
 | escalade | 3.2.0 | MIT |
 | escape-string-regexp | 4.0.0, 5.0.0 | MIT |
@@ -439,7 +439,7 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | isbot | 5.2.3 | Unlicense |
 | isexe | 2.0.0 | ISC |
 | js-levenshtein | 1.1.6 | MIT |
-| js-tokens | 4.0.0, 9.0.1 | MIT |
+| js-tokens | 4.0.0 | MIT |
 | js-yaml | 4.3.2 | MIT |
 | jsdom | 27.4.0 | MIT |
 | jsesc | 3.1.0 | MIT |
@@ -447,17 +447,16 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | json-schema-traverse | 0.4.1, 1.0.0 | MIT |
 | json-stable-stringify-without-jsonify | 1.0.1 | MIT |
 | json5 | 2.2.3 | MIT |
-| katex | 0.16.47, 0.19.1 | MIT |
+| katex | 0.19.1 | MIT |
 | keyv | 4.5.4 | MIT |
 | levn | 0.4.1 | MIT |
 | locate-path | 6.0.0 | MIT |
 | lodash-es | 4.18.1 | MIT |
 | lodash.merge | 4.6.2 | MIT |
 | longest-streak | 3.1.0 | MIT |
-| loupe | 3.2.1 | MIT |
 | lower-case | 2.0.2 | MIT |
-| lru-cache | 5.1.1 | ISC |
 | lru-cache | 11.5.3 | BlueOak-1.0.0 |
+| lru-cache | 5.1.1 | ISC |
 | lz-string | 1.5.0 | MIT |
 | magic-string | 0.30.21 | MIT |
 | markdown-table | 3.1.0 | MIT |
@@ -511,8 +510,8 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | micromark-util-symbol | 2.0.1 | MIT |
 | micromark-util-types | 2.0.3 | MIT |
 | min-indent | 1.0.1 | MIT |
+| minimatch | 11.0.30 | BlueOak-1.0.0 |
 | minimatch | 3.1.5, 5.1.9 | ISC |
-| minimatch | 10.2.6 | BlueOak-1.0.0 |
 | ms | 2.1.3 | MIT |
 | msw | 2.15.0 | MIT |
 | mute-stream | 3.0.0 | ISC |
@@ -520,6 +519,7 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | natural-compare | 1.4.0 | MIT |
 | no-case | 3.0.4 | MIT |
 | node-releases | 2.0.63 | MIT |
+| obug | 2.2.1 | MIT |
 | openapi-typescript | 7.13.0 | MIT |
 | optionator | 0.9.4 | MIT |
 | orderedmap | 2.1.1 | MIT |
@@ -537,7 +537,6 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | path-key | 3.1.1 | MIT |
 | path-to-regexp | 6.3.0 | MIT |
 | pathe | 2.0.3 | MIT |
-| pathval | 2.0.1 | MIT |
 | picocolors | 1.1.1 | ISC |
 | picomatch | 4.0.7 | MIT |
 | playwright | 1.65.0 | Apache-2.0 |
@@ -605,14 +604,13 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | space-separated-tokens | 2.0.2 | MIT |
 | stackback | 0.0.2 | MIT |
 | statuses | 2.0.2 | MIT |
-| std-env | 3.10.0 | MIT |
+| std-env | 4.3.0 | MIT |
 | strict-event-emitter | 0.5.1 | MIT |
 | string-width | 4.2.3 | MIT |
 | stringify-entities | 4.0.4 | MIT |
 | strip-ansi | 6.0.1 | MIT |
 | strip-indent | 3.0.0 | MIT |
 | strip-json-comments | 3.1.1 | MIT |
-| strip-literal | 3.1.0 | MIT |
 | style-mod | 4.1.4 | MIT |
 | style-to-object | 2.0.2 | MIT |
 | supports-color | 7.2.0, 10.2.2 | MIT |
@@ -620,11 +618,9 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | tagged-tag | 1.0.0 | MIT |
 | temml | 0.14.0 | MIT |
 | tinybench | 2.9.0 | MIT |
-| tinyexec | 0.3.2 | MIT |
+| tinyexec | 1.6.0 | MIT |
 | tinyglobby | 0.2.17 | MIT |
-| tinypool | 1.1.1 | MIT |
-| tinyrainbow | 2.0.0 | MIT |
-| tinyspy | 4.0.6 | MIT |
+| tinyrainbow | 3.2.1 | MIT |
 | tldts | 7.4.19 | MIT |
 | tldts-core | 7.4.20 | MIT |
 | tough-cookie | 6.1.0 | BSD-3-Clause |
@@ -658,8 +654,7 @@ Font assets use SIL OFL 1.1 (see THIRD_PARTY_NOTICES.md).
 | vfile-location | 5.0.4 | MIT |
 | vfile-message | 4.0.4 | MIT |
 | vite | 7.3.8 | MIT |
-| vite-node | 3.2.4 | MIT |
-| vitest | 3.2.7 | MIT |
+| vitest | 4.1.12 | MIT |
 | vue | 3.5.45 | MIT |
 | w3c-keyname | 2.2.8 | MIT |
 | w3c-xmlserializer | 5.0.0 | MIT |

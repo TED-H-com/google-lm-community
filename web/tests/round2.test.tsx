@@ -2762,11 +2762,11 @@ describe("unready notebook recovery across Shell, Settings, and Restore", () => 
       return data("urban").notebook;
     });
     const clearSpy = vi
-      .spyOn(archiveAPI, "clearRestoreMark" as never)
-      .mockImplementation((async () => {
+      .spyOn(archiveAPI, "clearRestoreMark")
+      .mockImplementation(async () => {
         markCleared = true;
         return { slug: "interrupted", cleared: true };
-      }) as never);
+      });
     vi.spyOn(archiveAPI, "restoreState").mockImplementation(async () => ({
       notebook: {
         slug: "interrupted",
