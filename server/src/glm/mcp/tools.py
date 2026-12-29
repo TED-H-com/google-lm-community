@@ -22,7 +22,7 @@ from glm.ingest.api_models import SourceView
 from glm.ingest.settings import IngestSettings
 from glm.llm.base import ModelError
 from glm.mcp import answer, reads
-from glm.mcp.auth import LOCAL, Access, Unavailable
+from glm.mcp.auth import LOCAL, Access, NotebookUnavailable, Unavailable, explain
 from glm.mcp.progress import Progress
 from glm.mcp.reads import InvalidToolRequest as InvalidToolRequest
 from glm.mcp.settings import MCPSettings
@@ -418,6 +418,14 @@ class Tools:
         self.deadline = deadline
         self._record_use = record_use
 
+    async def require_ready(self, slug: str) -> None:
+        # HTTP grants were checked for this request. Local sessions can span upgrades.
+        if self.stdio:
+            info = await self.registry.probe(slug, force=True)
+            if info.state != "ready":
+                config = (await self.registry.entries()).get(slug)
+                raise NotebookUnavailable(explain(slug, info, config))
+
     def use(self, slug: str, access: Access | None = None, *, audit: bool = True) -> None:
         # Federated searches probe again and may reach a previously unavailable notebook.
         if audit:
@@ -618,6 +626,7 @@ class Tools:
             definition = LocalSource
         if name == "ask" and data.get("thread_id"):
             access.require("write")
+        await self.require_ready(slug)
         self.use(slug, access)
         args = definition.model_validate(data)
         if isinstance(args, Search):

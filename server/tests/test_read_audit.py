@@ -337,3 +337,51 @@ async def test_list_resources_errors(external, subtests):
                     "error": "invalid_request",
                     "detail": "Invalid tool request / 工具請求無效",
                 }
+
+
+@pytest.mark.parametrize("named", [False, True])
+async def test_local_session_tracks_notebook_readiness(three_search_notebooks, named):
+    """An open client must stop reading during migration and resume afterwards."""
+    db, _, ids = three_search_notebooks
+    access = Access(LOCAL.actor, LOCAL.name, frozenset({"read"}))
+    grants = {db.slug: access} if named else {s: access for s in ("test", "second", "third")}
+    server = create_server(
+        Tools(Answers(db.registry), grants, stdio=True),
+        db.slug if named else None,
+    )
+    target = {} if named else {"notebook": db.slug}
+    async with create_connected_server_and_client_session(server) as session:
+        assert not (await session.call_tool("list_sources", target)).isError
+        async with db.connection() as conn, transaction(conn):
+            [saved] = await rows(conn, "select checksum from schema_migrations where version=1")
+            await execute(conn, "update schema_migrations set checksum='pending' where version=1")
+        try:
+            target_result = await session.call_tool("list_sources", target)
+            assert target_result.isError and target_result.structuredContent
+            assert target_result.structuredContent["error"] == "notebook_needs_migration"
+            with pytest.raises(McpError) as prompt:
+                await session.get_prompt("answer", {**target, "question": "Research notes"})
+            assert (
+                prompt.value.error.data
+                and prompt.value.error.data["error"] == "notebook_needs_migration"
+            )
+            with pytest.raises(McpError) as resource:
+                await session.read_resource(AnyUrl(f"glm://test/sources/{ids['test']}"))
+            assert (
+                resource.value.error.data
+                and resource.value.error.data["error"] == "notebook_needs_migration"
+            )
+            listing = await session.list_resources()
+            expected = set() if named else {"second", "third"}
+            assert {item.uri.host for item in listing.resources} == expected
+            async with db.connection() as conn:
+                [row] = await rows(conn, "select operation from read_audit")
+                assert row["operation"] == "list_sources"
+        finally:
+            async with db.connection() as conn, transaction(conn):
+                await execute(
+                    conn, "update schema_migrations set checksum=:checksum where version=1", saved
+                )
+        assert not (await session.call_tool("list_sources", target)).isError
+        async with db.connection() as conn:
+            assert len(await rows(conn, "select id from read_audit")) == 2

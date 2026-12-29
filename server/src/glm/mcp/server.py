@@ -16,15 +16,17 @@ from mcp.shared.exceptions import McpError
 from mcp.shared.version import SUPPORTED_PROTOCOL_VERSIONS
 from pydantic import AnyUrl
 
+from glm.db.registry import MissingNotebookConfiguration
 from glm.db.sql import pagination
 from glm.dto import SourceFilters
 from glm.mcp import reads, render
-from glm.mcp.auth import explain
+from glm.mcp.auth import NotebookUnavailable, explain
 from glm.mcp.tools import (
     DEFINITIONS,
     Inspection,
     InvalidToolRequest,
     LocalSource,
+    ReadPassage,
     ReadSource,
     Tools,
 )
@@ -285,6 +287,11 @@ def create_server(
         size = tools.settings.mcp_page_size
         next_cursor = None
         for slug in (s for s in slugs if s >= start_slug):
+            try:
+                await tools.require_ready(slug)
+            except (NotebookUnavailable, MissingNotebookConfiguration, KeyError):
+                # A local session can outlive a notebook or its configuration.
+                continue
             tools.use(slug)
             async with tools.registry.connection(slug) as conn:
                 page = await sources.list_sources(
@@ -357,6 +364,7 @@ def create_server(
             if parsed.scheme != "glm" or slug not in tools.access or notebook and slug != notebook:
                 raise KeyError(slug)
             tools.access[slug].require("read")
+            await tools.require_ready(slug)
             async with audited("resources/read") as read:
                 tools.use(slug)
                 value = await resource_value(slug, parsed)
@@ -399,11 +407,7 @@ def create_server(
             else:
                 value["next_uri"] = None
         elif parts[0] == "passages":
-
-            async def no_progress(message: str) -> None:
-                pass
-
-            value = await tools.call("read_passage", slug, arguments, client_name, no_progress)
+            value = await tools.read_passage(slug, ReadPassage.model_validate(arguments))
         else:
             raise ValueError("Unknown resource URI")
         return value
@@ -456,6 +460,7 @@ def create_server(
             description, argument = prompts[name]
             slug, args = select(arguments or {})
             tools.access[slug].require("read")
+            await tools.require_ready(slug)
             async with audited("prompts/get") as read:
                 tools.use(slug)
                 if argument and not args.get(argument):

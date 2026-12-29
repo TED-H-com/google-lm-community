@@ -261,6 +261,18 @@ precede reading.
 皆回傳相同的 `not_found`。工具在 `structuredContent` 回報，資源與提示則在
 JSON-RPC 錯誤的 `error.data` 回報。驗證身分及權限的順序不變。
 
+## Local notebook readiness
+
+Local stdio sessions recheck the selected notebook before a direct tool call,
+resource read or prompt. A notebook waiting for migration returns
+`notebook_needs_migration` and receives no read audit for that request.
+Resource lists skip unavailable notebooks. After migration, retry in the
+same session.
+
+本機 stdio 連線每次直接呼叫工具、讀取資源或取得提示詞前，都會重新確認指定的
+筆記本是否就緒。待遷移的筆記本會回傳 `notebook_needs_migration`，這次要求不會
+新增讀取稽核紀錄。資源清單會略過未就緒的筆記本。遷移完成後可在同一條連線重試。
+
 ## Read audit
 
 After scope checks, MCP records one read per participating notebook in `read_audit`.
