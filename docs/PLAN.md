@@ -12,7 +12,7 @@ flowchart LR
   Backup --> Read["Offline search"]
 ```
 
-See [known limits](ROADMAP.md) and [contribution guidelines](../CONTRIBUTING.md). Pull request history starts with this repository.
+See [known limits](ROADMAP.md) and [contribution guidelines](../CONTRIBUTING.md). For the latest status beyond this snapshot, see [all pull requests](https://github.com/TED-H-com/google-lm-community/pulls?q=is%3Apr).
 
 <!-- pull-requests:start -->
 

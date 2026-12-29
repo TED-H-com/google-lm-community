@@ -880,6 +880,18 @@ async def test_r3_usage_recorded_only_for_grants_used(
                                     "third": "needs_migration",
                                 }
                                 assert await clear_and_used(mg_id) == {"test", "second", "third"}
+
+                # Both listings used all three grants. Only the ready notebooks
+                # participated in a read, so the second listing added one audit.
+                for slug, expected in (("test", 2), ("second", 1), ("third", 1)):
+                    async with db.registry.connection(slug) as conn:
+                        row = await one(
+                            conn,
+                            "select count(*) n from read_audit "
+                            "where token_id=:id and operation='list_notebooks'",
+                            {"id": mg_id},
+                        )
+                        assert present(row)["n"] == expected
     finally:
         mcp_auth._silent.clear()
         await app.state.token_usage.close()

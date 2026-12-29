@@ -418,9 +418,10 @@ class Tools:
         self.deadline = deadline
         self._record_use = record_use
 
-    def use(self, slug: str, access: Access | None = None) -> None:
+    def use(self, slug: str, access: Access | None = None, *, audit: bool = True) -> None:
         # Federated searches probe again and may reach a previously unavailable notebook.
-        reads.used(slug)
+        if audit:
+            reads.used(slug)
         if self._record_use is None:
             return
         acc = access or self.access.get(slug) or self.verified.get(slug)

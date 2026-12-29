@@ -221,6 +221,9 @@ def create_server(
             ]
             for item in listed:
                 tools.use(item["slug"])
+            # Listed unavailable grants count as used, but their databases take no read audit row.
+            for slug in unavailable:
+                tools.use(slug, audit=False)
             listed += [notice.as_dict() for notice in unavailable.values()]
             listed.sort(key=lambda item: item["slug"])
             if arguments:
