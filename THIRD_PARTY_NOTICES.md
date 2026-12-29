@@ -642,6 +642,7 @@ defined by the Mozilla Public License, v. 2.0.
 | `jsonschema` | `4.26.0` | MIT | Copyright (c) 2013 Julian Berman |
 | `jsonschema-specifications` | `2025.9.1` | MIT | Copyright (c) 2022 Julian Berman |
 | `lxml` | `6.1.3` | BSD-3-Clause | Copyright (c) 2004 Infrae. All rights reserved.; Copyright (C) 1998-2012 Daniel Veillard.  All Rights Reserved. |
+| `lxml-html-clean` | `0.4.9` | BSD-3-Clause | Copyright (c) 2004 Infrae. All rights reserved. |
 | `markdown-it-py` | `4.2.0` | MIT License | Copyright (c) 2020 ExecutableBookProject; Copyright (c) 2014 Vitaly Puzrin, Alex Kocharin. |
 | `markdownify` | `1.2.3` | MIT License | Copyright (c) Matthew Tretter <m@tthewwithanm.com> |
 | `mcp` | `1.30.0` | MIT | Copyright (c) 2024 Anthropic, PBC |
@@ -657,7 +658,7 @@ defined by the Mozilla Public License, v. 2.0.
 | `pydantic-settings` | `2.16.2` | MIT | Copyright (c) 2022 Samuel Colvin and other contributors |
 | `pygments` | `2.21.0` | BSD-2-Clause | Copyright (c) 2006-2022 by the respective authors (see AUTHORS file). |
 | `pyjwt` | `2.15.1` | MIT | Copyright (c) 2015-2022 José Padilla |
-| `pypdf` | `6.21.4` | BSD-3-Clause | Copyright (c) 2006-2008, Mathieu Fenniak; Some contributions copyright (c) 2007, Ashish Kulkarni <kulkarni.ashish@gmail.com> |
+| `pypdf` | `7.4.2` | BSD-3-Clause | Copyright (c) 2006-2008, Mathieu Fenniak; Some contributions copyright (c) 2007, Ashish Kulkarni <kulkarni.ashish@gmail.com> |
 | `pypdfium2` | `5.15.2` | BSD-3-Clause, Apache-2.0, dependency licenses | Copyright (c) pypdfium2-team |
 | `python-docx` | `1.2.0` | MIT | Copyright (c) 2013 Steve Canny, https://github.com/scanny |
 | `python-dotenv` | `1.2.4` | BSD-3-Clause | Copyright (c) 2014, Saurabh Kumar (python-dotenv), 2013, Ted Tieken (django-dotenv-rw), 2013, Jacob Kaplan-Moss (django-dotenv) |
@@ -872,7 +873,7 @@ When `pnpm --dir web build` runs, `web/scripts/package-notices.mjs` bundles this
 | `clsx` | `2.1.1` | MIT | Luke Edwards |
 | `codemirror` | `6.0.2` | MIT | Marijn Haverbeke |
 | `comma-separated-tokens` | `2.0.3` | MIT | Titus Wormer |
-| `commander` | `8.3.0, 15.1.0` | MIT | TJ Holowaychuk |
+| `commander` | `15.1.0` | MIT | TJ Holowaychuk |
 | `constant-case` | `3.0.4` | MIT | Blake Embrey |
 | `cookie-es` | `3.1.1` | MIT | cookie-es contributors |
 | `crelt` | `1.0.7` | MIT | Marijn Haverbeke |
@@ -882,7 +883,7 @@ When `pnpm --dir web build` runs, `web/scripts/package-notices.mjs` bundles this
 | `dequal` | `2.0.3` | MIT | Luke Edwards |
 | `detect-node-es` | `1.1.0` | MIT | Ilya Kantor |
 | `devlop` | `1.1.0` | MIT | Titus Wormer |
-| `dompurify` | `3.4.17` | (MPL-2.0 OR Apache-2.0) | Dr.-Ing. Mario Heiderich, Cure53 |
+| `dompurify` | `3.5.2` | (MPL-2.0 OR Apache-2.0) | Dr.-Ing. Mario Heiderich, Cure53 |
 | `dot-case` | `3.0.4` | MIT | Blake Embrey |
 | `entities` | `7.0.1, 9.0.0` | BSD-2-Clause | Felix Boehm |
 | `escape-string-regexp` | `5.0.0` | MIT | Sindre Sorhus |
@@ -908,7 +909,7 @@ When `pnpm --dir web build` runs, `web/scripts/package-notices.mjs` bundles this
 | `is-hexadecimal` | `2.0.1` | MIT | Titus Wormer |
 | `is-plain-obj` | `4.1.0` | MIT | Sindre Sorhus |
 | `isbot` | `5.2.3` | Unlicense | isbot contributors |
-| `katex` | `0.16.47, 0.19.1` | MIT | katex contributors |
+| `katex` | `0.19.1` | MIT | katex contributors |
 | `lodash-es` | `4.18.1` | MIT | John-David Dalton |
 | `longest-streak` | `3.1.0` | MIT | Titus Wormer |
 | `lower-case` | `2.0.2` | MIT | Blake Embrey |
@@ -2697,6 +2698,40 @@ NECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 Except as contained in this notice, the name of the authors shall not
 be used in advertising or otherwise to promote the sale, use or other deal-
 ings in this Software without prior written authorization from him.
+```
+
+### lxml-html-clean 0.4.9 (BSD-3-Clause)
+
+```text
+Copyright (c) 2004 Infrae. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+  1. Redistributions of source code must retain the above copyright
+     notice, this list of conditions and the following disclaimer.
+
+  2. Redistributions in binary form must reproduce the above copyright
+     notice, this list of conditions and the following disclaimer in
+     the documentation and/or other materials provided with the
+     distribution.
+
+  3. Neither the name of Infrae nor the names of its contributors may
+     be used to endorse or promote products derived from this software
+     without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL INFRAE OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
 ### markdown-it-py 4.2.0 (MIT License)
@@ -7037,7 +7072,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### pypdf 6.21.4 (BSD-3-Clause)
+### pypdf 7.4.2 (BSD-3-Clause)
 
 ```text
 Copyright (c) 2006-2008, Mathieu Fenniak

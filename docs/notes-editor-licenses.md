@@ -94,7 +94,7 @@ The production build includes dependency license texts in `THIRD_PARTY_NOTICES.t
 | clsx | 2.1.1 | MIT |
 | codemirror | 6.0.2 | MIT |
 | crelt | 1.0.7 | MIT |
-| dompurify | 3.4.17 | (MPL-2.0 OR Apache-2.0) |
+| dompurify | 3.5.2 | (MPL-2.0 OR Apache-2.0) |
 | lodash-es | 4.18.1 | MIT |
 | mdast-util-definitions | 6.0.0 | MIT |
 | orderedmap | 2.1.1 | MIT |

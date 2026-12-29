@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import * as Tooltip from "@radix-ui/react-tooltip";
@@ -8,7 +8,12 @@ import { citationWindow, highlightRange } from "../src/features/sources/ranges";
 import { sourceAPI } from "../src/features/sources/api";
 import { SourceText } from "../src/features/sources/SourceText";
 import { Viewer } from "../src/features/sources/Viewer";
+
 describe("bounded source ranges", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it("uses Unicode code points for emoji and characters outside the BMP", () => {
     const text = "前🌿𠮷引文後";
     const selected = { ...citation, char_start: 1, char_end: 4 };
@@ -245,7 +250,6 @@ describe("bounded source ranges", () => {
         screen.getByRole("button", { name: "Next passage" }),
       ).toBeDisabled(),
     );
-    vi.restoreAllMocks();
   });
 
   it("walks a multi-window document forward and back from a citation near the end and from 0 without overlap, showing section, page, and part labels", async () => {
@@ -486,7 +490,6 @@ describe("bounded source ranges", () => {
     fireEvent.click(nextBtn());
     await waitFor(() => expect(footerLabel()).toBe("Page 2 · Part 2 of 2"));
     unmountPdf();
-    vi.restoreAllMocks();
   });
 
   it("styles Markdown only when the source is Markdown and fence state is known, requires a delimiter row for tables, and keeps mid-cell highlights inline", async () => {
