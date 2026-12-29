@@ -1,7 +1,9 @@
 """Stable reads preserve their source identity and evidence provenance."""
 
+import hashlib
+
 import pytest
-from test_mcp import content, http_session, text_of
+from test_mcp import TEXT, content, http_session, text_of
 from test_mcp import external as external
 
 from glm.db.sql import transaction
@@ -27,7 +29,18 @@ async def test_passage_read_preserves_source_metadata(external, by_id):
                 "read_passage", {"chunk_id": passage["chunk_id"]} if by_id else handle
             )
             value = content(result)
+            page = content(
+                await session.call_tool("read_source", {"source_id": passage["source_id"]})
+            )
+            digest = hashlib.sha256(page["text"].encode()).hexdigest()
+            assert (
+                page["content_sha256"]
+                == value["content_sha256"]
+                == passage["content_sha256"]
+                == digest
+            )
             returned = value["passages"][0]
+            assert returned["content_sha256"] == digest
             assert returned["provenance"] == passage["provenance"]
             assert returned["source_title"] == passage["source_title"]
             assert passage["source_title"] in text_of(result)
@@ -98,6 +111,17 @@ async def test_stable_passage_survives_superseding_version(external):
         result = await session.call_tool("read_passage", handle)
         value = content(result)
         assert value["text"] == "😀𠮷" and value["passages"] == []
+        old = content(
+            await session.call_tool(
+                "read_source", {"source_id": source_id, "version": 1, "limit": 1}
+            )
+        )
+        assert (
+            old["content_sha256"]
+            == value["content_sha256"]
+            == hashlib.sha256(TEXT.encode()).hexdigest()
+        )
+        assert current["content_sha256"] != old["content_sha256"]
         assert value["provenance"] == "original"
         assert " ".join(f"{key}={val}" for key, val in handle.items()) in text_of(result)
         assert "Passages containing it:" not in text_of(result)

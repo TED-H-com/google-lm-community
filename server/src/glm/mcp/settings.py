@@ -8,6 +8,7 @@ class MCPSettings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="GLM_")
 
     public_url: str | None = None
+    read_audit_days: int = Field(default=30, ge=1, le=365)
     # Explicit local import root; absent means file_path is disabled even on stdio.
     mcp_file_root: Path | None = None
     mcp_page_size: int = Field(default=50, ge=1, le=200)

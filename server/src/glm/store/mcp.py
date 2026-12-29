@@ -6,9 +6,45 @@ from typing import Any
 import oracledb
 
 from glm.answer.types import Message
+from glm.api.errors import APIError
 from glm.db.sql import Connection, execute, executemany, one, rows
 from glm.dto import new_id
 from glm.store import chat
+
+
+async def published_source(conn: Connection, doc_key: str, producer: str | None) -> str:
+    matches = await rows(
+        conn,
+        """select s.id from publish_documents d
+           join publish_producers p on p.id=d.producer_id
+           join sources s on s.id=d.source_id and s.publisher_document_id=d.id
+           where d.doc_key=:doc_key and (:producer is null or p.name=:producer)
+             and s.deleted_at is null fetch first 2 rows only""",
+        {"doc_key": doc_key, "producer": producer},
+    )
+    if not matches:
+        raise KeyError(doc_key)
+    if len(matches) > 1:
+        raise APIError(
+            400,
+            "ambiguous_doc_key",
+            "doc_key matches documents of more than one producer; pass producer",
+        )
+    return matches[0]["id"]
+
+
+async def version_history(
+    conn: Connection, source_id: str, current: int, limit: int
+) -> list[dict[str, Any]]:
+    """Pin the upper bound to the version from the metadata read."""
+    return await rows(
+        conn,
+        """select v.version,v.created_at,v.content_sha256,v.char_count chars
+           from source_versions v join sources s on s.id=v.source_id
+           where s.id=:id and s.deleted_at is null and v.version<=:ver
+           order by v.version desc fetch first :n rows only""",
+        {"id": source_id, "ver": current, "n": limit},
+    )
 
 
 async def info(conn: Connection) -> dict[str, Any]:
@@ -122,7 +158,7 @@ begin
   if ua is null then return null; end if;
   return substr(c, ua, pos - ua);
 end;
-select v.version, v.char_count, s.id source_id, s.title, s.kind, s.provenance,
+select v.version, v.char_count, v.content_sha256, s.id source_id, s.title, s.kind, s.provenance,
   case when s.provenance='derived' and s.approved_version=s.current_version
     and s.approved_version=v.version then 1 else 0 end as approved,
   case when :b > :a then code_point_page(v.text_content, :a, :b) end text
@@ -143,6 +179,23 @@ async def read_text(
         raise KeyError(source_id)
     row["text"] = row["text"] or ""
     return row
+
+
+async def passages_by_id(conn: Connection, chunk_id: str, neighbors: int) -> list[dict[str, Any]]:
+    """Resolve the handle, visible source, version hash and neighbors in one snapshot."""
+    return await rows(
+        conn,
+        """select c.*,s.title source_title,s.kind source_kind,s.provenance,v.content_sha256,
+          case when s.provenance='derived' and s.approved_version=s.current_version
+            and s.approved_version=c.version then 1 else 0 end as approved
+        from chunks target join chunks c
+          on c.source_id=target.source_id and c.version=target.version
+        join sources s on s.id=c.source_id
+        join source_versions v on v.source_id=c.source_id and v.version=c.version
+        where target.id=:id and s.deleted_at is null
+          and c.ordinal between target.ordinal-:n and target.ordinal+:n order by c.ordinal""",
+        {"id": chunk_id, "n": neighbors},
+    )
 
 
 async def passages_in_range(

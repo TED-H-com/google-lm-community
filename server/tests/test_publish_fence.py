@@ -8,7 +8,7 @@ import oracledb
 from archive_support import FAST, target  # noqa: F401
 from conftest import Sandbox, present
 from test_api_exposure import OWNER, client_for
-from test_publish import BASE, body, credential, finish
+from test_publish import BASE, body, credential, evidence_fields, finish
 
 from glm.archive.export import export_file
 from glm.archive.restore import restore_file
@@ -39,10 +39,11 @@ def acknowledgement(payload: dict, version: int) -> dict:
     return payload
 
 
-def retracted_status(payload: dict, receipt: str, version: int = 1) -> None:
+def retracted_status(payload: dict, receipt: str, *, document: bool = True) -> None:
     assert payload == {
         "receipt": receipt,
-        "version": version,
+        "version": 1,
+        **({"approved": False} if document else {}),
         "state": "retracted",
         "failure": None,
     }
@@ -70,7 +71,7 @@ async def test_t2_fence_is_a_retraction_without_bytes(db: Sandbox):
         by_receipt = await client.get(BASE + "/receipts/" + fence["receipt"], headers=headers)
         assert status.status_code == by_receipt.status_code == 200
         retracted_status(status.json(), fence["receipt"])
-        assert by_receipt.json() == status.json()
+        retracted_status(by_receipt.json(), fence["receipt"], document=False)
         live = await client.put(BASE + "/documents/live", headers=headers, json=body())
         assert live.status_code == 202, live.text
         ordinary = await client.delete(BASE + "/documents/live?expected_version=1", headers=headers)
@@ -152,9 +153,11 @@ async def test_t3_fenced_key_is_an_ordinary_retracted_document(db: Sandbox):
             "version": 2,
             "state": "ready",
             "failure": None,
+            "approved": False,
+            **evidence_fields(),
         }
         by_receipt = await client.get(BASE + "/receipts/" + fence["receipt"], headers=headers)
-        retracted_status(by_receipt.json(), fence["receipt"])
+        retracted_status(by_receipt.json(), fence["receipt"], document=False)
     async with db.connection() as conn:
         retracts = await rows(
             conn,
@@ -419,6 +422,7 @@ async def test_a_fence_stays_inside_its_producer(db: Sandbox):
             "version": 1,
             "state": "queued",
             "failure": None,
+            "approved": False,
         }
         hidden = await client.get(BASE + "/receipts/" + fence["receipt"], headers=other)
         absent = await client.get(BASE + "/receipts/01K00000000000000000000000", headers=other)
@@ -483,7 +487,7 @@ async def test_archive_keeps_a_fenced_key(db: Sandbox, target: Sandbox, tmp_path
             headers=restored_headers,
         )
     assert status.content == original.content
-    assert receipt.json() == original.json()
+    retracted_status(receipt.json(), fence["receipt"], document=False)
     async with target.connection() as conn:
         doc = present(
             await one(
@@ -529,7 +533,7 @@ async def test_readers_of_a_document_without_a_source(db: Sandbox):
         status = await client.get(BASE + "/documents/fence", headers=fresh)
         by_receipt = await client.get(BASE + "/receipts/" + fence["receipt"], headers=fresh)
         retracted_status(status.json(), fence["receipt"])
-        assert by_receipt.json() == status.json()
+        retracted_status(by_receipt.json(), fence["receipt"], document=False)
     doc = present(await document_row(db, "fence"))
     assert doc["source_id"] is None and int(doc["revision"]) == 1
     async with db.connection() as conn:

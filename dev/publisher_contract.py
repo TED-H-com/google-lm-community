@@ -160,7 +160,26 @@ async def run(scratch: Path, checkout: Path) -> int:
             os.write(fd, (token + "\n").encode())
         finally:
             os.close(fd)
-        print("3. CLI created producer/token; secret stored with 0600/0700 permissions", flush=True)
+        attest = await asyncio.create_subprocess_exec(
+            "timeout",
+            "60",
+            *CLI,
+            "producer",
+            "attest",
+            NOTEBOOK,
+            "curator",
+            "--allow",
+            stdin=asyncio.subprocess.DEVNULL,
+            stdout=asyncio.subprocess.DEVNULL,
+            stderr=asyncio.subprocess.DEVNULL,
+            start_new_session=True,
+        )
+        processes.append(attest)
+        if await attest.wait():
+            raise RuntimeError("Repo CLI producer attestation grant failed")
+        print(
+            "3. CLI created producer with attestation and stored credential privately", flush=True
+        )
         port = reserve_port()
         base = f"http://127.0.0.1:{port}"
         servers = []

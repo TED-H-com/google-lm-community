@@ -9,7 +9,7 @@
 3. **符合 Always Free 26ai 資源限制。** 執行期無須 `SYSDBA` 權限，使用 `python-oracledb` thin 模式與 asyncio 按需開啟連線。API 和背景工作程序每本筆記本預設最多四條連線，其他程序預設兩條。跨程序的資料庫上限為 30，模型呼叫或長時間工作期間不保留交易。
 4. **證據來源追溯。** 來源資料列帶有 `provenance IN ('original', 'derived')`。原始來源經機器轉換的結果（PDF／Office 文字擷取、ASR 語音轉錄、字幕、視覺 OCR）仍維持 `'original'`，並在 `metadata.extraction` 記錄轉換方式。由模型產生的輸出（儲存的回答、摘要、消化報告、Studio 成品）則標記為 `'derived'`，絕不計為獨立證據：證據判斷（`Message.evidence`）僅計算 `'original'` 引用，絕不將 `'derived'` 內容計入證據等級。當衍生來源的目前版本經筆記本擁有者核可（`POST /sources/{id}/approve`）或由具備核可能力的發佈者隨版本聲明核可（`publish_producers.can_attest = 1`、`approved: true`）時，即成為已核可筆記（`sources.approved_version = sources.current_version`）。單一筆記本搜尋（`POST /api/v1/notebooks/{slug}/search`）預設為 `include_derived=true`，因此會回傳衍生來源的命中結果並標記其 `provenance`（呼叫端傳入 `include_derived=false` 時只回傳原始段落，已核可筆記僅在 `include_curated=true` 時才納入）；代理程式與跨筆記本搜尋（`POST /api/v1/search`、MCP `search` 與 `search_notebooks`）預設納入已核可筆記（`include_derived=false, include_curated=true`），且已完成的回答除了 `evidence` 外，亦回報三分類的 `support`（`original`、`curated`、`derived`）。每筆引用皆可解析回以 Unicode 碼點計算的 `(source_id, version, char_start, char_end)`。
 
-## 資料表結構（`server/migrations/001_core.sql`–`100_restore_id.sql`）
+## 資料表結構（`server/migrations/001_core.sql`–`102_read_audit_ctx.sql`）
 
 ### 核心資料表（`001_core.sql`）
 
@@ -24,7 +24,7 @@
 - `jobs` 與 `schedules` — 由資料庫支撐的工作佇列與 cron 排程器。
 - `access_tokens` 與 `audit_log` — 經 SHA-256 雜湊的 Bearer 權杖與僅限附加的稽核軌跡。
 
-### 功能遷移（`010`–`100`）
+### 功能遷移（`010`–`102`）
 
 - **擷取、保存期限、OCR 與筆記核可（`010`–`017`、`glm.ingest`）** — `source_ingest_requests`（請求防護、原始位元組保留，以及透過 `017_ingest_reprocess.sql` 的 `reprocess_by` 記錄延後的重建請求）、用於網址原始檔被取代後滾動保留的 `raw_content_sha256` 與 `raw_released_at`、每日 `ingest.maintain` 排程、逐頁視覺 OCR 檢查點資料表 `source_ocr_pages`、發佈者命名空間／文件／收據（`015_publish.sql`），以及衍生來源核可機制（`016_curation.sql`：`publish_producers.can_attest`、`sources.{approved_version,approved_at,approved_by,approved_via}`，以及在 `current_version` 推進時自動清除過期核可的 `sources_approval_current` 觸發器）。
 - **回答與檢索（`020`、`glm.retrieve`、`glm.answer`）** — 結合資料庫內 `VECTOR_DISTANCE` 與 Oracle Text `CONTAINS` 的混合式 RRF 檢索、查詢擴展、SSE 串流回答，以及引文與字元位移的引用驗證。[雙語檢索規劃 Preview（試演）](EVALUATION.md#preview-bilingual-retrieval-planning)和首輪只翻譯的選項預設都關閉。
@@ -40,6 +40,7 @@
 - **筆記編輯器（`070`、`glm.notes`）** — `note_attachments`（`BLOB`）、具冪等性的筆記建立鍵索引（`notes_create_key_idx`）、引用參照追蹤，以及 Milkdown（`@milkdown/crepe`、`@milkdown/kit`）搭配 CodeMirror 6 的編輯器整合。
 - **筆記本封存（`090`–`092`、`100`、`glm.archive`）** — `archive_clock`（`ORA_ROWSCN` 閃回快照時鐘）、`archive_restore`（防崩潰的還原狀態標記）與 `archive_fence`（還原期間在所有程序關閉寫入的防護柵欄）。
 - **維運與索引（`093`–`095`）** — `ops_worker` 心跳資料表、外鍵支援索引與[工作紀錄清理](JOB_RETENTION.md)所用的 `jobs_retention_idx`。遷移 095 只建立索引，每小時清理一次的排程須由管理者逐本啟用。
+- **[讀取稽核](api/mcp.md#read-audit)（`101`–`102`）** — `read_audit` 記錄 MCP 與選用的[專案脈絡](api/ctx.md)介面所使用的身分、操作、結果和傳回的來源 ID。查詢與段落原文不會寫入。
 - **共享代理憑證與跨筆記本搜尋（`glm.auth`、`glm.retrieve.federated`）** — 一次核發的密鑰（`standard` 為 64 字元的 URL-safe 權杖，或 `publisher` 為 `glmi_` 接上 64 字元權杖）可在單次呼叫中，於最多 64 本筆記本各自寫入一列獨立的 `access_tokens`，使用相同的 ULID `id` 與 SHA-256 `token_hash`（`POST /api/v1/agent-tokens`、`PUT /api/v1/agent-tokens/{id}/grants/{nb}`、`glm agent-token`）。不使用 schema 遷移、中央身分庫，也不做跨資料庫參照：憑證類別由該筆記本自己的資料列推得（`scopes == ["ingest"]` 且帶有 producer 者為 `publisher`，其餘為 `standard`），而 `scopes`、到期時間、撤銷、producer 命名空間與稽核列都嚴格留在各筆記本資料庫內（只有該筆記本的授權狀態實際改變時，才寫入 `token.grant` 與 `token.revoke` 稽核紀錄）。標準權杖要同時查核多本筆記本時，在該資料庫連線階段的准入查詢之後，每本最多做一次權杖 `SELECT`，最多同時四本，每本預設 3 秒、整次 30 秒。30 秒結束時還沒查核的筆記本視為未驗證。不快取憑證，因此撤銷在下一筆請求就生效；每個請求有一份有上限的使用對照，只對該請求實際用到的授權更新 `last_used_at`。跨筆記本搜尋（`POST /api/v1/search` 與全域 MCP 的 `search_notebooks`）讓 Bearer 驗證與各筆記本檢索共用同一個 30 秒的整份請求期限（最多同時四本、每本 10 秒；逾時、斷線或取消時，會取消尚未完成的工作並等候一段緩衝時間，時間內沒有停下的工作可能繼續執行），將要求的 `notebooks` 篩選與已驗證的 `read` 授權取交集，再以等順位倒數排名融合合併結果（`1 / (60 + local_rank)`，標明為跨筆記本未經校準；融合分數相同時先依 `-hit.score`、再依 `notebook` slug 決定先後），引用為 Unicode 碼點範圍的 `glm://{notebook}/passages/{source_id}/{version}/{start}-{end}`。
 
 ## 資料庫生命週期（`glm.db`）

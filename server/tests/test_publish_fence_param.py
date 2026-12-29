@@ -4,7 +4,7 @@ import hashlib
 
 from conftest import Sandbox, present
 from test_api_exposure import OWNER, client_for
-from test_publish import BASE, TEXT, body, credential, finish, receipt_row
+from test_publish import BASE, TEXT, body, credential, evidence_fields, finish, receipt_row
 from test_publish_fence import acknowledgement, conflict
 
 from glm.db.sql import one
@@ -36,7 +36,7 @@ async def test_f2_put_of_unchanged_content_is_the_next_revision(db: Sandbox):
                 await client.put(BASE + "/documents/article", headers=headers, json=body(1))
             ).content
         )
-        assert replay.json() == first
+        assert replay.json() == {**first, **evidence_fields()}
         accepted = await client.put(
             BASE + "/documents/article",
             headers=headers,
@@ -68,6 +68,8 @@ async def test_f2_put_of_unchanged_content_is_the_next_revision(db: Sandbox):
             "version": 2,
             "state": "ready",
             "failure": None,
+            "approved": False,
+            **evidence_fields(),
         }
         async with db.connection() as conn:
             done = present(
@@ -99,7 +101,7 @@ async def test_f2_put_of_unchanged_content_is_the_next_revision(db: Sandbox):
             json=body(1),
             params={"fence": "true"},
         )
-        assert again.status_code == 202 and again.content == accepted.content
+        assert again.status_code == 202 and again.json() == {**second, **evidence_fields()}
 
 
 async def test_f2_delete_of_a_retraction_writes_the_next_one(db: Sandbox):

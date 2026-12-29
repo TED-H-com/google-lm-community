@@ -225,3 +225,13 @@ describe("notes welcome", () => {
     },
   );
 });
+
+it.each(["en", "zh-Hant"] as const)(
+  "names the notes region inside the shell's main landmark (%s)",
+  async (language) => {
+    mount(language, [], "reader");
+    expect(screen.queryByRole("main")).not.toBeInTheDocument();
+    const name = language === "en" ? "Notes" : "筆記";
+    expect(await screen.findByRole("region", { name })).toBeVisible();
+  },
+);

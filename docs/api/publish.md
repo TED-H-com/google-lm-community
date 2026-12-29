@@ -184,10 +184,32 @@ Authorization: Bearer glmi_<secret>
 
 HTTP/1.1 200 OK
 
-{"receipt":"01K00000000000000000000001","version":1,"state":"ready","failure":null}
+{"receipt":"01K00000000000000000000001","version":1,"state":"ready","failure":null,
+ "content_sha256":"9ee16d2866b06112bae5b5b745817889822aea7561689d40819fe856ca2b4d8e","chars":29}
 ```
 
-`GET P/documents/article-42` returns the current revision's status in the same shape.
+`GET P/documents/article-42` returns the current revision's status with one additional
+boolean, `approved`. Both this endpoint and the document list report `true` only
+when the owner or an attesting producer approved the source's current evidence
+version. A newer unapproved version, a retraction or a missing source gives
+`false`. Receipts omit this field.
+
+文件狀態與文件清單都會回傳布林欄位 `approved`。只有擁有者或具核准權限的發布者
+已核准來源的目前證據版本時，值才是 `true`。新版本尚未核准、文件已撤回或沒有來源時，
+值為 `false`。回執不含此欄位。
+
+When the receipt has an evidence version, document and receipt status, list entries
+and successful PUT replays include two more fields. `content_sha256` is the lowercase
+SHA-256 digest of the full extracted text encoded as UTF-8. `chars` counts Unicode
+code points. Both refer to the evidence applied by that receipt, including when a
+later revision reused the same evidence or the owner changed the source. The
+publisher `version` remains the accepted revision. No pair is returned before
+ingestion, for failed or retraction receipts, or after that evidence is purged.
+
+回執已有對應的證據版本時，文件狀態、回執狀態、清單項目及重送 PUT 的成功回應
+都會附上該版完整擷取文字的 UTF-8 雜湊 `content_sha256` 與碼點數 `chars`。
+`version` 仍是發布修訂號。尚未產生證據版本或該版已清除時，兩欄皆省略。
+
 States are `queued`, `processing`, `ready`, `failed`, `cancelled`, `retracted`, `blocked`.
 A missing receipt/key and one belonging to another producer return the same generic 404.
 
@@ -224,8 +246,8 @@ server uses the parsed Boolean: `false`, `0`, `no`, and `off` are false. Without
 or with it false, the answers below are unchanged.
 
 - If expected_version is exactly one behind the current revision and its fingerprint matches
-  that revision's accepted PUT, return that revision's original 202 body, even while pending
-  or after failure. Null is one behind revision 1. This recovers a lost response. `fence=true`
+  that revision's accepted PUT, return that revision's 202 acknowledgement, even while pending
+  or after failure. A replay includes the evidence fields once available. Null is one behind revision 1. This recovers a lost response. `fence=true`
   does not remove this replay.
 - If expected_version matches the current **ready** revision and the fingerprint matches,
   return its original receipt, with no new revision or job. `fence=true` removes this replay
@@ -252,15 +274,16 @@ HTTP/1.1 200 OK
 Cache-Control: no-store
 Content-Type: application/json
 
-{"items":[{"doc_key":"article-42","receipt":"01K00000000000000000000001","version":1,"state":"ready","failure":null}],"next_cursor":null}
+{"items":[{"doc_key":"article-42","approved":false,"receipt":"01K00000000000000000000001","version":1,"state":"ready","failure":null,
+ "content_sha256":"9ee16d2866b06112bae5b5b745817889822aea7561689d40819fe856ca2b4d8e","chars":29}],"next_cursor":null}
 ```
 
 `GET P/documents` returns `{"items": [...], "next_cursor": <string or null>}` with every document of
 the calling producer in the notebook across all states (`queued`, `processing`, `ready`, `failed`,
 `cancelled`, `retracted`, `blocked`), retracted and fenced documents included, and never returns
 another producer's documents. Each item has the exact fields and values that
-`GET P/documents/{doc_key}` answers for that key (`receipt`, `version`, `state`, `failure`, and
-optional `"owner_changed": true`), plus `doc_key`. Items are ordered by `doc_key` in binary (Unicode
+`GET P/documents/{doc_key}` answers for that key (`receipt`, `version`, `state`, `failure`, `approved`, and
+optional `content_sha256` with `chars` and `"owner_changed": true`), plus `doc_key`. Items are ordered by `doc_key` in binary (Unicode
 code-point) order and paged with keyset paging (`doc_key > cursor`, never `OFFSET`). `limit` defaults
 to `100` (1 to 500); pass the opaque `next_cursor` of an earlier answer as `cursor` until
 `next_cursor` is `null` on the last page. After `restore_id` on `GET P/producer` changes, a producer
@@ -455,8 +478,11 @@ Use exclusive `ingest` credentials for publishers.
   1 to 9 999 999 999. DELETE takes `expected_version` as a required query parameter and no body.
   `0` fences a key that has no document. `1` to `9 999 999 999` name a revision. A DELETE of a
   key that has no document with one of those revisions is 404 `not_found`.
-- PUT/DELETE success keys are exactly `receipt`, `version`, `accepted`. GET status keys are
-  exactly `receipt`, `version`, `state`, `failure`; failure is null or exactly `{"code": "..."}`.
+- PUT/DELETE success includes `receipt`, `version`, `accepted`. GET status includes
+  `receipt`, `version`, `state`, `failure` and optionally `owner_changed: true`.
+  Document status also includes `approved` on every item. Receipts omit it.
+  Failure is null or exactly `{"code": "..."}`. Accept the pair `content_sha256`
+  and `chars` on status and replayed acknowledgements when evidence exists.
   GET `/producer` keys are exactly `name`, `can_attest`, `restore_id` (a 26-character ULID or
   `null`); when `restore_id` changes, the producer re-reads the state of its documents before it
   writes.
@@ -496,7 +522,9 @@ The script creates a throwaway `GLMT_` notebook, applies migrations, selects the
 fake embedder, and starts the repo CLI API and worker on loopback. `GLM_PORT`, if set, reserves
 the search range `GLM_PORT` through `GLM_PORT+9`; otherwise it chooses a free ephemeral port.
 It mints the producer credential through the repo CLI and stores it in a 0600 file inside a
-0700 directory, without printing it. Configuration and HOME are isolated in private disk scratch.
+0700 directory, without printing it. It then runs the owner CLI command
+`glm producer attest contract curator --allow` in the disposable notebook so clients
+can exercise approved derived notes. Configuration and HOME are isolated in private disk scratch.
 
 It runs the client's `make contract` with `BRAIN_TEST_GLM_URL`, `BRAIN_TEST_GLM_NOTEBOOK`,
 `BRAIN_TEST_GLM_TOKEN_FILE`, the directory of `go` (from PATH, else `~/.local/go/bin`) prepended

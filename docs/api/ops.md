@@ -27,7 +27,7 @@ This example shows a `200 OK` response with illustrative build metadata.
 ```json
 {
   "version": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "commit": "ef37b90bd43be4c54bf1f0637209da919a5dafbd",
     "built_at": "2026-11-10T14:00:00+00:00",
     "web_built_at": "2026-11-10T14:00:00+00:00",
@@ -65,7 +65,7 @@ Both `/health` and `/api/v1/health` return `{"status": "ok"}` and nothing else. 
 exposed only to the owner under `version` in `GET /api/v1/system/doctor` (and locally via
 `glm version`):
 
-- `version`: installed Python package version (`1.1.0`).
+- `version`: installed Python package version (`1.2.0`).
 - `commit`: git commit SHA stamped at build time (or resolved from `.git` in a development checkout).
 - `built_at`: UTC ISO-8601 timestamp when `deploy/build.sh` stamped the release (`null` in an unstamped checkout).
 - `web_built_at`: UTC ISO-8601 timestamp from `build-info.json` outside `web_dist` (`null` if web assets are not built).

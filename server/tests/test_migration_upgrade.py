@@ -58,7 +58,37 @@ LEGACY = {
     "093_operations.sql",
     "094_foreign_key_indexes.sql",
 }
-PENDING = [15, 16, 17, 22, 31, 48, 53, 92, 95, 100]
+PENDING = [15, 16, 17, 22, 31, 48, 53, 92, 95, 100, 101, 102]
+
+
+@pytest.mark.parametrize("upgrade", [False, True], ids=["fresh", "from-101"])
+async def test_read_audit_surface(raw_db: Sandbox, upgrade: bool) -> None:
+    async with raw_db.connection() as conn:
+        if upgrade:
+            assert (await migrations.migrate(conn, versions=set(range(102))))[-1] == 101
+        applied = await migrations.migrate(conn)
+        assert 102 in applied
+        if upgrade:
+            assert applied == [102]
+        # Replay the DDL itself to simulate a crash before journalling the step.
+        migration = next(m for m in migrations.discover() if m.version == 102)
+        for sql in migration.statements:
+            await execute(conn, sql)
+        assert await one(
+            conn,
+            """select nullable from user_tab_columns
+            where table_name='READ_AUDIT' and column_name='SURFACE'""",
+        ) == {"nullable": "N"}
+        for surface in ("mcp_named", "mcp_global", "mcp_stdio", "ctx"):
+            await execute(
+                conn,
+                """insert into read_audit
+                (id, principal, surface, operation, source_ids, source_count, outcome)
+                values (:id, 'owner', :surface, 'test', json('[]'), 0, 'ok')""",
+                {"id": new_id(), "surface": surface},
+            )
+        with pytest.raises(oracledb.IntegrityError, match="READ_AUDIT_SURFACE_CK"):
+            await execute(conn, "update read_audit set surface='bad'")
 
 
 async def _cli(db: Sandbox, pending: list[int]) -> None:

@@ -1910,6 +1910,82 @@
     ],
     "title": "CreatedToken"
   },
+  "CurrentStatus": {
+    "properties": {
+      "content_sha256": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Content Sha256"
+      },
+      "chars": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Chars"
+      },
+      "receipt": {
+        "type": "string",
+        "title": "Receipt"
+      },
+      "version": {
+        "type": "integer",
+        "title": "Version"
+      },
+      "state": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "processing",
+          "ready",
+          "failed",
+          "cancelled",
+          "retracted",
+          "blocked"
+        ],
+        "title": "State"
+      },
+      "failure": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Failure"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "owner_changed": {
+        "type": "boolean",
+        "const": true,
+        "title": "Owner Changed"
+      },
+      "approved": {
+        "type": "boolean",
+        "title": "Approved"
+      }
+    },
+    "type": "object",
+    "required": [
+      "receipt",
+      "version",
+      "state",
+      "approved"
+    ],
+    "title": "CurrentStatus"
+  },
   "DatabaseInfo": {
     "properties": {
       "federation": {
@@ -2066,6 +2142,30 @@
   },
   "DocumentStatus": {
     "properties": {
+      "content_sha256": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Content Sha256"
+      },
+      "chars": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Chars"
+      },
       "receipt": {
         "type": "string",
         "title": "Receipt"
@@ -2102,6 +2202,10 @@
         "const": true,
         "title": "Owner Changed"
       },
+      "approved": {
+        "type": "boolean",
+        "title": "Approved"
+      },
       "doc_key": {
         "type": "string",
         "title": "Doc Key"
@@ -2112,6 +2216,7 @@
       "receipt",
       "version",
       "state",
+      "approved",
       "doc_key"
     ],
     "title": "DocumentStatus"
@@ -4948,6 +5053,30 @@
   },
   "Receipt": {
     "properties": {
+      "content_sha256": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Content Sha256"
+      },
+      "chars": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Chars"
+      },
       "receipt": {
         "type": "string",
         "title": "Receipt"
@@ -6153,6 +6282,30 @@
   },
   "Status": {
     "properties": {
+      "content_sha256": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Content Sha256"
+      },
+      "chars": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Chars"
+      },
       "receipt": {
         "type": "string",
         "title": "Receipt"

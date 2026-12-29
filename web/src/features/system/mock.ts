@@ -241,7 +241,7 @@ export function doctorFixture(mode: string): DoctorReport {
   }
   return {
     version: {
-      version: "1.1.0",
+      version: "1.2.0",
       commit: "ef37b90bd43be4c54bf1f0637209da919a5dafbd",
       built_at: "2026-11-10T14:00:00Z",
       web_built_at: "2026-11-10T14:00:00Z",

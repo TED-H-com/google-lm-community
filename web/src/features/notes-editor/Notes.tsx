@@ -236,7 +236,7 @@ export function Notes({
         )
       ) : (
         !compact && (
-          <main className="note-welcome">
+          <section className="note-welcome" aria-label={t("editor.title")}>
             <Empty
               title={t(
                 !isEmpty
@@ -259,7 +259,7 @@ export function Notes({
                 </button>
               )}
             </Empty>
-          </main>
+          </section>
         )
       )}
     </div>

@@ -9,7 +9,7 @@ from glm.api.deps import DB, ReadActor, WriteActor
 from glm.dto import RequestBody
 from glm.learn import search
 from glm.learn.settings import Policy, RunInput, WatchInput
-from glm.store import learn, learn_content
+from glm.store import learn, learn_content, sources
 
 router = APIRouter(prefix="/notebooks/{nb}")
 Limit = Annotated[int, Query(ge=1, le=200)]
@@ -118,6 +118,8 @@ async def patch_gap(gap_id: str, body: GapPatch, conn: DB, actor: WriteActor) ->
 async def guide(
     source_id: str, conn: DB, actor: ReadActor, version: int | None = None
 ) -> dict[str, Any]:
+    if not await sources.get(conn, source_id):
+        raise KeyError(source_id)
     row = await learn_content.guide(conn, source_id, version)
     err = None if row else await learn_content.guide_error(conn, source_id, version)
     return {"guide": row, **({"error": err} if err else {})}

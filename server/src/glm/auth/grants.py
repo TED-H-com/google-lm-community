@@ -50,7 +50,9 @@ def db_identity(slug: str, config: DatabaseConfig | None) -> tuple[str, str]:
     return (config.dsn, config.user.upper())
 
 
-def extract_bearer(request: Request) -> tuple[bool, str | None]:
+def extract_bearer(
+    request: Request, *, allow_auth_disabled: bool = True
+) -> tuple[bool, str | None]:
     """Validate bearer header shape without opening any database session."""
     reg: DatabaseRegistry = request.app.state.registry
     header = request.headers.get("authorization", "")
@@ -63,7 +65,7 @@ def extract_bearer(request: Request) -> tuple[bool, str | None]:
         mark_attempt(request)
     if secret.startswith(tokens.INGEST_PREFIX):
         raise APIError(403, "insufficient_scope", "Publisher credentials require the publish API")
-    if reg.settings.auth_disabled:
+    if allow_auth_disabled and reg.settings.auth_disabled:
         return True, None
     if scheme.lower() != "bearer" or not secret:
         raise APIError(401, "unauthorized", "Invalid or expired notebook token")

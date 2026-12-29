@@ -41,6 +41,8 @@ In a second terminal, configure a Google Drive remote named `gdrive` with `rclon
 
 ## Further reading
 
+After an MCP client reads the sample notebook, run `./quickstart glm audit reads welcome` in another terminal to check when it read each source. See [read audit](docs/api/mcp.md#read-audit) and [1.2.0 upgrade notes](CHANGELOG.md).
+
 - [Operations](docs/INSTALL.md) · [Cloud](docs/CLOUD.md) · [Archive format and recovery](docs/BACKUP.md) · [Architecture](docs/ARCHITECTURE.md)
 - [MCP and Joplin](docs/CONNECT.md) · [Telegram and Discord](docs/CHANNELS.md) · [Publisher API](docs/api/publish.md). `ted-brain` is an optional external publisher. Startup and import work independently.
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

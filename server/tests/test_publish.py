@@ -1,6 +1,7 @@
 """Publisher contract, retries, evidence and job recovery on real Oracle."""
 
 import asyncio
+import hashlib
 import json
 
 import pytest
@@ -13,10 +14,14 @@ from glm.dto import SourceCreate, TokenCreate
 from glm.ingest import service
 from glm.jobs.context import JobContext
 from glm.jobs.handlers.ingest import ingest
-from glm.store import chat, chunks, ingestion, jobs, tokens
+from glm.store import chat, chunks, ingestion, jobs, publish_control, sources, tokens
 
 BASE = "/api/v1/notebooks/test/publish"
 TEXT = "臺灣😀𠮷 original field evidence. The telescope observed three stars."
+
+
+def evidence_fields(text: str = TEXT) -> dict[str, str | int]:
+    return {"content_sha256": hashlib.sha256(text.encode()).hexdigest(), "chars": len(text)}
 
 
 def body(expected=None, text=TEXT, **overrides):
@@ -69,6 +74,39 @@ async def finish(db: Sandbox, receipt: str, *, fail=False):
     return row["source_id"]
 
 
+async def test_document_approval(db: Sandbox) -> None:
+    headers = await credential(db)
+    path = BASE + "/documents/note"
+    async with db.connection() as conn, transaction(conn):
+        await publish_control.configure(conn, "curator", None, "user:owner", can_attest=True)
+    async with client_for(db) as client:
+
+        async def check(approved: bool) -> None:
+            single = (await client.get(path, headers=headers)).json()
+            assert single["approved"] is approved
+            listing = (await client.get(BASE + "/documents", headers=headers)).json()
+            assert listing["items"] == [{"doc_key": "note", **single}]
+            receipt = await client.get(BASE + "/receipts/" + single["receipt"], headers=headers)
+            assert receipt.json() == {k: v for k, v in single.items() if k != "approved"}
+
+        first = await client.put(
+            path, headers=headers, json=body(provenance="derived", approved=True)
+        )
+        await finish(db, first.json()["receipt"])
+        await check(True)
+        second = await client.put(
+            path, headers=headers, json=body(1, "New draft", provenance="derived")
+        )
+        sid = await finish(db, second.json()["receipt"])
+        await check(False)
+        async with db.connection() as conn, transaction(conn):
+            await sources.set_approval(conn, sid, 2, "user:owner", "owner")
+        await check(True)
+        deleted = await client.delete(path + "?expected_version=2", headers=headers)
+        assert deleted.status_code == 200
+        await check(False)
+
+
 async def test_publish_cas_retries_and_citations(db: Sandbox):
     headers = await credential(db)
     async with client_for(db) as client:
@@ -89,9 +127,10 @@ async def test_publish_cas_retries_and_citations(db: Sandbox):
             "version": 1,
             "state": "ready",
             "failure": None,
+            **evidence_fields(),
         }
         noop = await client.put(BASE + "/documents/article", headers=headers, json=body(1))
-        assert noop.status_code == 202 and noop.json() == accepted
+        assert noop.status_code == 202 and noop.json() == {**accepted, **evidence_fields()}
         async with db.connection() as conn, transaction(conn):
             chunk = (await chunks.list_version(conn, source_id, 1))[0]
             citation = Citation(
@@ -122,6 +161,19 @@ async def test_publish_cas_retries_and_citations(db: Sandbox):
         )
         assert second.status_code == 202 and second.json()["version"] == 2, second.text
         await finish(db, second.json()["receipt"])
+        previous = await client.get(BASE + "/receipts/" + accepted["receipt"], headers=headers)
+        assert previous.json() == ready.json()
+        current = await client.get(BASE + "/documents/article", headers=headers)
+        listing = await client.get(BASE + "/documents", headers=headers)
+        assert current.json() == {
+            "receipt": second.json()["receipt"],
+            "version": 2,
+            "approved": False,
+            "state": "ready",
+            "failure": None,
+            **evidence_fields(TEXT + " A fourth star appeared."),
+        }
+        assert listing.json()["items"] == [{"doc_key": "article", **current.json()}]
         stale = await client.put(BASE + "/documents/article", headers=headers, json=body())
         assert stale.status_code == 409 and stale.json()["current_version"] == 2
         async with db.connection() as conn:
